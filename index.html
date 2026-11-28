@@ -93,6 +93,9 @@
   button.pin { cursor: pointer; padding: 0; }
   .match { border: 1px solid var(--line); border-radius: 10px; padding: 10px 12px; display: grid; gap: 4px; background: var(--paper); }
   .match b { font: 600 13px var(--body); color: var(--accent); letter-spacing: .02em; }
+  .decide { border: 1px dashed var(--line); border-radius: 10px; padding: 10px 12px; display: grid; gap: 8px; }
+  .decide select, .decide input { font: inherit; padding: 6px 8px; border: 1px solid var(--line); border-radius: 8px; background: var(--paper); color: inherit; }
+  .decide .err { color: #b3261e; font-size: 13px; margin: 0; }
   .plate { border: 1px solid var(--line); border-top: 4px solid var(--accent); border-radius: 10px; padding: 14px; display: grid; gap: 10px; background: var(--paper); }
   .plate .sig { font: italic 600 17px/1.35 var(--display); color: var(--b); margin: 0; }
   .plate table { border-collapse: collapse; width: 100%; font-size: 13px; }
@@ -357,7 +360,7 @@ const T = {
     ccr: { title: 'Βιβλιοθήκη CCR', intro: 'Συγκρίνετε την ανάλυση με τους φακέλους CCR ή συντάξτε νέο φάκελο. Ο αριθμός δίνεται μόνο μετά από έλεγχο.',
       find: 'Σχετικοί φάκελοι CCR', draft: 'Σύνταξη φακέλου CCR', finding: 'Αναζήτηση στη βιβλιοθήκη…', drafting: 'Σύνταξη φακέλου… (περίπου 30 δευτερόλεπτα)',
       none: 'Κανένας φάκελος δεν είναι δομικά κοντά. Ίσως πρόκειται για νέο τύπο περίπτωσης.', shares: 'Κοινό', differs: 'Διαφορά',
-      copy: 'Αντιγραφή φακέλου (Markdown)', copied: 'Ο φάκελος αντιγράφηκε.', failed: 'Δεν ολοκληρώθηκε. Δοκιμάστε ξανά.', entries: (n) => `${n} φάκελοι στη βιβλιοθήκη` },
+      copy: 'Αντιγραφή φακέλου (Markdown)', copied: 'Ο φάκελος αντιγράφηκε.', failed: 'Δεν ολοκληρώθηκε. Δοκιμάστε ξανά.', decide: 'Η απόφασή σας', particular: 'Ιδιαίτερη', partHint: 'Ο φάκελος ταιριάζει· τυχόν προσαρμογή μένει με αυτή την περίπτωση. Η βιβλιοθήκη δεν αλλάζει.', neu: 'Νέος φάκελος', newHint: 'Κανένας φάκελος δεν ταιριάζει· συντάσσεται νέος φάκελος για καταχώριση.', replacing: 'Αντικατάσταση', repHint: 'Η νέα ανάγνωση είναι καλύτερη· αντικαθιστά τον φάκελο, που κρατιέται ως ιστορικό.', which: 'Ποιος φάκελος;', reason: 'Λόγος αντικατάστασης, σε μία γραμμή', needReason: 'Γράψτε πρώτα τον λόγο.', recorded: 'Καταγράφηκε', change: 'Αλλαγή απόφασης', closest: 'πλησιέστεροι που εξετάστηκαν', none2: 'κανένας', precedent: 'Προηγούμενο', entries: (n) => `${n} φάκελοι στη βιβλιοθήκη` },
     acct: { signinTitle: 'Σύνδεση', signinText: 'Γράψτε το email σας. Θα σας στείλουμε σύνδεσμο σύνδεσης, χωρίς κωδικό.', email: 'Το email σας', send: 'Αποστολή συνδέσμου',
       sent: 'Σας στείλαμε σύνδεσμο. Ανοίξτε τον από το email σας μέσα σε 15 λεπτά.', testLink: 'Δοκιμαστική λειτουργία: δεν στέλνεται email. Ανοίξτε τον σύνδεσμο εδώ:', openLink: 'Άνοιγμα συνδέσμου',
       signedAs: 'Συνδεδεμένος ως', logout: 'Αποσύνδεση', plan: 'Πρόγραμμα', left: (r, l) => `Απομένουν ${r} από ${l} αναλύσεις αυτόν τον μήνα`,
@@ -395,7 +398,7 @@ const T = {
     ccr: { title: 'CCR library', intro: 'Compare this analysis with the CCR records, or draft a new record. A number is assigned only after review.',
       find: 'Related CCR records', draft: 'Draft a CCR record', finding: 'Searching the library…', drafting: 'Drafting the record… (about 30 seconds)',
       none: 'No record is structurally close. This may be a new type of case.', shares: 'Shares', differs: 'Differs',
-      copy: 'Copy record (Markdown)', copied: 'Record copied.', failed: 'Did not finish. Please try again.', entries: (n) => `${n} records in the library` },
+      copy: 'Copy record (Markdown)', copied: 'Record copied.', failed: 'Did not finish. Please try again.', decide: 'Your decision', particular: 'Particular', partHint: 'A record fits; any adaptation stays with this case. The library does not change.', neu: 'New record', newHint: 'No record fits; a new record is drafted for registration.', replacing: 'Replacing', repHint: 'The new reading is better; it replaces the record, which is kept as history.', which: 'Which record?', reason: 'Reason for replacing, in one line', needReason: 'Write the reason first.', recorded: 'Recorded', change: 'Change decision', closest: 'closest considered', none2: 'none', precedent: 'Precedent', entries: (n) => `${n} records in the library` },
     acct: { signinTitle: 'Sign in', signinText: 'Enter your email. We will send you a sign-in link, no password needed.', email: 'Your email', send: 'Send link',
       sent: 'We sent you a link. Open it from your email within 15 minutes.', testLink: 'Test mode: no email is sent. Open the link here:', openLink: 'Open link',
       signedAs: 'Signed in as', logout: 'Sign out', plan: 'Plan', left: (r, l) => `${r} of ${l} analyses left this month`,
@@ -433,7 +436,7 @@ const T = {
     ccr: { title: 'CCR-Bibliothek', intro: 'Vergleichen Sie diese Analyse mit den CCR-Akten oder entwerfen Sie eine neue Akte. Die Nummer wird erst nach Prüfung vergeben.',
       find: 'Verwandte CCR-Akten', draft: 'CCR-Akte entwerfen', finding: 'Bibliothek wird durchsucht …', drafting: 'Akte wird entworfen … (etwa 30 Sekunden)',
       none: 'Keine Akte ist strukturell nah. Vielleicht ein neuer Falltyp.', shares: 'Gemeinsam', differs: 'Anders',
-      copy: 'Akte kopieren (Markdown)', copied: 'Akte kopiert.', failed: 'Nicht abgeschlossen. Bitte erneut versuchen.', entries: (n) => `${n} Akten in der Bibliothek` },
+      copy: 'Akte kopieren (Markdown)', copied: 'Akte kopiert.', failed: 'Nicht abgeschlossen. Bitte erneut versuchen.', decide: 'Ihre Entscheidung', particular: 'Einzelfall', partHint: 'Eine Akte passt; jede Anpassung bleibt bei diesem Fall. Die Bibliothek ändert sich nicht.', neu: 'Neue Akte', newHint: 'Keine Akte passt; eine neue Akte wird zur Registrierung entworfen.', replacing: 'Ersetzen', repHint: 'Die neue Lesart ist besser; sie ersetzt die Akte, die als Verlauf erhalten bleibt.', which: 'Welche Akte?', reason: 'Grund für das Ersetzen, in einer Zeile', needReason: 'Bitte zuerst den Grund eintragen.', recorded: 'Erfasst', change: 'Entscheidung ändern', closest: 'nächste geprüfte', none2: 'keine', precedent: 'Präzedenzfall', entries: (n) => `${n} Akten in der Bibliothek` },
     acct: { signinTitle: 'Anmelden', signinText: 'Geben Sie Ihre E-Mail-Adresse ein. Wir senden Ihnen einen Anmeldelink, ohne Passwort.', email: 'Ihre E-Mail', send: 'Link senden',
       sent: 'Wir haben Ihnen einen Link gesendet. Öffnen Sie ihn innerhalb von 15 Minuten.', testLink: 'Testmodus: Es wird keine E-Mail gesendet. Öffnen Sie den Link hier:', openLink: 'Link öffnen',
       signedAs: 'Angemeldet als', logout: 'Abmelden', plan: 'Abo', left: (r, l) => `Noch ${r} von ${l} Analysen in diesem Monat`,
@@ -1139,18 +1142,44 @@ function renderCcr() {
   box.innerHTML = `<h2>${C.title}</h2><p class="muted">${C.intro} ${C.entries(CCR_REGISTRY.entries.length)}.</p>
     <div class="row"><button class="btn ghost" id="ccrFind" ${ccrBusy ? 'disabled' : ''}>${C.find}</button><button class="btn ghost" id="ccrDraft" ${ccrBusy ? 'disabled' : ''}>${C.draft}</button></div>
     ${ccrBusy ? `<p class="status"><span class="spinner" aria-hidden="true"></span>${ccrBusy === 'find' ? C.finding : C.drafting}</p>` : ''}
-    ${matches}${x.draft ? plateHtml(x.draft) : ''}`;
+    ${matches}${x.matches ? decideHtml(x) : ''}${x.draft ? plateHtml(x.draft, x.decision) : ''}`;
+  bindDecide(x);
   $('#ccrFind').addEventListener('click', () => runCcr('find'));
   $('#ccrDraft').addEventListener('click', () => runCcr('draft'));
   const cp = $('#ccrCopy');
   if (cp) cp.addEventListener('click', async () => {
-    try { await navigator.clipboard.writeText(CCR.draftMarkdown(x.draft)); $('#status').textContent = C.copied; } catch { showError({ el: 'Η αντιγραφή δεν επιτράπηκε σε αυτή την προβολή.', en: 'Copying is not allowed in this view.', de: 'Kopieren ist in dieser Ansicht nicht erlaubt.' }[lang]); }
+    try { const sl = statusLine(x.decision); await navigator.clipboard.writeText((sl ? sl + '\n\n' : '') + CCR.draftMarkdown(x.draft)); $('#status').textContent = C.copied; } catch { showError({ el: 'Η αντιγραφή δεν επιτράπηκε σε αυτή την προβολή.', en: 'Copying is not allowed in this view.', de: 'Kopieren ist in dieser Ansicht nicht erlaubt.' }[lang]); }
   });
 }
 
-function plateHtml(p) {
+function statusLine(dc) {
+  if (!dc) return '';
+  if (dc.status === 'New') return `Status: New · ${t('ccr').closest}: ${dc.considered.length ? dc.considered.join(', ') : t('ccr').none2} · ${dc.date}`;
+  if (dc.status === 'Replacing') return `Status: Replacing ${dc.replaces} · ${dc.date} · ${dc.reason}`;
+  return `Status: Particular · ${t('ccr').precedent}: ${dc.precedent} · ${dc.date}`;
+}
+function decideHtml(x) {
+  const C = t('ccr'), ms = x.matches || [], dc = x.decision;
+  if (dc) return `<div class="decide"><p><strong>${C.recorded}:</strong> ${esc(statusLine(dc))}</p><div><button class="btn ghost" id="ccrUndo">${C.change}</button></div></div>`;
+  const pick = ms.length ? `<label>${C.which} <select id="ccrPick">${ms.map((m) => `<option value="${esc(m.id)}">${esc(m.id)} · ${esc(m.title)}</option>`).join('')}</select></label>` : '';
+  return `<div class="decide"><h3 style="font:700 15px/1.3 var(--display);margin:0">${C.decide}</h3>${pick}
+    ${ms.length ? `<div><button class="btn ghost" id="ccrPart">${C.particular}</button> <span class="muted">${C.partHint}</span></div>` : ''}
+    <div><button class="btn ghost" id="ccrNew">${C.neu}</button> <span class="muted">${C.newHint}</span></div>
+    ${ms.length ? `<div><button class="btn ghost" id="ccrRep">${C.replacing}</button> <span class="muted">${C.repHint}</span></div><input id="ccrReason" placeholder="${C.reason}" maxlength="200"><p class="err hidden" id="ccrErr">${C.needReason}</p>` : ''}</div>`;
+}
+function bindDecide(x) {
+  const today = new Date().toISOString().slice(0, 10), pick = () => $('#ccrPick')?.value;
+  const save = (dc, draft) => { x.decision = { ...dc, date: today }; current.data.ccr = x; if (current.at) updateHistory(); if (draft && !x.draft) runCcr('draft'); else renderCcr(); };
+  $('#ccrUndo')?.addEventListener('click', () => { delete x.decision; if (current.at) updateHistory(); renderCcr(); });
+  $('#ccrPart')?.addEventListener('click', () => save({ status: 'Particular', precedent: pick() }, false));
+  $('#ccrNew')?.addEventListener('click', () => save({ status: 'New', considered: (x.matches || []).map((m) => m.id) }, true));
+  const r = $('#ccrReason'); r?.addEventListener('input', () => $('#ccrErr').classList.add('hidden'));
+  $('#ccrRep')?.addEventListener('click', () => { const why = r.value.trim(); if (!why) { $('#ccrErr').classList.remove('hidden'); r.focus(); return; } save({ status: 'Replacing', replaces: pick(), reason: why }, true); });
+}
+
+function plateHtml(p, dc) {
   const C = t('ccr');
-  return `<div class="plate">
+  return `<div class="plate">${dc ? `<p class="muted" style="margin:0">${esc(statusLine(dc))}</p>` : ''}
     <div class="row" style="justify-content:space-between"><b>${esc(p.number)}</b><span class="muted">${esc(p.status)} · OD ${p.od ?? '—'}</span></div>
     <h3 style="font:700 17px/1.3 var(--display)">${esc(p.title)}</h3>
     <p class="sig">${esc(p.signature.en)}</p><p class="muted">${esc(p.signature.de)} · ${esc(p.signature.el)}</p>
