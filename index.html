@@ -169,8 +169,10 @@
       <label class="btn ghost" for="fileInput" id="tFile" tabindex="0">Ή επιλέξτε αρχείο (κείμενο, Word, PDF, Excel)</label>
       <label class="btn ghost" for="videoInput" id="tVideo" tabindex="0">Ή επιλέξτε βίντεο</label>
       <input id="videoInput" type="file" accept="video/*" class="hidden">
+      <button class="btn ghost" id="tPaste" type="button" aria-expanded="false" aria-controls="pasteBox">Ή επικολλήστε κείμενο</button>
       <input id="fileInput" type="file" accept=".txt,.md,.csv,.tsv,.docx,.xlsx,.pdf,text/plain,text/csv,application/pdf,application/vnd.openxmlformats-officedocument.wordprocessingml.document,application/vnd.openxmlformats-officedocument.spreadsheetml.sheet" class="hidden">
     </div>
+    <div class="field hidden" id="pasteBox"><textarea id="pasteText" rows="8" maxlength="200000"></textarea><span class="muted" id="pasteCount"></span></div>
     <div class="chips" role="group" aria-label="Είδος" id="kinds"></div>
     <label class="field" for="context"><span id="tContext">Τι είναι και τι σας απασχολεί; (προαιρετικά)</span>
       <textarea id="context" placeholder="π.χ. Η είσοδος του σχολείου μας το πρωί· οι γονείς σταθμεύουν και τα παιδιά περνούν ανάμεσα."></textarea>
@@ -480,7 +482,7 @@ const STORE = 'triti-matia-history-v1';
 const T = {
   el: {
     tagline: 'Δείτε τι συναντιέται σε μια φωτογραφία, και τι θα το έφερνε σε επαφή.',
-    step1: '1. Φωτογραφία ή αρχείο', take: 'Τραβήξτε ή επιλέξτε φωτογραφία', retake: 'Άλλη φωτογραφία',
+    step1: '1. Φωτογραφία, αρχείο, βίντεο ή κείμενο', take: 'Τραβήξτε ή επιλέξτε φωτογραφία', retake: 'Άλλη φωτογραφία',
     context: 'Τι είναι και τι σας απασχολεί; (προαιρετικά)',
     placeholder: 'π.χ. Η είσοδος του σχολείου μας το πρωί· οι γονείς σταθμεύουν και τα παιδιά περνούν ανάμεσα.',
     analyse: 'Ανάλυση', working: 'Η φωτογραφία διαβάζεται… (περίπου 20–40 δευτερόλεπτα)', workingFile: 'Το αρχείο διαβάζεται… (περίπου 20–60 δευτερόλεπτα)', copy: 'Αντιγραφή κειμένου', copied: 'Αντιγράφηκε.', file: 'Ή επιλέξτε αρχείο (κείμενο, Word, PDF, Excel)', fileAgain: 'Άλλο αρχείο', opening: 'Το αρχείο ανοίγει…', badFile: 'Το αρχείο δεν διαβάστηκε. Δοκιμάστε .docx, .xlsx, .csv, .txt ή .pdf.', oldFile: 'Οι παλιές μορφές .doc και .xls δεν διαβάζονται. Αποθηκεύστε το αρχείο ως .docx ή .xlsx.', emptyFile: 'Δεν βρέθηκε κείμενο στο αρχείο.', bigFile: 'Το αρχείο είναι μεγαλύτερο από 15 MB.', cut: 'Διαβάζεται μόνο το πρώτο μέρος του αρχείου.', scanned: 'Σαρωμένο PDF χωρίς κείμενο: διαβάζονται οι πρώτες σελίδες ως εικόνες.', inText: 'Στο κείμενο', info: { pages: (n) => `${n} σελ.`, sheets: (n) => `${n} ${n === 1 ? 'φύλλο' : 'φύλλα'}`, chars: (n) => `${n.toLocaleString('el-GR')} χαρακτήρες` }, writtenIn: (l) => `Η ανάλυση γράφτηκε στα ${l}.`, translate: (l) => `Μετάφραση στα ${l}`, translating: 'Μετάφραση…', showOriginal: (l) => `Αρχικό κείμενο (${l})`, trFailed: 'Η μετάφραση δεν ολοκληρώθηκε. Δοκιμάστε ξανά.', langNames: { el: 'Ελληνικά', en: 'Αγγλικά', de: 'Γερμανικά' },
@@ -495,7 +497,7 @@ const T = {
     noImages: 'Σε αυτή την προβολή δεν επιτρέπεται η αποστολή εικόνων στο Claude.',
     failed: 'Η ανάλυση δεν ολοκληρώθηκε. Δοκιμάστε ξανά σε λίγο.', busy: 'Πολλές αναλύσεις μαζί. Περιμένετε ένα λεπτό και δοκιμάστε ξανά.',
     denied: 'Δεν δόθηκε άδεια για χρήση του Claude. Πατήστε ξανά «Ανάλυση» και επιτρέψτε τη.',
-    video: "Ή επιλέξτε βίντεο (μια διαδικασία, μια κίνηση)", videoAgain: "Άλλο βίντεο", workingVideo: "Το βίντεο διαβάζεται… (περίπου 30–60 δευτερόλεπτα)", openingVideo: "Τα καρέ του βίντεο ετοιμάζονται…", badVideo: "Το βίντεο δεν άνοιξε σε αυτόν τον browser. Εξαγάγετε το ως MP4 (H.264), ή ανοίξτε τη σελίδα στο Safari.", videoNote: "Από το βίντεο στέλνονται μόνο μερικά καρέ, σε ίσα διαστήματα· ούτε το ίδιο το βίντεο ούτε ο ήχος.", frames: (n, s) => `${n} καρέ από ${s}`, frameLabel: "καρέ", badPhoto: 'Η φωτογραφία δεν διαβάστηκε. Δοκιμάστε JPEG ή PNG.',
+    video: "Ή επιλέξτε βίντεο (μια διαδικασία, μια κίνηση)", videoAgain: "Άλλο βίντεο", workingVideo: "Το βίντεο διαβάζεται… (περίπου 30–60 δευτερόλεπτα)", openingVideo: "Τα καρέ του βίντεο ετοιμάζονται…", badVideo: "Το βίντεο δεν άνοιξε σε αυτόν τον browser. Εξαγάγετε το ως MP4 (H.264), ή ανοίξτε τη σελίδα στο Safari.", videoNote: "Από το βίντεο στέλνονται μόνο μερικά καρέ, σε ίσα διαστήματα· ούτε το ίδιο το βίντεο ούτε ο ήχος.", frames: (n, s) => `${n} καρέ από ${s}`, frameLabel: "καρέ", paste: "Ή επικολλήστε κείμενο", pasteHide: "Κλείσιμο κειμένου", pastePh: "Επικολλήστε εδώ κείμενο (Cmd + V): ένα email, πρακτικά συνάντησης, μια περιγραφή διαδικασίας, ένα άρθρο, δεδομένα από έναν πίνακα…", pastedName: "Επικολλημένο κείμενο", pasteCount: (n) => `${n.toLocaleString("el-GR")} χαρακτήρες`, badPhoto: 'Η φωτογραφία δεν διαβάστηκε. Δοκιμάστε JPEG ή PNG.',
     footer: 'Η ανάλυση βασίζεται στη μέθοδο P·L·T του Αλέξανδρου Τσίγκα (Triact). Μια φωτογραφία ή ένα αρχείο δείχνει μόνο ένα μέρος· οι προτάσεις είναι αφετηρία για συζήτηση, όχι απόφαση.',
     codes: { logic: 'K', threshold: 'L', move: 'T', falseFix: 'ψευδο-τρίτο' },
     ccr: { title: 'Βιβλιοθήκη CCR', intro: 'Συγκρίνετε την ανάλυση με τους φακέλους CCR ή συντάξτε νέο φάκελο. Ο αριθμός δίνεται μόνο μετά από έλεγχο.',
@@ -518,7 +520,7 @@ const T = {
   },
   en: {
     tagline: 'See what meets in a photo, and what would bring it into contact.',
-    step1: '1. Photo or file', take: 'Take or choose a photo', retake: 'Another photo',
+    step1: '1. Photo, file, video or text', take: 'Take or choose a photo', retake: 'Another photo',
     context: 'What is it, and what concerns you? (optional)',
     placeholder: 'e.g. Our school entrance in the morning; parents park and children pass between the cars.',
     analyse: 'Analyse', working: 'Reading the photo… (about 20–40 seconds)', workingFile: 'Reading the file… (about 20–60 seconds)', copy: 'Copy text', copied: 'Copied.', file: 'Or choose a file (text, Word, PDF, Excel)', fileAgain: 'Another file', opening: 'Opening the file…', badFile: 'The file could not be read. Try .docx, .xlsx, .csv, .txt or .pdf.', oldFile: 'The old .doc and .xls formats cannot be read. Save the file as .docx or .xlsx.', emptyFile: 'No text was found in the file.', bigFile: 'The file is larger than 15 MB.', cut: 'Only the first part of the file is read.', scanned: 'Scanned PDF without text: the first pages are read as images.', inText: 'In the text', info: { pages: (n) => `${n} p.`, sheets: (n) => `${n} ${n === 1 ? 'sheet' : 'sheets'}`, chars: (n) => `${n.toLocaleString('en-GB')} characters` }, writtenIn: (l) => `This reading was written in ${l}.`, translate: (l) => `Translate into ${l}`, translating: 'Translating…', showOriginal: (l) => `Original text (${l})`, trFailed: 'The translation did not finish. Please try again.', langNames: { el: 'Greek', en: 'English', de: 'German' },
@@ -533,7 +535,7 @@ const T = {
     noImages: 'This view does not allow sending images to Claude.',
     failed: 'The analysis did not finish. Please try again shortly.', busy: 'Too many analyses at once. Wait a minute and try again.',
     denied: 'Permission to use Claude was not given. Press “Analyse” again and allow it.',
-    video: "Or choose a video (a process, a movement)", videoAgain: "Another video", workingVideo: "Reading the video… (about 30–60 seconds)", openingVideo: "Preparing the video frames…", badVideo: "This browser could not open the video. Export it as MP4 (H.264), or open the page in Safari.", videoNote: "Only a few frames at even intervals are sent from the video; never the video itself or its sound.", frames: (n, s) => `${n} frames from ${s}`, frameLabel: "frame", badPhoto: 'The photo could not be read. Try a JPEG or PNG.',
+    video: "Or choose a video (a process, a movement)", videoAgain: "Another video", workingVideo: "Reading the video… (about 30–60 seconds)", openingVideo: "Preparing the video frames…", badVideo: "This browser could not open the video. Export it as MP4 (H.264), or open the page in Safari.", videoNote: "Only a few frames at even intervals are sent from the video; never the video itself or its sound.", frames: (n, s) => `${n} frames from ${s}`, frameLabel: "frame", paste: "Or paste text", pasteHide: "Close text", pastePh: "Paste text here (Cmd + V): an email, meeting notes, a process description, an article, data from a table…", pastedName: "Pasted text", pasteCount: (n) => `${n.toLocaleString("en-GB")} characters`, badPhoto: 'The photo could not be read. Try a JPEG or PNG.',
     footer: 'The analysis follows the P·L·T method by Alexander Tsigkas (Triact). A photo or a file shows only part of the picture; the suggestions are a starting point for discussion, not a decision.',
     codes: { logic: 'K', threshold: 'L', move: 'T', falseFix: 'false third' },
     ccr: { title: 'CCR library', intro: 'Compare this analysis with the CCR records, or draft a new record. A number is assigned only after review.',
@@ -556,7 +558,7 @@ const T = {
   },
   de: {
     tagline: 'Sehen, was sich auf einem Foto begegnet – und was es in Kontakt bringen würde.',
-    step1: '1. Foto oder Datei', take: 'Foto aufnehmen oder auswählen', retake: 'Anderes Foto',
+    step1: '1. Foto, Datei, Video oder Text', take: 'Foto aufnehmen oder auswählen', retake: 'Anderes Foto',
     context: 'Was ist es, und was beschäftigt Sie? (optional)',
     placeholder: 'z. B. Unser Schuleingang am Morgen; Eltern halten an, Kinder laufen zwischen den Autos.',
     analyse: 'Analysieren', working: 'Das Foto wird gelesen … (etwa 20–40 Sekunden)', workingFile: 'Die Datei wird gelesen … (etwa 20–60 Sekunden)', copy: 'Text kopieren', copied: 'Kopiert.', file: 'Oder eine Datei wählen (Text, Word, PDF, Excel)', fileAgain: 'Andere Datei', opening: 'Die Datei wird geöffnet …', badFile: 'Die Datei konnte nicht gelesen werden. Versuchen Sie .docx, .xlsx, .csv, .txt oder .pdf.', oldFile: 'Die alten Formate .doc und .xls können nicht gelesen werden. Speichern Sie die Datei als .docx oder .xlsx.', emptyFile: 'In der Datei wurde kein Text gefunden.', bigFile: 'Die Datei ist größer als 15 MB.', cut: 'Nur der erste Teil der Datei wird gelesen.', scanned: 'Gescanntes PDF ohne Text: Die ersten Seiten werden als Bilder gelesen.', inText: 'Im Text', info: { pages: (n) => `${n} S.`, sheets: (n) => `${n} ${n === 1 ? 'Blatt' : 'Blätter'}`, chars: (n) => `${n.toLocaleString('de-DE')} Zeichen` }, writtenIn: (l) => `Diese Analyse wurde auf ${l} geschrieben.`, translate: (l) => `Ins ${l === 'Englisch' ? 'Englische' : l === 'Griechisch' ? 'Griechische' : 'Deutsche'} übersetzen`, translating: 'Wird übersetzt …', showOriginal: (l) => `Originaltext (${l})`, trFailed: 'Die Übersetzung wurde nicht abgeschlossen. Bitte erneut versuchen.', langNames: { el: 'Griechisch', en: 'Englisch', de: 'Deutsch' },
@@ -571,7 +573,7 @@ const T = {
     noImages: 'In dieser Ansicht dürfen keine Bilder an Claude gesendet werden.',
     failed: 'Die Analyse wurde nicht abgeschlossen. Bitte versuchen Sie es gleich noch einmal.', busy: 'Zu viele Analysen gleichzeitig. Warten Sie eine Minute und versuchen Sie es erneut.',
     denied: 'Die Erlaubnis für Claude wurde nicht erteilt. Drücken Sie erneut „Analysieren“ und erlauben Sie sie.',
-    video: "Oder ein Video wählen (ein Ablauf, eine Bewegung)", videoAgain: "Anderes Video", workingVideo: "Das Video wird gelesen … (etwa 30–60 Sekunden)", openingVideo: "Die Einzelbilder werden vorbereitet …", badVideo: "Dieser Browser konnte das Video nicht öffnen. Exportieren Sie es als MP4 (H.264) oder öffnen Sie die Seite in Safari.", videoNote: "Vom Video werden nur einige Einzelbilder in gleichen Abständen gesendet, nie das Video selbst oder der Ton.", frames: (n, s) => `${n} Einzelbilder aus ${s}`, frameLabel: "Bild", badPhoto: 'Das Foto konnte nicht gelesen werden. Versuchen Sie JPEG oder PNG.',
+    video: "Oder ein Video wählen (ein Ablauf, eine Bewegung)", videoAgain: "Anderes Video", workingVideo: "Das Video wird gelesen … (etwa 30–60 Sekunden)", openingVideo: "Die Einzelbilder werden vorbereitet …", badVideo: "Dieser Browser konnte das Video nicht öffnen. Exportieren Sie es als MP4 (H.264) oder öffnen Sie die Seite in Safari.", videoNote: "Vom Video werden nur einige Einzelbilder in gleichen Abständen gesendet, nie das Video selbst oder der Ton.", frames: (n, s) => `${n} Einzelbilder aus ${s}`, frameLabel: "Bild", paste: "Oder Text einfügen", pasteHide: "Text schließen", pastePh: "Text hier einfügen (Cmd + V): eine E-Mail, ein Besprechungsprotokoll, eine Prozessbeschreibung, ein Artikel, Daten aus einer Tabelle …", pastedName: "Eingefügter Text", pasteCount: (n) => `${n.toLocaleString("de-DE")} Zeichen`, badPhoto: 'Das Foto konnte nicht gelesen werden. Versuchen Sie JPEG oder PNG.',
     footer: 'Die Analyse folgt der P·L·T-Methode von Alexander Tsigkas (Triact). Ein Foto oder eine Datei zeigt nur einen Ausschnitt; die Vorschläge sind ein Ausgangspunkt für das Gespräch, keine Entscheidung.',
     codes: { logic: 'K', threshold: 'L', move: 'T', falseFix: 'falsches Drittes' },
     ccr: { title: 'CCR-Bibliothek', intro: 'Vergleichen Sie diese Analyse mit den CCR-Akten oder entwerfen Sie eine neue Akte. Die Nummer wird erst nach Prüfung vergeben.',
@@ -691,6 +693,8 @@ function setLang(l) {
   $('#tTake').textContent = photoBlob ? t('retake') : t('take');
   $('#tFile').textContent = docInput && !docInput.video ? t('fileAgain') : t('file');
   $('#tVideo').textContent = docInput && docInput.video ? t('videoAgain') : t('video');
+  $('#tPaste').textContent = $('#pasteBox').classList.contains('hidden') ? t('paste') : t('pasteHide');
+  $('#pasteText').placeholder = t('pastePh'); pasteCount();
   $('#tContext').textContent = t('context');
   $('#context').placeholder = t('placeholder');
   $('#analyse').textContent = t('analyse');
@@ -1280,7 +1284,7 @@ $('#fileInput').addEventListener('change', async (e) => {
   $('#status').innerHTML = `<span class="spinner" aria-hidden="true"></span>${t('opening')}`;
   try {
     const doc = await readFile(f);
-    docInput = doc; photoBlob = null;
+    docInput = doc; photoBlob = null; clearPaste();
     prepared = { thumb: doc.thumb || docThumb(doc.format), display: doc.display || null };
     current = { data: null, image: doc.display || null, example: false, pendingDoc: doc };
     render();
@@ -1334,7 +1338,7 @@ $('#videoInput').addEventListener('change', async (e) => {
   $('#status').innerHTML = `<span class="spinner" aria-hidden="true"></span>${t('openingVideo')}`;
   try {
     const doc = await readVideo(f);
-    docInput = doc; photoBlob = null;
+    docInput = doc; photoBlob = null; clearPaste();
     prepared = { thumb: doc.thumb, display: doc.display };
     current = { data: null, image: doc.display, example: false, pendingDoc: doc };
     render();
@@ -1345,13 +1349,37 @@ $('#videoInput').addEventListener('change', async (e) => {
 });
 $('#tVideo').addEventListener('keydown', (e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); $('#videoInput').click(); } });
 
+// ───────── pasted text: read like a .txt file ─────────
+function pasteCount() { const n = $('#pasteText').value.trim().length; $('#pasteCount').textContent = n ? t('pasteCount')(n) : ''; }
+function clearPaste() { $('#pasteText').value = ''; $('#pasteBox').classList.add('hidden'); $('#tPaste').setAttribute('aria-expanded', 'false'); $('#tPaste').textContent = t('paste'); pasteCount(); }
+$('#tPaste').addEventListener('click', () => {
+  const open = $('#pasteBox').classList.toggle('hidden') === false;
+  $('#tPaste').setAttribute('aria-expanded', String(open)); $('#tPaste').textContent = open ? t('pasteHide') : t('paste');
+  if (open) $('#pasteText').focus();
+  else if (docInput && docInput.pasted) { docInput = null; $('#pasteText').value = ''; pasteCount(); $('#analyse').disabled = true; }
+});
+$('#pasteText').addEventListener('input', () => {
+  pasteCount();
+  const raw = $('#pasteText').value.replace(/\r\n?/g, '\n').trim();
+  $('#error').classList.add('hidden');
+  if (!raw) { if (docInput && docInput.pasted) docInput = null; $('#analyse').disabled = !(photoBlob || docInput); return; }
+  const doc = { pasted: true, name: t('pastedName'), format: 'txt', text: raw.slice(0, MAX_CHARS), chars: raw.length, truncated: raw.length > MAX_CHARS };
+  if (!(docInput && docInput.pasted)) {
+    photoBlob = null; prepared = { thumb: docThumb('txt'), display: null };
+    current = { data: null, image: null, example: false }; $('#result').innerHTML = '';
+    $('#tTake').textContent = t('take'); $('#tFile').textContent = t('file'); $('#tVideo').textContent = t('video');
+  }
+  docInput = doc;
+  $('#analyse').disabled = false;
+});
+
 let prepared = null;
 $('#photoInput').addEventListener('change', async (e) => {
   const f = e.target.files && e.target.files[0]; if (!f) return;
   $('#error').classList.add('hidden');
   try {
     prepared = await prepare(f);
-    photoBlob = prepared.blob; docInput = null; $('#tFile').textContent = t('file'); $('#tVideo').textContent = t('video');
+    photoBlob = prepared.blob; docInput = null; clearPaste(); $('#tFile').textContent = t('file'); $('#tVideo').textContent = t('video');
     current = { data: null, image: prepared.display, example: false };
     render();
     $('#tTake').textContent = t('retake');
