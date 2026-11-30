@@ -1225,7 +1225,7 @@ async function runCcr(what) {
 let busy = false;
 function finishAnalysis(raw) {
   const src = docInput ? sourceOf(docInput) : null;
-  current = { data: { ...clean(raw), kind, lang, ...(src ? { source: docMeta(src) } : {}) }, image: docInput ? (docInput.display || null) : prepared.display, example: false, at: Date.now() };
+  navPush(); current = { data: { ...clean(raw), kind, lang, ...(src ? { source: docMeta(src) } : {}) }, image: docInput ? (docInput.display || null) : prepared.display, example: false, at: Date.now() };
   render(); saveHistory();
   $('#result').scrollIntoView({ behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth', block: 'start' });
 }
@@ -1298,7 +1298,7 @@ document.addEventListener('click', async (e) => {
   const k = e.target.closest('[data-kind]');
   if (k) { kind = k.dataset.kind; renderKinds(); return; }
   const h = e.target.closest('[data-h]');
-  if (h) { const item = loadHistory()[+h.dataset.h]; if (item) { current = { data: item.data, image: item.image, example: false, at: item.at }; render(); $('#result').scrollIntoView({ block: 'start' }); } return; }
+  if (h) { const item = loadHistory()[+h.dataset.h]; if (item) { navPush(); current = { data: item.data, image: item.image, example: false, at: item.at }; render(); $('#result').scrollIntoView({ block: 'start' }); } return; }
 });
 $('#langEl').addEventListener('click', () => setLang('el'));
 $('#langEn').addEventListener('click', () => setLang('en'));
@@ -1310,6 +1310,14 @@ $('#copy').addEventListener('click', async () => {
   catch { showError({ el: 'Η αντιγραφή δεν επιτράπηκε σε αυτή την προβολή.', en: 'Copying is not allowed in this view.', de: 'Kopieren ist in dieser Ansicht nicht erlaubt.' }[lang]); }
 });
 
+// ───────── the browser's back arrow returns to the previous reading instead of leaving the app ─────────
+const navStack = [];
+function navPush() { navStack.push(current); try { history.pushState({ tm: 1 }, ''); } catch { /* history may be unavailable */ } }
+window.addEventListener('popstate', () => {
+  if (!navStack.length) return;
+  current = navStack.pop(); $('#error').classList.add('hidden'); render();
+  $('#result').scrollIntoView({ block: 'start' });
+});
 current = { data: EXAMPLE.el, image: null, example: true };
 renderKinds(); render(); renderHistory();
 </script>
