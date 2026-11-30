@@ -281,6 +281,19 @@ describe('files', () => {
     expect((await call('POST', '/api/analyse', { kind: 'auto' })).status).toBe(400);
   });
 
+  it('takes the frames of a video with their times and asks for the frame of each meeting point', async () => {
+    const { call, signIn } = await start();
+    await signIn();
+    const frames = Array(6).fill(IMAGE);
+    const ok = await call('POST', '/api/analyse', { images: frames, video: { name: 'line.mp4', duration: 30, times: [2.5, 7.5, 12.5, 17.5, 22.5, 27.5] }, kind: 'work', lang: 'en' });
+    expect(ok.status).toBe(200);
+    expect((await call('POST', '/api/analyse', { images: frames, video: { name: 'x.mp4', duration: 30, times: [1, 2] } })).status).toBe(400);
+    const pr = buildPrompt({ kind: 'work', lang: 'en', note: '', source: { type: 'video', name: 'line.mp4', duration: 30, count: 6, times: [2.5, 7.5] } });
+    expect(pr).toContain('ONE short video (the file "line.mp4", 30 seconds long), given as 6 still frames');
+    expect(pr).toContain('"frame": number, "x": number, "y": number');
+    expect(pr).toContain('what changes from frame to frame');
+  });
+
   it('builds a document prompt that quotes, guards against instructions in the file and keeps the photo prompt as it was', () => {
     const doc = buildPrompt({ kind: 'auto', lang: 'el', note: '', source: { type: 'doc', name: 'plan.xlsx', format: 'xlsx', text: 'A\t1', truncated: true } });
     expect(doc).toContain('ONE table (the file "plan.xlsx")');

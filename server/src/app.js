@@ -134,7 +134,8 @@ export function createApp({ db, analyzer, billing, mailer, config, clock = () =>
     const user = requireUser(req);
     const body = z.object({
       image: z.string().min(100).max(8_000_000).optional(),
-      images: z.array(z.string().min(100).max(4_000_000)).min(1).max(3).optional(),
+      images: z.array(z.string().min(100).max(4_000_000)).min(1).max(8).optional(),
+      video: z.object({ name: z.string().max(200).default(''), duration: z.number().positive().max(36_000), times: z.array(z.number().nonnegative()).max(8) }).optional(),
       document: z.object({
         name: z.string().max(200), format: z.enum(['txt', 'csv', 'docx', 'xlsx', 'pdf']),
         text: z.string().min(1).max(60_000), truncated: z.boolean().default(false),
@@ -143,7 +144,9 @@ export function createApp({ db, analyzer, billing, mailer, config, clock = () =>
       kind: z.enum(KINDS).default('auto'),
       lang: z.enum(['el', 'en', 'de']).default('el'),
       note: z.string().max(600).default(''),
-    }).refine((b) => [b.image, b.images, b.document].filter(Boolean).length === 1, 'Send one photo, scanned pages or one document.').parse(req.body);
+    }).refine((b) => [b.image, b.images, b.document].filter(Boolean).length === 1, 'Send one photo, scanned pages or one document.')
+      .refine((b) => !b.images || b.video || b.images.length <= 3, 'Send at most 3 scanned pages.')
+      .refine((b) => !b.video || (b.images && b.images.length === b.video.times.length), 'Send one frame per time.').parse(req.body);
 
     const month = monthKey(clock());
     const plan = planOf(user);
@@ -153,7 +156,7 @@ export function createApp({ db, analyzer, billing, mailer, config, clock = () =>
     let result;
     try {
       const images = body.image ? [body.image] : body.images || [];
-      const source = body.document ? { type: 'doc', ...body.document } : body.images ? { type: 'pages', count: images.length } : { type: 'photo' };
+      const source = body.document ? { type: 'doc', ...body.document } : body.video ? { type: 'video', count: images.length, ...body.video } : body.images ? { type: 'pages', count: images.length } : { type: 'photo' };
       result = await analyzer.analyse({ images, mediaType: body.mediaType, source, kind: body.kind, lang: body.lang, note: body.note });
     } catch (err) {
       console.error('Analysis failed:', err?.status ?? '', err?.message ?? err);

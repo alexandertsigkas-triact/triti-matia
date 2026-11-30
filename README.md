@@ -23,6 +23,10 @@ Besides photos, the app reads files: plain text (.txt, .md), Word (.docx), Excel
 
 The file readers are in `vendor/` and load only when a file is chosen: Mozilla's PDF.js 6.5 (legacy build, Apache 2.0) and fflate 0.8 (MIT) for Word and Excel. Their licences are in the same folder.
 
+## Videos
+
+A short video of a process or a movement can be chosen too. The page takes 2 to 8 frames at even intervals (one per second for videos under 8 seconds) on the device, and sends only those frames, never the video or its sound. Claude reads them as a sequence: what changes from frame to frame (waiting, walking, searching, handovers, queues) is the evidence a single photo cannot give. Each meeting point names the frame and is marked on a contact sheet of the frames with their times. The browser must be able to decode the video: MP4 (H.264) and WebM work everywhere; iPhone HEVC videos open in Safari.
+
 ## How it works
 
 The whole app is one file, `index.html`. It runs as a Claude artifact and asks Claude to read the photo through the artifact's `sample` capability (with images enabled). The viewer must be signed in to Claude; the first analysis asks for their permission.
