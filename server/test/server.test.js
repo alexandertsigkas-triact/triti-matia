@@ -217,6 +217,17 @@ describe('CCR library', () => {
     expect(d.body.account.remaining).toBe(2);
   });
 
+  it('proposes a future state from a value stream and counts it as an analysis', async () => {
+    const { call, signIn } = await start();
+    await signIn();
+    const vsm = { processes: [{ name: 'Cast', ct: 45, co: 60, uptime: 80, operators: 1, invPcs: 2000, invDays: null }, { name: 'Machine', ct: 55, co: 20, uptime: 90, operators: 1, invPcs: 1500, invDays: null }], fgPcs: 3000, fgDays: null, demand: 500, available: 27600, unreadable: [] };
+    const r = await call('POST', '/api/vsm/future', { analysis: { subject: 'Line', logics: [], thresholds: [], moves: [] }, vsm, lang: 'en', note: 'Keep casting.' });
+    expect(r.status).toBe(200);
+    expect(r.body.future.steps.map((s) => s.before)).toEqual(['supermarket', 'fifo']);
+    expect(r.body.future.pacemaker).toBe(1);
+    expect(r.body.account.remaining).toBe(2);
+  });
+
   it('keeps private entries out of the public registry file', async () => {
     const { readFileSync } = await import('node:fs');
     const reg = JSON.parse(readFileSync(new URL('../../ccr/registry.json', import.meta.url), 'utf8'));

@@ -91,6 +91,18 @@ export class SampleAnalyzer {
       const mark = (v) => (typeof v === 'string' ? `[${to}] ${v}` : Array.isArray(v) ? v.map(mark) : v && typeof v === 'object' ? Object.fromEntries(Object.entries(v).map(([k, x]) => [k, mark(x)])) : v);
       return mark(JSON.parse(prompt.slice(prompt.indexOf('\n\n') + 2)));
     }
+    if (prompt.startsWith('You are an experienced lean practitioner')) {
+      return {
+        summary: 'Test mode: a sample future state is shown instead of a real proposal.',
+        shipping: 'supermarket', fgMaxPcs: 400, fgWhy: 'Sample.',
+        steps: [
+          { name: 'Step A', from: [0], ct: 40, co: 30, uptime: 85, operators: 1, before: 'supermarket', maxPcs: 600, why: 'Sample.', kaizen: 'Set-up reduction' },
+          { name: 'Step B', from: [1], ct: 50, co: 10, uptime: 95, operators: 1, before: 'fifo', maxPcs: 100, why: 'Sample.', kaizen: null },
+        ],
+        pacemaker: 1, pacemakerWhy: 'Sample.', schedule: 'Sample.', levelling: null, supplier: null, customer: null,
+        loops: [{ name: 'Pacemaker loop', steps: [1], goal: 'Sample.', actions: ['Sample.'], kpi: 'Sample.' }], assumptions: ['Test mode.'],
+      };
+    }
     if (prompt.includes('"matches"')) {
       return { matches: [
         { id: 'CCR-URB-0009', shares: 'Test mode: several logics meet at one threshold.', differs: 'Test mode: sample comparison, not a real reading.' },

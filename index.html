@@ -134,6 +134,10 @@
   table.vsm input { width: 70px; font: inherit; text-align: right; color: var(--ink); background: transparent; border: 1px solid transparent; border-radius: 6px; padding: 3px 4px; }
   table.vsm input:hover, table.vsm input:focus { border-color: var(--line); background: var(--paper); outline: none; }
   table.vsm input.name { width: 100%; min-width: 100px; text-align: left; }
+  .futmap { border: 1px solid var(--line); border-radius: 10px; background: var(--paper); padding: 8px; }
+  .futnote { display: grid; gap: 4px; font-size: 14px; } .futnote textarea { font: inherit; padding: 8px; border: 1px solid var(--line); border-radius: 8px; background: var(--paper); color: var(--ink); }
+  table.vsm select { font: inherit; font-size: 13px; color: var(--ink); background: var(--paper); border: 1px solid var(--line); border-radius: 6px; padding: 3px; }
+  .futwhy dt { font-weight: 600; margin-top: 8px; } .futwhy dd { margin: 2px 0 0; } small.pm { color: var(--accent); font-weight: 700; }
   .figs { display: grid; grid-template-columns: repeat(auto-fit, minmax(130px, 1fr)); gap: 8px; }
   .fig { border: 1px solid var(--line); border-radius: 10px; padding: 8px 10px; background: var(--paper); }
   .fig b { display: block; font: 700 20px/1.2 var(--display); font-variant-numeric: tabular-nums; }
@@ -187,6 +191,7 @@
     </div>
   </section>
 
+  <section id="future" class="card hidden" aria-live="polite"></section>
   <section id="ccr" class="card hidden" aria-live="polite"></section>
 
   <footer id="tFooter">Η ανάλυση βασίζεται στη μέθοδο P·L·T του Αλέξανδρου Τσίγκα (Triact). Μια φωτογραφία ή ένα αρχείο δείχνει μόνο ένα μέρος· οι προτάσεις είναι αφετηρία για συζήτηση, όχι απόφαση.</footer>
@@ -333,6 +338,137 @@ if (typeof module !== 'undefined' && module.exports) module.exports = CCR;
 
 window.CCR_REGISTRY = {"name":"CCR Library","publisher":"Triact","framework":"P·L·T (Polycontexturality · Liminality · Transjunction), created by Alexander Tsigkas","updated":"2026-11-28","domains":{"URB":{"en":"Architecture & urban","de":"Architektur & Stadt","el":"Αρχιτεκτονική & πόλη"},"MFG":{"en":"Manufacturing","de":"Fertigung","el":"Παραγωγή"},"SEC":{"en":"Security","de":"Sicherheit","el":"Ασφάλεια"},"CCU":{"en":"Climate technology","de":"Klimatechnik","el":"Κλιματική τεχνολογία"},"SYS":{"en":"AI & systems","de":"KI & Systeme","el":"ΤΝ & συστήματα"},"NRG":{"en":"Energy","de":"Energie","el":"Ενέργεια"},"DIP":{"en":"Diplomacy","de":"Diplomatie","el":"Διπλωματία"},"ADM":{"en":"Administration","de":"Verwaltung","el":"Διοίκηση"},"LAW":{"en":"Law","de":"Recht","el":"Δίκαιο"},"HIS":{"en":"History","de":"Geschichte","el":"Ιστορία"},"ENV":{"en":"Environment","de":"Umwelt","el":"Περιβάλλον"},"RSA":{"en":"Roadside assistance","de":"Pannenhilfe","el":"Οδική βοήθεια"}},"entries":[{"id":"CCR-URB-0001","aliases":[],"domain":"URB","title":"Rail edge, Athens","date":"2026-06","status":"Final","visibility":"public","kind":"Case","signature":null,"verdict":null,"gate":null,"summary":"A rail edge in Athens where neighbourhood and infrastructure meet with no shared threshold.","note":"Negative instance: a liminal trap.","numberToConfirm":false,"contextures":[],"tool":null,"source":"summary only"},{"id":"CCR-URB-0002","aliases":[],"domain":"URB","title":"Rural veranda","date":"2026-06","status":"Final","visibility":"public","kind":"Case","signature":null,"verdict":null,"gate":null,"summary":"A rural veranda as a threshold between house, field and passers-by that works.","note":"Positive instance: a threshold fulfilled.","numberToConfirm":false,"contextures":[],"tool":null,"source":"summary only"},{"id":"CCR-URB-0003","aliases":[],"domain":"URB","title":"The Two Stones, Agia, Larisa","date":"","status":"Final","visibility":"public","kind":"Case","signature":null,"verdict":null,"gate":null,"summary":"A field plate on two stones at Agia, Larisa, read as a threshold between owners, use and landscape.","note":"","numberToConfirm":false,"contextures":[],"tool":null,"source":"summary only"},{"id":"CCR-URB-0004","aliases":[],"domain":"URB","title":"Skin Without Load","date":"","status":"Final","visibility":"public","kind":"Case","signature":null,"verdict":null,"gate":null,"summary":"A building envelope that carries no load: facade logic separated from structural logic.","note":"","numberToConfirm":false,"contextures":[],"tool":null,"source":"summary only"},{"id":"CCR-URB-0005","aliases":[],"domain":"URB","title":"One Light, Two Breaths — Pandemic Architecture Competition brief","date":"","status":"Final","visibility":"public","kind":"Case","signature":null,"verdict":null,"gate":null,"summary":"A competition brief for pandemic architecture: shared light and separate air between residents and care.","note":"","numberToConfirm":false,"contextures":[],"tool":null,"source":"summary only"},{"id":"CCR-URB-0006","aliases":[],"domain":"URB","title":"Casa Elettrica (Figini & Pollini, 1930)","date":"2026-08","status":"Provisional","visibility":"public","kind":"Case","signature":{"en":"The crossing shown, not made","de":null,"el":null},"verdict":{"class":"conditional","en":"Certified at the level of the manifesto; uncertified at the level of dwelling"},"gate":{"od":"3–4"},"summary":"A 1930 rationalist house where technology and dwelling are shown together but not mediated.","note":"","numberToConfirm":false,"contextures":[],"tool":null,"source":"summary only"},{"id":"CCR-URB-0007","aliases":["CCR-URB-KAV-0001"],"domain":"URB","title":"Kavala port — analysis of existing works","date":"2026-08","status":"Final","visibility":"public","kind":"Analysis of others' work","signature":null,"verdict":null,"gate":null,"summary":"Meta-analysis of existing works at Kavala port: city, port authority, university and waterfront users.","note":"","numberToConfirm":false,"contextures":[],"tool":null,"source":"summary only"},{"id":"CCR-URB-0009","aliases":["CCR-URB-ELA-0001"],"domain":"URB","title":"Elaionas: Six Logics, One Threshold","date":"2026-10-04","status":"Provisional","visibility":"public","kind":"Analysis of a published brief","signature":null,"verdict":null,"gate":null,"summary":"An Athens industrial district under regeneration where six logics meet at one threshold.","note":"","numberToConfirm":false,"contextures":[],"tool":null,"source":"summary only"},{"id":"CCR-MFG-0001","aliases":[],"domain":"MFG","title":"Steel fabrication line (client, anonymised)","date":"2026-06","status":"Final","visibility":"anonymise","kind":"Case","signature":null,"verdict":null,"gate":null,"summary":"A steel fabrication value stream: sales, scheduling, workshop and site erection meet at hand-offs and stock.","note":"","numberToConfirm":false,"contextures":[],"tool":null,"source":"summary only"},{"id":"CCR-MFG-0002","aliases":[],"domain":"MFG","title":"Steel fabrication line, second entry (client, anonymised)","date":"2026-06","status":"Final","visibility":"anonymise","kind":"Case","signature":null,"verdict":null,"gate":null,"summary":"Second reading of the steel fabrication value stream, after the first interventions.","note":"","numberToConfirm":false,"contextures":[],"tool":null,"source":"summary only"},{"id":"CCR-SEC-0001","aliases":[],"domain":"SEC","title":"Neither Open Nor Sealed — data security","date":"2026-09","status":"Final","visibility":"public","kind":"Case","signature":null,"verdict":null,"gate":null,"summary":"Data security as five incompatible contextures (legal, engineering, business, data subject, adversary); zero trust as permanent threshold; privacy-enhancing technologies as transjunction.","note":"","numberToConfirm":false,"contextures":[],"tool":null,"source":"summary only"},{"id":"CCR-CCU-0001","aliases":[],"domain":"CCU","title":"Carbon capture — reading of an academic paper","date":"","status":"Final","visibility":"public","kind":"Case","signature":null,"verdict":null,"gate":null,"summary":"A carbon-capture paper where chemistry, plant economics and climate accounting meet.","note":"","numberToConfirm":false,"contextures":[],"tool":null,"source":"summary only"},{"id":"CCR-SYS-0001","aliases":[],"domain":"SYS","title":"CCR libraries as gates above language models","date":"","status":"Final","visibility":"public","kind":"Method note","signature":null,"verdict":null,"gate":null,"summary":"Method note: a library of cases as a polycontextural gate above monocontextural language models.","note":"","numberToConfirm":false,"contextures":[],"tool":null,"source":"summary only"},{"id":"CCR-SYS-0002","aliases":[],"domain":"SYS","title":"Prompt Injection as Contexture Collapse","date":"2026-10-14","status":"Provisional","visibility":"public","kind":"Case","signature":null,"verdict":null,"gate":null,"summary":"Prompt injection read as the collapse of instruction and data contextures into one channel.","note":"","numberToConfirm":false,"contextures":[],"tool":null,"source":"summary only"},{"id":"CCR-SYS-0003","aliases":[],"domain":"SYS","title":"The Score That Closed Too Soon — Dutch childcare-benefits model","date":"2026-11-09","status":"Provisional","visibility":"public","kind":"Case","signature":{"en":"The score that closed too soon","de":"Der Score, der zu früh schloss","el":"Το σκορ που έκλεισε πρόωρα"},"verdict":{"class":"uncertified","en":"Uncertified on all three refusals"},"gate":{"od":5,"fit":8,"ret":2,"r":["Fail","Fail","Fail"]},"summary":"An algorithmic risk score that closed families' cases before law, care and evidence could meet.","note":"","numberToConfirm":false,"contextures":[],"tool":null,"source":"summary only"},{"id":"CCR-NRG-0001","aliases":[],"domain":"NRG","title":"Synchrony Refused, Connection Kept — SAFEr Grid","date":"2026-11-07","status":"Provisional","visibility":"public","kind":"Case","signature":{"en":"Synchrony refused, connection kept","de":"Synchronie verweigert, Verbindung bewahrt","el":"Συγχρονία αρνημένη, σύνδεση διατηρημένη"},"verdict":{"class":"conditional","en":"Certified (technical) · uncertified (institutional)"},"gate":{"od":"~4","r":["Pass","Pass","Conditional"]},"summary":"SAFEr Grid (ERC Synergy, RWTH Aachen/Aalborg) replaces the synchronous 50 Hz balance of power with store-and-forward balancing of energy between decoupled subgrids. One carrier, grid frequency, is made to serve four contextures that do not share a logic; the project turns frequency from operator into operand. Certified third technically, uncertified institutionally.","note":"","numberToConfirm":false,"contextures":["K₁ Synchronous-electromechanical","K₂ Inverter-based renewable","K₃ Informational (Internet, telecom)","K₄ Institutional (operators, markets, regulation)"],"tool":null,"source":"full entry"},{"id":"CCR-NRG-0002","aliases":[],"domain":"NRG","title":"Where Compute Can Return — Kozani data centre","date":"2026-11-08","status":"Provisional","visibility":"public","kind":"Case","signature":{"en":"The right ground, the wrong temperature","de":"Der richtige Ort, die falsche Temperatur","el":"Ο σωστός τόπος, η λάθος θερμοκρασία"},"verdict":{"class":"uncertified","en":"Uncertified as announced; conditional if reconfigured"},"gate":{"od":4,"fit":12,"ret":6,"r":["Conditional","Fail","Conditional"]},"summary":"PPC data centre (300 MW, AWS lease) at the closed Agios Dimitrios lignite plant, Kozani. The right site (fit 12/15) with a configuration that returns too little (6/15, reciprocity 0.5), above all heat: 41 °C waste heat offered to greenhouses while the town lost its district heating. OD 4.","note":"","numberToConfirm":false,"contextures":["K₁ Grid and energy","K₂ Digital","K₃ Thermal and water","K₄ Local community","K₅ Regulation"],"tool":"CCR-NRG site-scoring sheet (fit, return, tension, OD, reciprocity, three refusals)","source":"full entry"},{"id":"CCR-NRG-0003","aliases":[],"domain":"NRG","title":"The Right Temperature, the Wrong Ground — Amsterdam-Zuidoost","date":"2026-11-08","status":"Provisional","visibility":"public","kind":"Case","signature":{"en":"The right temperature, the wrong ground","de":"Die richtige Temperatur, der falsche Ort","el":"Η σωστή θερμοκρασία, ο λάθος τόπος"},"verdict":{"class":"uncertified","en":"Uncertified"},"gate":{"od":5,"fit":6,"ret":8,"r":["Fail","Conditional","Fail"]},"summary":"Equinix campus at Amstel III, Amsterdam-Zuidoost: a weak site (fit 6/15) with a comparatively generous configuration (return 8/15, free residual heat). Grid congested until about 2036, scarce water, 5,500–8,000 homes planned on the same grid, a grandfathered permit despite the 2025 moratorium. Mirror image of Kozani. OD 5.","note":"","numberToConfirm":false,"contextures":["K₁ Grid and energy","K₂ Digital","K₃ Thermal and water","K₄ Local community","K₅ Regulation"],"tool":"CCR-NRG site-scoring sheet","source":"full entry"},{"id":"CCR-SYS-0004","aliases":["CCR-SYS-0002 (Sept 2026)"],"domain":"SYS","title":"Canvas als Prompt — the whole canvas as a prompt","date":"2026-09","status":"Provisional","visibility":"public","kind":"Case","signature":null,"verdict":null,"gate":null,"summary":"A vendor claim that fuses team, tool and prompt logics into one surface: conjunction sold as synthesis.","note":"Renumbered 24 Nov 2026; issued as SYS-0002 in September.","numberToConfirm":false,"contextures":[],"tool":null,"source":"summary only"},{"id":"CCR-SYS-0005","aliases":["CCR-SYS-0003 (Sept 2026)"],"domain":"SYS","title":"Swiss nuclear new-build referendum","date":"2026-09","status":"Provisional","visibility":"public","kind":"Case","signature":{"en":"Every outcome a Pyrrhic victory","de":null,"el":null},"verdict":null,"gate":null,"summary":"A yes/no ballot that can register only political legitimacy while supply security, decarbonisation and capital stay blocked.","note":"Renumbered 24 Nov 2026; issued as SYS-0003 in September.","numberToConfirm":false,"contextures":[],"tool":null,"source":"summary only"},{"id":"CCR-DIP-0001","aliases":[],"domain":"DIP","title":"US–Iran Memorandum of Understanding — trap configuration","date":"2026-06","status":"Provisional","visibility":"public","kind":"Case","signature":null,"verdict":null,"gate":null,"summary":"A draft diplomatic instrument read as a liminal trap: pervasive deferral, status-quo freeze, reversibility asymmetry.","note":"","numberToConfirm":false,"contextures":[],"tool":null,"source":"summary only"},{"id":"CCR-DIP-0002","aliases":[],"domain":"DIP","title":"US–Iran Memorandum of Understanding — seam configuration","date":"2026-06","status":"Provisional","visibility":"public","kind":"Case","signature":null,"verdict":null,"gate":null,"summary":"The same instrument read as a seam: proportionality, an executive mechanism and UN Security Council reincorporation.","note":"","numberToConfirm":false,"contextures":[],"tool":null,"source":"summary only"},{"id":"CCR-URB-0011","aliases":[],"domain":"URB","title":"Archontiko Athina and the tobacco warehouses of Xanthi","date":"","status":"Final","visibility":"public","kind":"Case","signature":null,"verdict":null,"gate":null,"summary":"Core case study: the Archontiko Athina and the tobacco warehouses of Xanthi.","note":"","numberToConfirm":false,"contextures":[],"tool":null,"source":"summary only"},{"id":"CCR-URB-0012","aliases":[],"domain":"URB","title":"The kyfi of Halki","date":"","status":"Final","visibility":"public","kind":"Case","signature":null,"verdict":null,"gate":null,"summary":"Core case study: the kyfi of Halki.","note":"","numberToConfirm":false,"contextures":[],"tool":null,"source":"summary only"},{"id":"CCR-URB-0013","aliases":[],"domain":"URB","title":"Salon interior — refusal case","date":"","status":"Provisional","visibility":"public","kind":"Case","signature":null,"verdict":null,"gate":{"od":"~2"},"summary":"An interior where the analysis ended in refusal.","note":"Refusal case.","numberToConfirm":false,"contextures":[],"tool":null,"source":"summary only"},{"id":"CCR-SYS-0006","aliases":[],"domain":"SYS","title":"IBM Maximo 9.1","date":"2026-11","status":"Provisional","visibility":"public","kind":"Case","signature":null,"verdict":null,"gate":null,"summary":"The IBM Maximo 9.1 asset-management platform; basis of the capstone 'Repair or Replace?'.","note":"","numberToConfirm":false,"contextures":[],"tool":null,"source":"summary only"},{"id":"CCR-SYS-0007","aliases":[],"domain":"SYS","title":"ZERO AI-infrastructure governance","date":"2026-11","status":"Provisional","visibility":"public","kind":"Case","signature":null,"verdict":null,"gate":null,"summary":"The ZERO governance framework for AI infrastructure (with Maria Kollia), read with P·L·T.","note":"","numberToConfirm":false,"contextures":[],"tool":null,"source":"summary only"},{"id":"CCR-SYS-0008","aliases":[],"domain":"SYS","title":"Multi-agent AI debate system","date":"","status":"Provisional","visibility":"public","kind":"Case","signature":null,"verdict":null,"gate":null,"summary":"A multi-agent AI debate system, read with P·L·T.","note":"","numberToConfirm":false,"contextures":[],"tool":null,"source":"summary only"},{"id":"CCR-SYS-0009","aliases":[],"domain":"SYS","title":"Gioia methodology","date":"","status":"Provisional","visibility":"public","kind":"Analysis of a method","signature":null,"verdict":null,"gate":null,"summary":"The Gioia qualitative research methodology, read with P·L·T.","note":"","numberToConfirm":false,"contextures":[],"tool":null,"source":"summary only"},{"id":"CCR-ADM-0001","aliases":[],"domain":"ADM","title":"Promise vs. capacity — Order-to-promise","date":"2026-06","status":"Provisional","visibility":"public","kind":"Case","signature":null,"verdict":null,"gate":{"od":4},"summary":"Order-to-promise (Makigami simulator): promise and speed (sales) vs load and capacity (planning). Third: a commitment desk holding available-to-promise: every quote is checked against booked capacity before it becomes a promise.","note":"Restored 28 Nov 2026 from the Makigami simulator of June 2026.","numberToConfirm":false,"contextures":["K₁ promise and speed (sales)","K₂ load and capacity (planning)"],"tool":null,"source":"full entry"},{"id":"CCR-ADM-0002","aliases":[],"domain":"ADM","title":"Spec freeze vs. late change — Order-to-promise","date":"2026-06","status":"Provisional","visibility":"public","kind":"Case","signature":null,"verdict":null,"gate":{"od":3},"summary":"Order-to-promise (Makigami simulator): lock the order vs accommodate the customer. Third: a change desk: late changes are costed and re-promised, never silently absorbed onto the floor.","note":"Restored 28 Nov 2026 from the Makigami simulator of June 2026.","numberToConfirm":false,"contextures":["K₁ lock the order","K₂ accommodate the customer"],"tool":null,"source":"full entry"},{"id":"CCR-ADM-0003","aliases":[],"domain":"ADM","title":"Replan vs. commit — Order-to-promise","date":"2026-06","status":"Provisional","visibility":"public","kind":"Case","signature":null,"verdict":null,"gate":{"od":3},"summary":"Order-to-promise (Makigami simulator): re-optimise the schedule vs honour the date given. Third: a frozen zone: inside the fence the promised date is immovable, outside it the plan re-optimises freely.","note":"Restored 28 Nov 2026 from the Makigami simulator of June 2026.","numberToConfirm":false,"contextures":["K₁ re-optimise the schedule","K₂ honour the date given"],"tool":null,"source":"full entry"},{"id":"CCR-ADM-0004","aliases":[],"domain":"ADM","title":"Speed vs. due process — Intake-to-triage","date":"2026-06","status":"Provisional","visibility":"public","kind":"Case","signature":null,"verdict":null,"gate":{"od":4},"summary":"Intake-to-triage (Makigami simulator): clear the queue fast vs don't miss the serious case. Third: an escalation cell: low-risk is auto-routed, a risk signal lifts the case out of the fast lane into reviewed handling.","note":"Restored 28 Nov 2026 from the Makigami simulator of June 2026.","numberToConfirm":false,"contextures":["K₁ clear the queue fast","K₂ don't miss the serious case"],"tool":null,"source":"full entry"},{"id":"CCR-ADM-0005","aliases":[],"domain":"ADM","title":"Generalist vs. specialist — Intake-to-triage","date":"2026-06","status":"Provisional","visibility":"public","kind":"Case","signature":null,"verdict":null,"gate":{"od":3},"summary":"Intake-to-triage (Makigami simulator): whoever is free takes it vs right skill for the case. Third: a skills-matched triage: routing weighted by case complexity, not just availability.","note":"Restored 28 Nov 2026 from the Makigami simulator of June 2026.","numberToConfirm":false,"contextures":["K₁ whoever is free takes it","K₂ right skill for the case"],"tool":null,"source":"full entry"},{"id":"CCR-ADM-0006","aliases":[],"domain":"ADM","title":"Close vs. document — Intake-to-triage","date":"2026-06","status":"Provisional","visibility":"public","kind":"Case","signature":null,"verdict":null,"gate":{"od":3},"summary":"Intake-to-triage (Makigami simulator): close the case, free the slot vs complete the record for audit. Third: a closure gate: the case cannot close until the audit-minimum record is present.","note":"Restored 28 Nov 2026 from the Makigami simulator of June 2026.","numberToConfirm":false,"contextures":["K₁ close the case, free the slot","K₂ complete the record for audit"],"tool":null,"source":"full entry"},{"id":"CCR-ADM-0007","aliases":[],"domain":"ADM","title":"Discretion vs. standardisation — Permit-to-approve","date":"2026-06","status":"Provisional","visibility":"public","kind":"Case","signature":null,"verdict":null,"gate":{"od":4},"summary":"Permit-to-approve (Makigami simulator): local judgement on the file vs uniform rule across files. Third: a pre-check: a standard checklist clears routine files; only genuinely novel files reach discretionary review.","note":"Restored 28 Nov 2026 from the Makigami simulator of June 2026.","numberToConfirm":false,"contextures":["K₁ local judgement on the file","K₂ uniform rule across files"],"tool":null,"source":"full entry"},{"id":"CCR-ADM-0008","aliases":[],"domain":"ADM","title":"Conditions vs. approval — Permit-to-approve","date":"2026-06","status":"Provisional","visibility":"public","kind":"Case","signature":null,"verdict":null,"gate":{"od":3},"summary":"Permit-to-approve (Makigami simulator): approve to keep the queue moving vs hold until conditions are met. Third: conditional approval as a third state: issued but fenced, valid once dated conditions are signed off.","note":"Restored 28 Nov 2026 from the Makigami simulator of June 2026.","numberToConfirm":false,"contextures":["K₁ approve to keep the queue moving","K₂ hold until conditions are met"],"tool":null,"source":"full entry"},{"id":"CCR-ADM-0009","aliases":[],"domain":"ADM","title":"Speed vs. documentation — Permit-to-approve","date":"2026-06","status":"Provisional","visibility":"public","kind":"Case","signature":null,"verdict":null,"gate":{"od":3},"summary":"Permit-to-approve (Makigami simulator): issue the permit vs complete the justification. Third: a justification template generated from the decision itself: the record is a by-product of deciding.","note":"Restored 28 Nov 2026 from the Makigami simulator of June 2026.","numberToConfirm":false,"contextures":["K₁ issue the permit","K₂ complete the justification"],"tool":null,"source":"full entry"},{"id":"CCR-ADM-0012","aliases":[],"domain":"ADM","title":"Nova Insurance — teaching model case","date":"2026-11","status":"Provisional","visibility":"public","kind":"Teaching case","signature":null,"verdict":null,"gate":null,"summary":"Model case for the course 'AI, Complexity and Leading in Transition'.","note":"","numberToConfirm":false,"contextures":[],"tool":null,"source":"summary only"},{"id":"CCR-ADM-0013","aliases":[],"domain":"ADM","title":"Business methodology pilot (client, anonymised)","date":"2026-09","status":"Provisional","visibility":"anonymise","kind":"Case","signature":null,"verdict":null,"gate":null,"summary":"A business methodology pilot on a process platform, read with P·L·T.","note":"","numberToConfirm":false,"contextures":[],"tool":null,"source":"summary only"},{"id":"CCR-RSA-0001","aliases":[],"domain":"RSA","title":"Fix or tow — make-safe and book","date":"2026-06","status":"Provisional","visibility":"public","kind":"Case","signature":null,"verdict":null,"gate":{"od":4},"summary":"Roadside assistance, future state: mobility now (fix on site, avoid tow cost) vs proper repair and safety. The binary is refused: make the vehicle safe and book a proper repair. Analogue of the SOFMAN offcut store.","note":"Restored 28 Nov 2026 from the June 2026 VSM work; cited in the steel-fabrication reading guide.","numberToConfirm":false,"contextures":["K₁ mobility now","K₂ proper repair and safety"],"tool":null,"source":"full entry"},{"id":"CCR-RSA-0002","aliases":[],"domain":"RSA","title":"Intake routing — self-service and duty of care","date":"2026-06","status":"Provisional","visibility":"public","kind":"Case","signature":null,"verdict":null,"gate":{"od":3},"summary":"Roadside assistance intake: self-service efficiency vs duty of care. Self-service by default, escalation to a person on a risk signal.","note":"Restored 28 Nov 2026 from the June 2026 VSM work.","numberToConfirm":false,"contextures":["K₁ self-service and cost","K₂ duty of care"],"tool":null,"source":"full entry"},{"id":"CCR-RSA-0003","aliases":[],"domain":"RSA","title":"Fleet positioning — utilisation and reserve","date":"2026-06","status":"Provisional","visibility":"public","kind":"Case","signature":null,"verdict":null,"gate":{"od":3},"summary":"Roadside assistance fleet: utilisation vs resilience reserve. A reserve that is deployed but releasable: useful now, released on the surge.","note":"Restored 28 Nov 2026 from the June 2026 VSM work.","numberToConfirm":false,"contextures":["K₁ utilisation","K₂ resilience reserve"],"tool":null,"source":"full entry"},{"id":"CCR-LAW-0001","aliases":[],"domain":"LAW","title":"Pinochet No 2","date":"","status":"Provisional","visibility":"public","kind":"Case","signature":null,"verdict":null,"gate":null,"summary":"The House of Lords setting aside its own judgment for apparent bias (1999), read with P·L·T.","note":"","numberToConfirm":false,"contextures":[],"tool":null,"source":"summary only"},{"id":"CCR-LAW-0002","aliases":[],"domain":"LAW","title":"BVerfG PSPP judgment","date":"","status":"Provisional","visibility":"public","kind":"Case","signature":null,"verdict":null,"gate":null,"summary":"The German Federal Constitutional Court's 2020 PSPP judgment on ECB bond purchases, read with P·L·T.","note":"","numberToConfirm":false,"contextures":[],"tool":null,"source":"summary only"},{"id":"CCR-LAW-0003","aliases":[],"domain":"LAW","title":"Morandi bridge verdict, Genoa","date":"","status":"Provisional","visibility":"public","kind":"Case","signature":null,"verdict":null,"gate":null,"summary":"The verdict on the collapse of the Morandi bridge in Genoa, read with P·L·T.","note":"","numberToConfirm":false,"contextures":[],"tool":null,"source":"summary only"},{"id":"CCR-LAW-0004","aliases":[],"domain":"LAW","title":"CJEU Pelham — Kraftwerk sampling","date":"","status":"Provisional","visibility":"public","kind":"Case","signature":null,"verdict":null,"gate":null,"summary":"The CJEU Pelham judgment on sampling Kraftwerk's 'Metall auf Metall', read with P·L·T.","note":"","numberToConfirm":false,"contextures":[],"tool":null,"source":"summary only"},{"id":"CCR-HIS-0001","aliases":[],"domain":"HIS","title":"Messinia","date":"2026-11","status":"Provisional","visibility":"public","kind":"Retrospective case","signature":null,"verdict":null,"gate":null,"summary":"First case in retrospective (historical) mode.","note":"","numberToConfirm":false,"contextures":[],"tool":null,"source":"summary only"},{"id":"CCR-ENV-0001","aliases":[],"domain":"ENV","title":"Emscher river","date":"2026-11","status":"Provisional","visibility":"public","kind":"Case","signature":null,"verdict":null,"gate":null,"summary":"The Emscher river as a nature-based solution, read with P·L·T; co-authored paper in preparation.","note":"","numberToConfirm":false,"contextures":[],"tool":null,"source":"summary only"}]};</script>
 <!-- CCR:END -->
+<!-- VSMF:BEGIN (generated by vsm/embed.mjs; do not edit here) -->
+<script>/*
+ * Future-state value stream: the prompt that asks Claude for a proposal, the cleaning of its
+ * answer, and the figures, which the page computes itself (never the model). Plain JavaScript
+ * with no imports, so the same text runs in the browser (embedded into index.html by
+ * vsm/embed.mjs) and in Node (the subscription server).
+ * P·L·T framework created by Alexander Tsigkas.
+ */
+const VSMF = (() => {
+  const LINKS = ['flow', 'fifo', 'supermarket', 'push'];
+  const str = (v, max = 400) => String(v ?? '').trim().slice(0, max);
+  const arr = (v) => (Array.isArray(v) ? v : []);
+  const num = (x) => { const n = Number(x); return x === null || x === '' || x === undefined || !Number.isFinite(n) || n < 0 ? null : n; };
+
+  /** Current-state figures, computed from the corrected table. */
+  function current(v) {
+    const days = (pcs, d) => d ?? (pcs != null && v.demand ? pcs / v.demand : null);
+    const stock = [...v.processes.map((p) => days(p.invPcs, p.invDays)), days(v.fgPcs, v.fgDays)];
+    const known = stock.filter((x) => x != null);
+    const avail = v.available || 28800;
+    const lead = known.length ? known.reduce((a, b) => a + b, 0) : null;
+    const va = v.processes.reduce((a, p) => a + (p.ct || 0), 0) || null;
+    return {
+      lead, va, ratio: lead && va ? va / (lead * avail + va) * 100 : null,
+      takt: v.demand ? avail / v.demand : null,
+      points: v.processes.filter((p) => p.invPcs || p.invDays).length + (v.fgPcs || v.fgDays ? 1 : 0),
+      steps: v.processes.length,
+      pcs: v.processes.reduce((a, p) => a + (p.invPcs || 0), 0) + (v.fgPcs || 0) || null,
+    };
+  }
+
+  function futurePrompt({ analysis, vsm, lang, note }) {
+    const language = { el: 'Greek (Modern Greek, plain everyday register)', en: 'English (plain everyday register, British spelling)', de: 'German (plain everyday register, standard German)' }[lang] || 'English';
+    const F = current(vsm);
+    const table = vsm.processes.map((p, i) => `${i}. ${p.name || 'step ' + (i + 1)} | stock before: ${p.invPcs ?? '?'} pcs / ${p.invDays ?? '?'} days | C/T ${p.ct ?? '?'} s | C/O ${p.co ?? '?'} min | uptime ${p.uptime ?? '?'} % | operators ${p.operators ?? '?'}`).join('\n');
+    const reading = {
+      logics: arr(analysis.logics).map((l, i) => `${i}. ${str(l.name, 80)}: ${str(l.wants, 160)}`),
+      meetingPoints: arr(analysis.thresholds).map((t) => `${str(t.title, 80)}: ${str(t.happens, 200)}`),
+      moves: arr(analysis.moves).map((m) => `${str(m.title, 80)}: ${str(m.how, 200)}`),
+    };
+    return `You are an experienced lean practitioner. Design the FUTURE-STATE value stream for the current state below. It is a proposal for a team to discuss in a workshop, not a final solution.
+
+CURRENT STATE (corrected by the user; "?" = unknown)
+${table}
+Finished goods: ${vsm.fgPcs ?? '?'} pcs / ${vsm.fgDays ?? '?'} days
+Customer demand: ${vsm.demand ?? '?'} pcs per day · available time: ${vsm.available ?? '? (assume 28,800 s)'} s per day · takt: ${F.takt ? Math.round(F.takt) + ' s' : 'unknown'}
+${note ? `\nCONSTRAINTS AND GOALS GIVEN BY THE USER (respect them strictly):\n${str(note, 1500)}\n` : ''}
+THE READING OF THIS VALUE STREAM (which logics meet, where they meet, the moves already proposed):
+${JSON.stringify(reading)}
+
+Design it the way a lean practitioner would, answering the eight future-state questions: takt; build to a finished-goods supermarket or ship directly; where continuous flow is possible; where supermarket pull is needed; the single pacemaker that receives the schedule; how the mix is levelled at the pacemaker; what increment of work is released; which improvements (kaizen) the design needs.
+Rules:
+- Use the step names of the current state. You may merge consecutive steps into one flow cell; list the merged current indices in "from".
+- Never invent figures. Keep each step's C/T, C/O and uptime from the current state unless a kaizen on that step says how it changes; for a flow cell, C/T = total work content of the merged steps divided by the number of operators. If a figure is unknown, use null.
+- "before" is the link INTO the step from the previous step (for the first step, from raw material): "flow" (one-piece flow, no stock), "fifo" (FIFO lane with a maximum), "supermarket" (pull from a supermarket with kanban), "push" (unchanged push stock; only where a change is not justified). Give "maxPcs" for fifo and supermarket, sized from demand and changeover or reliability, and explain the size in "why".
+- Exactly one pacemaker. Upstream of it material is pulled; downstream of it it flows (flow or fifo).
+- A step whose C/T would exceed takt needs a kaizen, or a second operator, or the proposal must say so in "assumptions".
+- Each improvement loop lists the steps it covers, a goal, at most four actions and one measurable KPI; number the loops in the order to implement (pacemaker loop first).
+- For each link and for the pacemaker, say in "why" in one sentence which two concerns from the reading it lets act together (for example the customer's rhythm and the economics of changeovers). Use lean terms; do not use P·L·T terms (contexture, transjunction, liminal, K/L/T).
+- Write all text in ${language}.
+
+Return ONLY JSON with exactly this shape:
+{"summary": string (2–3 sentences: the idea of the future state),
+ "shipping": "supermarket" | "ship", "fgMaxPcs": number or null, "fgWhy": string,
+ "steps": [{"name": string, "from": [current indices], "ct": number|null, "co": number|null, "uptime": number|null, "operators": number|null, "before": "flow"|"fifo"|"supermarket"|"push", "maxPcs": number|null, "why": string, "kaizen": string|null}],
+ "pacemaker": index into steps, "pacemakerWhy": string,
+ "schedule": string (how production control sends the schedule, to the pacemaker only),
+ "levelling": string|null (mix and volume levelling at the pacemaker; pitch if it can be set),
+ "supplier": string|null (delivery to the first supermarket), "customer": string|null (how the customer is served),
+ "loops": [{"name": string, "steps": [step indices], "goal": string, "actions": [string], "kpi": string}],
+ "assumptions": [string] (what the proposal takes for granted or could not know; at most 5)}`;
+  }
+
+  function clean(raw, vsm) {
+    const d = raw && typeof raw === 'object' ? raw : {};
+    const n = vsm.processes.length;
+    const steps = arr(d.steps).slice(0, 10).map((s, i) => ({
+      name: str(s.name, 80) || `#${i + 1}`,
+      from: arr(s.from).map(Number).filter((j) => Number.isInteger(j) && j >= 0 && j < n),
+      ct: num(s.ct), co: num(s.co), uptime: num(s.uptime) != null ? Math.min(100, num(s.uptime)) : null, operators: num(s.operators),
+      before: LINKS.includes(s.before) ? s.before : 'push',
+      maxPcs: num(s.maxPcs), why: str(s.why, 300), kaizen: s.kaizen ? str(s.kaizen, 240) : null,
+    }));
+    if (!steps.length) throw new Error('empty future state');
+    const pm = Number(d.pacemaker);
+    const loops = arr(d.loops).slice(0, 6).map((l, i) => ({
+      name: str(l.name, 80) || `Loop ${i + 1}`,
+      steps: arr(l.steps).map(Number).filter((j) => Number.isInteger(j) && j >= 0 && j < steps.length),
+      goal: str(l.goal, 240), actions: arr(l.actions).slice(0, 4).map((a) => str(a, 200)).filter(Boolean), kpi: str(l.kpi, 160),
+    }));
+    return {
+      summary: str(d.summary, 700),
+      shipping: d.shipping === 'ship' ? 'ship' : 'supermarket', fgMaxPcs: num(d.fgMaxPcs), fgWhy: str(d.fgWhy, 300),
+      steps, pacemaker: Number.isInteger(pm) && pm >= 0 && pm < steps.length ? pm : steps.length - 1, pacemakerWhy: str(d.pacemakerWhy, 300),
+      schedule: str(d.schedule, 300), levelling: d.levelling ? str(d.levelling, 300) : null,
+      supplier: d.supplier ? str(d.supplier, 240) : null, customer: d.customer ? str(d.customer, 240) : null,
+      loops, assumptions: arr(d.assumptions).slice(0, 5).map((a) => str(a, 240)).filter(Boolean),
+    };
+  }
+
+  /** Future-state figures from the (possibly edited) proposal. Stock before a push link keeps its current size. */
+  function figures(f, v) {
+    const avail = v.available || 28800, dem = v.demand || null;
+    const curDays = (j) => { const p = v.processes[j]; if (!p) return null; return p.invDays ?? (p.invPcs != null && dem ? p.invPcs / dem : null); };
+    const links = f.steps.map((s) => {
+      if (s.before === 'flow') return { days: 0, pcs: 0 };
+      if (s.before === 'push') { const j = s.from.length ? Math.min(...s.from) : null; const d = j == null ? null : curDays(j); const p = j == null ? null : v.processes[j].invPcs; return { days: d, pcs: p ?? (d != null && dem ? d * dem : null) }; }
+      return { days: s.maxPcs != null && dem ? s.maxPcs / dem : null, pcs: s.maxPcs };
+    });
+    const fgPcs = f.shipping === 'ship' ? 0 : f.fgMaxPcs;
+    const fg = { days: fgPcs != null && dem ? fgPcs / dem : (f.shipping === 'ship' ? 0 : null), pcs: fgPcs };
+    const all = [...links, fg];
+    const known = all.filter((x) => x.days != null);
+    const lead = known.length === all.length ? known.reduce((a, b) => a + b.days, 0) : null;
+    const va = f.steps.reduce((a, s) => a + (s.ct || 0), 0) || null;
+    const takt = dem ? avail / dem : null;
+    return {
+      links, fg, lead, va, takt, ratio: lead != null && va ? va / (lead * avail + va) * 100 : null,
+      points: all.filter((x) => x.pcs).length, steps: f.steps.length,
+      pcs: all.every((x) => x.pcs != null) ? all.reduce((a, b) => a + b.pcs, 0) : null,
+      over: f.steps.map((s) => !!(takt && s.ct && s.ct > takt)),
+      missing: all.length - known.length,
+    };
+  }
+
+  return { LINKS, current, futurePrompt, clean, figures };
+})();
+
+if (typeof module !== 'undefined' && module.exports) module.exports = VSMF;
+</script>
+<!-- VSMF:END -->
 <script>
 const $ = (s) => document.querySelector(s);
 const esc = (s) => String(s ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
@@ -376,7 +512,7 @@ const T = {
       process: 'Διεργασία', ct: 'C/T (s)', co: 'C/O (min)', up: 'Uptime (%)', ops: 'Χειριστές', invPcs: 'Απόθεμα πριν (τεμ.)', invDays: 'Απόθεμα πριν (ημ.)',
       fg: 'Απόθεμα τελικού προϊόντος', demand: 'Ζήτηση (τεμ./ημέρα)', avail: 'Διαθέσιμος χρόνος (s/ημέρα)',
       lead: 'Χρόνος διέλευσης', va: 'Χρόνος προστιθέμενης αξίας', ratio: 'Ποσοστό αξίας', takt: 'Takt time', bottleneck: 'Στενωπός',
-      days: 'ημέρες', s: 's', over: 'πάνω από το takt', unread: 'Δεν διαβάστηκαν καθαρά', basis: 'Το ποσοστό αξίας υπολογίζεται επί του διαθέσιμου χρόνου ανά ημέρα', assumed: '(υπόθεση: μία βάρδια 8 ωρών)' },
+      days: 'ημέρες', s: 's', over: 'πάνω από το takt', unread: 'Δεν διαβάστηκαν καθαρά', basis: 'Το ποσοστό αξίας υπολογίζεται επί του διαθέσιμου χρόνου ανά ημέρα', assumed: '(υπόθεση: μία βάρδια 8 ωρών)', fut: {"title": "Μελλοντική κατάσταση", "intro": "Το Claude προτείνει πώς μπορεί να κυλά αυτή η ροή αξίας, με βάση τους αριθμούς του πίνακα και την ανάγνωση. Τους δείκτες τους υπολογίζει η σελίδα, όχι το Claude. Είναι παράδειγμα για συζήτηση με την ομάδα, όχι λύση.", "noteLabel": "Τι δεν αλλάζει και ποιος είναι ο στόχος (προαιρετικό)", "notePh": "π.χ. Η χύτευση και η θερμική κατεργασία μένουν όπως είναι· στόχος χρόνος διέλευσης κάτω από 5 ημέρες.", "go": "Πρόταση μελλοντικής κατάστασης", "again": "Νέα πρόταση", "working": "Το Claude σχεδιάζει τη μελλοντική κατάσταση…", "failed": "Η πρόταση δεν ολοκληρώθηκε. Δοκιμάστε ξανά.", "needDemand": "Συμπληρώστε τη ζήτηση στον πίνακα πιο πάνω, για να υπολογιστούν το takt και οι ημέρες αποθέματος.", "example": "Πρόταση του Claude — παράδειγμα για συζήτηση, όχι λύση", "hMap": "Ο χάρτης της μελλοντικής κατάστασης", "hCompare": "Σήμερα και μετά", "now": "Σήμερα", "then": "Μελλοντική", "hSteps": "Οι διεργασίες της μελλοντικής ροής", "editNote": "Μπορείτε να αλλάξετε τύπο σύνδεσης, μεγέθη και χρόνους· ο χάρτης και οι δείκτες ξαναϋπολογίζονται.", "link": "Σύνδεση πριν", "max": "Μέγ. τεμ.", "links": {"flow": "Συνεχής ροή", "fifo": "FIFO", "supermarket": "Supermarket (pull)", "push": "Push (όπως σήμερα)"}, "pacemaker": "Βηματοδότης (pacemaker)", "pc": "Προγραμματισμός παραγωγής", "schedule": "Πρόγραμμα", "levelling": "Εξομάλυνση", "supplier": "Προμηθευτής", "customer": "Πελάτης", "orders": "παραγγελίες", "shipping": {"supermarket": "Supermarket τελικού προϊόντος", "ship": "Απευθείας αποστολή"}, "fg": "Τελικό προϊόν", "hPlan": "Σχέδιο εφαρμογής ανά βρόχο", "loop": "Βρόχος", "goal": "Στόχος", "kpi": "Δείκτης", "hKaizen": "Βελτιώσεις (kaizen)", "hAssume": "Τι προϋποθέτει η πρόταση", "why": "Γιατί", "merges": "ενώνει", "inv": "Απόθεμα (τεμ.)", "points": "Σημεία αποθέματος", "steps": "Διεργασίες", "missing": "Για κάποια σύνδεση λείπει μέγεθος· ο χρόνος διέλευσης θα υπολογιστεί όταν συμπληρωθεί.", "lt": "Χρόνος διέλευσης", "vat": "Προστιθέμενη αξία", "d": "ημ."} },
   },
   en: {
     tagline: 'See what meets in a photo, and what would bring it into contact.',
@@ -414,7 +550,7 @@ const T = {
       process: 'Process', ct: 'C/T (s)', co: 'C/O (min)', up: 'Uptime (%)', ops: 'Operators', invPcs: 'Stock before (pcs)', invDays: 'Stock before (days)',
       fg: 'Finished-goods stock', demand: 'Demand (pcs/day)', avail: 'Available time (s/day)',
       lead: 'Production lead time', va: 'Value-added time', ratio: 'Value-added share', takt: 'Takt time', bottleneck: 'Bottleneck',
-      days: 'days', s: 's', over: 'above takt', unread: 'Not clearly readable', basis: 'The value-added share is taken over the available time per day', assumed: '(assumed: one 8-hour shift)' },
+      days: 'days', s: 's', over: 'above takt', unread: 'Not clearly readable', basis: 'The value-added share is taken over the available time per day', assumed: '(assumed: one 8-hour shift)', fut: {"title": "Future state", "intro": "Claude proposes how this value stream could flow, from the numbers in the table and the reading. The page computes the figures, not Claude. It is an example for discussion with the team, not a solution.", "noteLabel": "What cannot change, and the goal (optional)", "notePh": "e.g. Die casting and heat treatment stay as they are; target lead time under 5 days.", "go": "Propose a future state", "again": "New proposal", "working": "Claude is designing the future state…", "failed": "The proposal did not finish. Please try again.", "needDemand": "Fill in the demand in the table above, so that takt and stock days can be calculated.", "example": "Claude’s proposal — an example for discussion, not a solution", "hMap": "The future-state map", "hCompare": "Now and after", "now": "Today", "then": "Future", "hSteps": "The processes of the future flow", "editNote": "You can change the link type, the sizes and the times; the map and the figures recalculate.", "link": "Link before", "max": "Max pcs", "links": {"flow": "Continuous flow", "fifo": "FIFO", "supermarket": "Supermarket (pull)", "push": "Push (as today)"}, "pacemaker": "Pacemaker", "pc": "Production control", "schedule": "Schedule", "levelling": "Levelling", "supplier": "Supplier", "customer": "Customer", "orders": "orders", "shipping": {"supermarket": "Finished-goods supermarket", "ship": "Ship directly"}, "fg": "Finished goods", "hPlan": "Implementation plan by loop", "loop": "Loop", "goal": "Goal", "kpi": "KPI", "hKaizen": "Improvements (kaizen)", "hAssume": "What the proposal assumes", "why": "Why", "merges": "merges", "inv": "Stock (pcs)", "points": "Stock points", "steps": "Processes", "missing": "A size is missing for some link; the lead time is calculated once it is filled in.", "lt": "Lead time", "vat": "Value added", "d": "d"} },
   },
   de: {
     tagline: 'Sehen, was sich auf einem Foto begegnet – und was es in Kontakt bringen würde.',
@@ -452,7 +588,7 @@ const T = {
       process: 'Prozess', ct: 'ZZ (s)', co: 'Rüstzeit (min)', up: 'Verfügbarkeit (%)', ops: 'Werker', invPcs: 'Bestand davor (Stk.)', invDays: 'Bestand davor (Tage)',
       fg: 'Fertigwarenbestand', demand: 'Bedarf (Stk./Tag)', avail: 'Verfügbare Zeit (s/Tag)',
       lead: 'Durchlaufzeit', va: 'Wertschöpfungszeit', ratio: 'Wertschöpfungsanteil', takt: 'Taktzeit', bottleneck: 'Engpass',
-      days: 'Tage', s: 's', over: 'über Takt', unread: 'Nicht klar lesbar', basis: 'Der Wertschöpfungsanteil bezieht sich auf die verfügbare Zeit pro Tag', assumed: '(angenommen: eine 8-Stunden-Schicht)' },
+      days: 'Tage', s: 's', over: 'über Takt', unread: 'Nicht klar lesbar', basis: 'Der Wertschöpfungsanteil bezieht sich auf die verfügbare Zeit pro Tag', assumed: '(angenommen: eine 8-Stunden-Schicht)', fut: {"title": "Soll-Zustand", "intro": "Claude schlägt vor, wie dieser Wertstrom fließen könnte, ausgehend von den Zahlen der Tabelle und der Lesart. Die Kennzahlen berechnet die Seite, nicht Claude. Es ist ein Beispiel zur Diskussion im Team, keine Lösung.", "noteLabel": "Was sich nicht ändern kann, und das Ziel (optional)", "notePh": "z. B. Druckguss und Wärmebehandlung bleiben wie sie sind; Ziel: Durchlaufzeit unter 5 Tagen.", "go": "Soll-Zustand vorschlagen", "again": "Neuer Vorschlag", "working": "Claude entwirft den Soll-Zustand…", "failed": "Der Vorschlag wurde nicht fertig. Bitte noch einmal versuchen.", "needDemand": "Tragen Sie oben in der Tabelle den Bedarf ein, damit Takt und Bestandstage berechnet werden können.", "example": "Vorschlag von Claude — ein Beispiel zur Diskussion, keine Lösung", "hMap": "Die Soll-Wertstromkarte", "hCompare": "Heute und danach", "now": "Heute", "then": "Soll", "hSteps": "Die Prozesse des Soll-Flusses", "editNote": "Sie können Verbindungsart, Größen und Zeiten ändern; Karte und Kennzahlen rechnen neu.", "link": "Verbindung davor", "max": "Max. Stk.", "links": {"flow": "Fließfertigung", "fifo": "FIFO", "supermarket": "Supermarkt (Pull)", "push": "Push (wie heute)"}, "pacemaker": "Schrittmacher (Pacemaker)", "pc": "Produktionssteuerung", "schedule": "Plan", "levelling": "Nivellierung", "supplier": "Lieferant", "customer": "Kunde", "orders": "Aufträge", "shipping": {"supermarket": "Fertigwaren-Supermarkt", "ship": "Direkt versenden"}, "fg": "Fertigware", "hPlan": "Umsetzungsplan nach Schleifen", "loop": "Schleife", "goal": "Ziel", "kpi": "Kennzahl", "hKaizen": "Verbesserungen (Kaizen)", "hAssume": "Was der Vorschlag voraussetzt", "why": "Warum", "merges": "fasst zusammen", "inv": "Bestand (Stk.)", "points": "Bestandspunkte", "steps": "Prozesse", "missing": "Für eine Verbindung fehlt eine Größe; die Durchlaufzeit wird berechnet, sobald sie eingetragen ist.", "lt": "Durchlaufzeit", "vat": "Wertschöpfung", "d": "T"} },
   },
 };
 
@@ -701,6 +837,7 @@ function render() {
     ${(d.open || []).length ? `<h3>${r('hOpen')}</h3><ul class="qs">${d.open.map((q) => `<li>${esc(q)}</li>`).join('')}</ul>` : ''}
     ${d.limits ? `<p class="muted"><strong>${r(d.source ? 'hLimitsFile' : 'hLimits')}:</strong> ${esc(d.limits)}</p>` : ''}`;
   renderCcr();
+  renderFuture();
 }
 
 const fmt = (n, dec = 0) => n == null ? '—' : Number(n).toLocaleString({ el: 'el-GR', en: 'en-GB', de: 'de-DE' }[lang], { maximumFractionDigits: dec, minimumFractionDigits: 0 });
@@ -741,8 +878,229 @@ document.addEventListener('input', (e) => {
     const n = parseFloat(el.value.replace(',', '.')); v[el.dataset.top] = Number.isFinite(n) ? n : null;
   } else return;
   const box = $('#vsmFigs'); if (box) box.innerHTML = vsmFigsHtml(v);
+  refreshFuture();
 });
 document.addEventListener('change', (e) => { if (e.target.closest('table.vsm, [data-top]') && current.at) updateHistory(); });
+
+// ───────── Future state (VSM) ─────────
+let futBusy = false;
+const FT = () => t('vsm').fut;
+function renderFuture() {
+  const box = $('#future'); if (!box) return;
+  const d = current.data, v = d && d.vsm;
+  const ok = !!(v && v.processes && v.processes.length && !current.example && typeof VSMF !== 'undefined');
+  box.classList.toggle('hidden', !ok);
+  if (!ok) return;
+  const U = FT(), f = d.future;
+  box.innerHTML = `<h2>${U.title}</h2><p class="muted">${U.intro}</p>
+    <label class="futnote"><span>${U.noteLabel}</span><textarea id="futNote" rows="2" maxlength="1500" placeholder="${esc(U.notePh)}">${esc(f ? f.note || '' : (current.futNote || ''))}</textarea></label>
+    ${v.demand ? '' : `<p class="note">${U.needDemand}</p>`}
+    <div class="row"><button class="btn${f ? ' ghost' : ''}" id="futGo" ${futBusy ? 'disabled' : ''}>${f ? U.again : U.go}</button></div>
+    ${futBusy ? `<p class="status"><span class="spinner" aria-hidden="true"></span>${U.working}</p>` : ''}
+    ${f ? futureBody(f, v) : ''}`;
+}
+function futureBody(f, v) {
+  const U = FT(), F = VSMF.figures(f, v);
+  const sel = (i, val) => `<select data-fs="${i}" data-ff="before" aria-label="${U.link}">${VSMF.LINKS.map((k) => `<option value="${k}" ${k === val ? 'selected' : ''}>${U.links[k]}</option>`).join('')}</select>`;
+  const cell = (i, k, val) => `<td><input inputmode="decimal" data-fs="${i}" data-ff="${k}" value="${val ?? ''}" aria-label="${k}"></td>`;
+  const kz = f.steps.map((s, i) => s.kaizen ? { i, s } : null).filter(Boolean);
+  return `<p class="example" style="margin-top:14px">${U.example}</p>
+    <p>${esc(f.summary)}</p>
+    <h3>${U.hMap}</h3>
+    <div class="tablewrap futmap" id="futMap">${futureSvg(f, F, v)}</div>
+    <h3>${U.hCompare}</h3><div id="futCmp">${futureCompare(f, v)}</div>
+    <h3>${U.hSteps}</h3><p class="muted">${U.editNote}</p>
+    <div class="tablewrap"><table class="vsm"><thead><tr><th>${t('vsm').process}</th><th>${U.link}</th><th>${U.max}</th><th>${t('vsm').ct}</th><th>${t('vsm').co}</th><th>${t('vsm').up}</th><th>${t('vsm').ops}</th></tr></thead><tbody>
+    ${f.steps.map((s, i) => `<tr><td><input class="name" data-fs="${i}" data-ff="name" value="${esc(s.name)}" aria-label="${t('vsm').process}">${i === f.pacemaker ? `<br><small class="pm">${U.pacemaker}</small>` : ''}${s.from.length > 1 ? `<br><small class="muted">${U.merges}: ${s.from.map((j) => esc(v.processes[j]?.name || '#' + (j + 1))).join(' + ')}</small>` : ''}</td>
+      <td>${sel(i, s.before)}</td>${cell(i, 'maxPcs', s.maxPcs)}${cell(i, 'ct', s.ct)}${cell(i, 'co', s.co)}${cell(i, 'uptime', s.uptime)}${cell(i, 'operators', s.operators)}</tr>`).join('')}
+    <tr><td>${U.fg}</td><td><select data-fg="shipping" aria-label="${U.fg}">${['supermarket', 'ship'].map((k) => `<option value="${k}" ${k === f.shipping ? 'selected' : ''}>${U.shipping[k]}</option>`).join('')}</select></td><td><input inputmode="decimal" data-fg="fgMaxPcs" value="${f.fgMaxPcs ?? ''}" aria-label="${U.max}"></td><td colspan="4"></td></tr>
+    </tbody></table></div>
+    <dl class="futwhy">
+      <dt>${U.pacemaker}: ${esc(f.steps[f.pacemaker]?.name || '')}</dt><dd>${esc(f.pacemakerWhy)}</dd>
+      ${f.steps.map((s, i) => s.why ? `<dt>${U.links[s.before]} → ${esc(s.name)}</dt><dd>${esc(s.why)}</dd>` : '').join('')}
+      ${f.fgWhy ? `<dt>${U.shipping[f.shipping]}</dt><dd>${esc(f.fgWhy)}</dd>` : ''}
+      ${f.schedule ? `<dt>${U.schedule}</dt><dd>${esc(f.schedule)}</dd>` : ''}
+      ${f.levelling ? `<dt>${U.levelling}</dt><dd>${esc(f.levelling)}</dd>` : ''}
+      ${f.supplier ? `<dt>${U.supplier}</dt><dd>${esc(f.supplier)}</dd>` : ''}
+      ${f.customer ? `<dt>${U.customer}</dt><dd>${esc(f.customer)}</dd>` : ''}
+    </dl>
+    ${kz.length ? `<h3>${U.hKaizen}</h3><ol class="qs">${kz.map(({ i, s }, k) => `<li><strong>${esc(s.name)}:</strong> ${esc(s.kaizen)}</li>`).join('')}</ol>` : ''}
+    ${f.loops.length ? `<h3>${U.hPlan}</h3>${f.loops.map((l, k) => `<div class="item"><span class="num move">${k + 1}</span><div style="display:grid;gap:4px">
+        <strong>${esc(l.name)}</strong>${l.steps.length ? `<span class="muted">${l.steps.map((j) => esc(f.steps[j]?.name || '')).join(' · ')}</span>` : ''}
+        <p><span class="muted">${U.goal}:</span> ${esc(l.goal)}</p>
+        ${l.actions.length ? `<ul class="qs">${l.actions.map((a) => `<li>${esc(a)}</li>`).join('')}</ul>` : ''}
+        <p class="muted">${U.kpi}: ${esc(l.kpi)}</p></div></div>`).join('')}` : ''}
+    ${f.assumptions.length ? `<h3>${U.hAssume}</h3><ul class="qs">${f.assumptions.map((a) => `<li>${esc(a)}</li>`).join('')}</ul>` : ''}`;
+}
+function futureCompare(f, v) {
+  const U = FT(), V = t('vsm'), C = VSMF.current(v), F = VSMF.figures(f, v);
+  const row = (label, a, b, dec = 0, unit = '') => `<tr><td>${label}</td><td>${a == null ? '—' : fmt(a, dec) + unit}</td><td><strong>${b == null ? '—' : fmt(b, dec) + unit}</strong></td></tr>`;
+  return `<div class="tablewrap"><table class="vsm"><thead><tr><th></th><th>${U.now}</th><th>${U.then}</th></tr></thead><tbody>
+    ${row(`${V.lead} (${V.days})`, C.lead, F.lead, 1)}
+    ${row(`${V.va} (${V.s})`, C.va, F.va)}
+    ${row(V.ratio, C.ratio, F.ratio, 2, '%')}
+    ${row(U.inv, C.pcs, F.pcs)}
+    ${row(U.points, C.points, F.points)}
+    ${row(U.steps, C.steps, F.steps)}
+    ${row(`${V.takt} (${V.s})`, C.takt, F.takt)}
+    </tbody></table></div>${F.missing && v.demand ? `<p class="muted">${U.missing}</p>` : ''}${F.over.some(Boolean) ? `<p class="note">${f.steps.filter((s, i) => F.over[i]).map((s) => esc(s.name)).join(', ')}: ${V.over}.</p>` : ''}`;
+}
+
+// The map, drawn with the usual VSM symbols.
+function futureSvg(f, F, v) {
+  const U = FT(), n = f.steps.length, BW = 124, G = 96, X0 = 130;
+  const bx = (i) => X0 + G + i * (BW + G);
+  const lastEnd = X0 + n * (BW + G);
+  const W = lastEnd + G + 170;
+  const loops = f.loops.filter((l) => l.steps.length);
+  const Y = { pc: 24, box: 190, data: 246, sym: 218 };
+  const yLoops = Y.data + 92, yTl = yLoops + loops.length * 22 + 30, H = yTl + 70;
+  const T = (x, y, s, o = {}) => `<text x="${x}" y="${y}" text-anchor="${o.a || 'middle'}" font-size="${o.fs || 12}" ${o.w ? `font-weight="${o.w}"` : ''} fill="${o.c || 'var(--ink)'}">${esc(String(s))}</text>`;
+  const wrap = (s, max = 16) => { const w = String(s).split(/\s+/), out = ['']; for (const x of w) { if ((out[out.length - 1] + ' ' + x).trim().length > max && out[out.length - 1]) out.push(x); else out[out.length - 1] = (out[out.length - 1] + ' ' + x).trim(); } return out.slice(0, 2); };
+  const arrow = (x1, y1, x2, y2, o = {}) => `<line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" stroke="${o.c || 'var(--ink)'}" stroke-width="${o.sw || 1.6}" ${o.dash ? 'stroke-dasharray="5 4"' : ''} marker-end="url(#fa)"/>`;
+  const factory = (x, y, label) => `<path d="M${x} ${y + 50} V${y + 14} l20 -12 v12 l20 -12 v12 l20 -12 v12 l20 -12 V${y + 50} Z" fill="var(--paper)" stroke="var(--ink)" stroke-width="1.5"/>${T(x + 40, y + 66, label, { fs: 12, w: 600 })}`;
+  const pcs = (x) => x == null ? '' : fmt(x);
+  let s = '';
+  // Supplier, customer, production control.
+  const supX = 20, cusX = lastEnd + G + 30;
+  s += factory(supX, Y.box - 20, U.supplier) + factory(cusX, Y.box - 20, U.customer);
+  const pcW = 220, pcX = W / 2 - pcW / 2;
+  s += `<rect x="${pcX}" y="${Y.pc}" width="${pcW}" height="46" rx="4" fill="var(--paper)" stroke="var(--ink)" stroke-width="1.5"/>${T(W / 2, Y.pc + 28, U.pc, { w: 600 })}`;
+  s += arrow(cusX + 40, Y.box - 30, pcX + pcW, Y.pc + 23, { dash: true }) + T(cusX + 40 - 0.22 * (cusX + 40 - pcX - pcW), Y.box - 30 - 0.22 * (Y.box - 30 - Y.pc - 23) - 8, U.orders, { fs: 11, c: 'var(--muted)' });
+  s += arrow(pcX, Y.pc + 23, supX + 40, Y.box - 30, { dash: true });
+  // Schedule to the pacemaker, through a levelling box if there is one.
+  const pmX = bx(f.pacemaker) + BW / 2;
+  if (f.levelling) {
+    s += `<rect x="${pmX - 34}" y="${Y.box - 74}" width="68" height="30" fill="var(--paper)" stroke="var(--ink)" stroke-width="1.5"/>${T(pmX, Y.box - 54, 'OXOX', { fs: 13, w: 700 })}`;
+    s += arrow(W / 2, Y.pc + 46, pmX, Y.box - 76, { dash: true }) + arrow(pmX, Y.box - 44, pmX, Y.box - 4, { dash: true });
+  } else s += arrow(W / 2, Y.pc + 46, pmX, Y.box - 4, { dash: true });
+  s += T(pmX - 10, Y.box - 84, U.schedule, { fs: 11, a: 'end', c: 'var(--muted)' });
+  // Links (incoming to each step) and the finished-goods link.
+  const symbol = (type, cx, maxPcs, toX, fromX) => {
+    const y = Y.sym;
+    if (type === 'flow') return arrow(fromX, y, toX - 2, y);
+    if (type === 'fifo') return arrow(fromX, y, cx - 30, y) + `<line x1="${cx - 28}" y1="${y - 12}" x2="${cx + 28}" y2="${y - 12}" stroke="var(--ink)" stroke-width="1.6"/><line x1="${cx - 28}" y1="${y + 12}" x2="${cx + 28}" y2="${y + 12}" stroke="var(--ink)" stroke-width="1.6"/>${T(cx, y + 4, 'FIFO', { fs: 11, w: 700 })}${maxPcs != null ? T(cx, y + 28, '≤ ' + pcs(maxPcs), { fs: 11 }) : ''}` + arrow(cx + 30, y, toX - 2, y);
+    if (type === 'supermarket') return arrow(fromX, y, cx - 18, y) + `<path d="M${cx - 16} ${y - 20} H${cx + 14} V${y + 20} H${cx - 16} M${cx - 16} ${y - 7} H${cx + 14} M${cx - 16} ${y + 7} H${cx + 14}" fill="none" stroke="var(--ink)" stroke-width="1.8"/>${maxPcs != null ? T(cx, y + 36, 'max ' + pcs(maxPcs), { fs: 11 }) : ''}` + arrow(cx + 16, y, toX - 2, y)
+      + `<path d="M${toX + 10} ${Y.box - 2} C${toX} ${y - 60}, ${cx + 10} ${y - 60}, ${cx + 4} ${y - 24}" fill="none" stroke="var(--ink)" stroke-width="1.3" stroke-dasharray="4 3" marker-end="url(#fa)"/>`;
+    // push: striped arrow and an inventory triangle
+    return `<polygon points="${cx},${y - 50} ${cx + 15},${y - 25} ${cx - 15},${y - 25}" fill="var(--paper)" stroke="var(--ink)" stroke-width="1.4"/>${T(cx, y - 30, 'I', { fs: 12, w: 700 })}${maxPcs != null ? T(cx, y - 56, pcs(maxPcs), { fs: 11 }) : ''}`
+      + `<rect x="${fromX}" y="${y - 5}" width="${toX - fromX - 12}" height="10" fill="url(#fpush)" stroke="var(--ink)" stroke-width="1"/><polygon points="${toX - 12},${y - 10} ${toX - 1},${y} ${toX - 12},${y + 10}" fill="var(--ink)"/>`;
+  };
+  f.steps.forEach((st, i) => {
+    const toX = bx(i), fromX = i ? bx(i - 1) + BW : supX + 82, cx = (fromX + toX) / 2;
+    const size = st.before === 'push' ? F.links[i].pcs : st.maxPcs;
+    s += symbol(st.before, cx, size, toX, fromX);
+  });
+  const fgCx = lastEnd + G / 2 - 6;
+  s += f.shipping === 'ship' ? arrow(lastEnd, Y.sym, cusX - 2, Y.sym) : symbol('supermarket', fgCx, f.fgMaxPcs, cusX, lastEnd).replace(/<path d="M[\d.]+ [\d.]+ C[^"]*"[^>]*\/>$/, '');
+  // Process boxes, data boxes, kaizen bursts.
+  let kz = 0;
+  f.steps.forEach((st, i) => {
+    const x = bx(i), pm = i === f.pacemaker, over = F.over[i];
+    s += `<rect x="${x}" y="${Y.box}" width="${BW}" height="56" fill="var(--card, var(--paper))" stroke="${pm ? 'var(--accent)' : 'var(--ink)'}" stroke-width="${pm ? 3 : 1.6}"/>`;
+    wrap(st.name).forEach((ln, k, a) => { s += T(x + BW / 2, Y.box + 26 + (k - (a.length - 1) / 2) * 15, ln, { fs: 12.5, w: 600 }); });
+    if (pm) s += T(x + BW / 2, Y.box + 52, U.pacemaker.split(' (')[0], { fs: 10, c: 'var(--accent)', w: 700 });
+    s += `<rect x="${x}" y="${Y.data}" width="${BW}" height="74" fill="none" stroke="var(--ink)" stroke-width="1"/>`;
+    [['C/T', st.ct, 's', over], ['C/O', st.co, 'min'], ['Uptime', st.uptime, '%'], ['Op.', st.operators, '']].forEach(([k, val, u, red], r) => {
+      s += T(x + 8, Y.data + 17 + r * 17, `${k} = ${val == null ? '—' : fmt(val, 1) + (u ? ' ' + u : '')}`, { a: 'start', fs: 11.5, c: red ? 'var(--signal)' : 'var(--ink)', w: red ? 700 : 0 });
+    });
+    if (st.kaizen) {
+      kz++;
+      const cx = x + BW - 6, cy = Y.box - 14, pts = [];
+      for (let k = 0; k < 16; k++) { const rr = k % 2 ? 9 : 17, a = Math.PI * k / 8; pts.push(`${(cx + rr * Math.cos(a)).toFixed(1)},${(cy + rr * Math.sin(a)).toFixed(1)}`); }
+      s += `<polygon points="${pts.join(' ')}" fill="var(--signal)" opacity=".9"/>${T(cx, cy + 4, kz, { fs: 11, w: 700, c: '#fff' })}`;
+    }
+  });
+  // Improvement loops.
+  loops.forEach((l, k) => {
+    const a = Math.min(...l.steps), b = Math.max(...l.steps), y = yLoops + k * 22;
+    s += `<rect x="${bx(a) - 6}" y="${y}" width="${Math.max(bx(b) + BW - bx(a) + 12, (String(l.name).length + 3) * 6.6 + 16)}" height="16" rx="8" fill="none" stroke="var(--${'abcd'[k % 4]})" stroke-width="2" stroke-dasharray="6 3"/>${T(bx(a) + 6, y + 12, `${k + 1}. ${l.name}`, { a: 'start', fs: 11, c: `var(--${'abcd'[k % 4]})`, w: 600 })}`;
+  });
+  // Timeline: stock days up, cycle times down; totals on the right.
+  const up = yTl, dn = yTl + 26;
+  let path = `M${X0} ${up}`;
+  f.steps.forEach((st, i) => {
+    const x = bx(i);
+    path += ` H${x} V${dn} H${x + BW} V${up}`;
+    const dd = F.links[i].days;
+    s += T((i ? bx(i - 1) + BW : X0) + G / 2, up - 6, dd == null ? '—' : fmt(dd, 2) + ' ' + U.d, { fs: 11 });
+    s += T(x + BW / 2, dn + 16, st.ct == null ? '—' : fmt(st.ct) + ' s', { fs: 11 });
+  });
+  path += ` H${lastEnd + G}`;
+  s += T(lastEnd + G / 2, up - 6, F.fg.days == null ? '—' : fmt(F.fg.days, 2) + ' ' + U.d, { fs: 11 });
+  s += `<path d="${path}" fill="none" stroke="var(--ink)" stroke-width="1.6"/>`;
+  s += `<rect x="${cusX - 10}" y="${up - 18}" width="150" height="58" fill="var(--paper)" stroke="var(--ink)"/>${T(cusX, up - 2, `${U.lt}: ${F.lead == null ? '—' : fmt(F.lead, 1) + ' ' + U.d}`, { a: 'start', fs: 11, w: 700 })}${T(cusX, up + 16, `${U.vat}: ${F.va == null ? '—' : fmt(F.va) + ' s'}`, { a: 'start', fs: 11 })}${T(cusX, up + 34, `Takt: ${F.takt == null ? '—' : fmt(F.takt) + ' s'}`, { a: 'start', fs: 11 })}`;
+  return `<svg viewBox="0 0 ${W} ${H}" style="width:100%;min-width:${Math.min(W, 760)}px;height:auto;display:block" role="img" aria-label="${esc(U.hMap)}" font-family="system-ui, sans-serif">
+    <defs><marker id="fa" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="var(--ink)"/></marker>
+    <pattern id="fpush" width="8" height="10" patternUnits="userSpaceOnUse" patternTransform="skewX(-35)"><rect width="4" height="10" fill="var(--ink)"/></pattern></defs>${s}</svg>`;
+}
+
+function refreshFuture() {
+  const d = current.data, f = d && d.future, v = d && d.vsm; if (!f || !v) return;
+  const F = VSMF.figures(f, v);
+  const m = $('#futMap'); if (m) m.innerHTML = futureSvg(f, F, v);
+  const c = $('#futCmp'); if (c) c.innerHTML = futureCompare(f, v);
+}
+document.addEventListener('input', (e) => {
+  const el = e.target, f = current.data && current.data.future;
+  if (el.id === 'futNote') { if (f) f.note = el.value; else current.futNote = el.value; return; }
+  if (!f) return;
+  if (el.dataset.fs !== undefined) {
+    const st = f.steps[+el.dataset.fs]; if (!st) return;
+    const k = el.dataset.ff;
+    if (k === 'name') st.name = el.value;
+    else if (k === 'before') st.before = el.value;
+    else { const n = parseFloat(el.value.replace(',', '.')); st[k] = Number.isFinite(n) && n >= 0 ? n : null; }
+  } else if (el.dataset.fg) {
+    if (el.dataset.fg === 'shipping') f.shipping = el.value;
+    else { const n = parseFloat(el.value.replace(',', '.')); f.fgMaxPcs = Number.isFinite(n) && n >= 0 ? n : null; }
+  } else return;
+  refreshFuture();
+});
+document.addEventListener('change', (e) => {
+  if (e.target.closest('[data-fs], [data-fg], #futNote') && current.at) updateHistory();
+  if (e.target.matches('select[data-fs], select[data-fg]')) refreshFuture();
+});
+document.addEventListener('click', (e) => { if (e.target.closest('#futGo')) runFuture(); });
+
+async function runFuture() {
+  const d = current.data, v = d && d.vsm;
+  if (futBusy || !v) return;
+  $('#error').classList.add('hidden');
+  const note = ($('#futNote')?.value || '').trim();
+  futBusy = true; renderFuture();
+  try {
+    const analysis = { subject: d.subject, summary: d.summary, logics: d.logics, thresholds: d.thresholds, moves: d.moves };
+    let f;
+    if (SERVER) {
+      const out = await apiCall('POST', '/api/vsm/future', { analysis, vsm: v, lang, note });
+      if (out.account) { me = out.account; renderAccount(); }
+      f = out.future;
+    } else {
+      const sample = await sampleCap();
+      if (!sample) throw new Error(t('noClaude'));
+      f = VSMF.clean(await sample.json(VSMF.futurePrompt({ analysis, vsm: v, lang, note }), { modelTier: 'complex', cache: false }), v);
+    }
+    d.future = { ...f, note, lang };
+    if (current.at) updateHistory();
+  } catch (e) {
+    showError(e.status === 401 ? t('acct').needSignin : e.status === 402 ? t('acct').limit : e.message === t('noClaude') ? e.message : FT().failed);
+  } finally {
+    futBusy = false; renderFuture();
+  }
+}
+function futureText(d) {
+  const f = d.future, v = d.vsm; if (!f || !v) return [];
+  const U = FT(), F = VSMF.figures(f, v), C = VSMF.current(v), V = t('vsm');
+  return ['', U.title.toUpperCase() + ' — ' + U.example, f.summary, '',
+    ...f.steps.map((s, i) => `${i + 1}. ${s.name}${i === f.pacemaker ? ' [' + U.pacemaker + ']' : ''} | ${U.link}: ${U.links[s.before]}${s.maxPcs != null ? ' ≤ ' + s.maxPcs : ''} | C/T ${s.ct ?? '—'} s | C/O ${s.co ?? '—'} min | ${s.uptime ?? '—'} %${s.kaizen ? ' | Kaizen: ' + s.kaizen : ''}`),
+    `${U.fg}: ${U.shipping[f.shipping]}${f.fgMaxPcs != null ? ' ≤ ' + f.fgMaxPcs : ''}`,
+    f.schedule ? `${U.schedule}: ${f.schedule}` : '', f.levelling ? `${U.levelling}: ${f.levelling}` : '', '',
+    `${V.lead}: ${fmt(C.lead, 1)} → ${fmt(F.lead, 1)} ${V.days} · ${V.va}: ${fmt(C.va)} → ${fmt(F.va)} s · ${V.ratio}: ${fmt(C.ratio, 2)} → ${fmt(F.ratio, 2)} %`, '',
+    U.hPlan + ':', ...f.loops.flatMap((l, k) => [`${k + 1}. ${l.name} — ${U.goal}: ${l.goal}`, ...l.actions.map((a) => '   - ' + a), `   ${U.kpi}: ${l.kpi}`]),
+    ...(f.assumptions.length ? ['', U.hAssume + ':', ...f.assumptions.map((a) => '- ' + a)] : [])].filter((x, i, a) => x !== '' || a[i - 1] !== '');
+}
+
 
 function shortName(name, i) {
   const s = String(name || '').replace(/^(Η λογική (του|της|των)\s+|The\s+|logic of\s+)/i, '').replace(/[’']s logic$/i, '').replace(/ logic$/i, '');
@@ -764,7 +1122,7 @@ function asText() {
     ...d.logics.map((l, i) => `${expert ? 'K' + (i + 1) + ' ' : '- '}${l.name}: ${l.wants} (${l.evidence})`), '',
     r('hThresholds') + ':', ...d.thresholds.map((th, i) => `${i + 1}. ${th.title} [${th.between.map(L).join(' / ')}]: ${th.happens}${th.quote ? ` (${r('inText')}: «${th.quote}»)` : ''}`), '',
     r('hMoves') + ':', ...d.moves.map((m, i) => `${String.fromCharCode(65 + i)}. ${m.title}: ${m.how} ${r('test')}: ${m.test}`), '',
-    r('hFalse') + ': ' + d.falseFix, '', ...(d.question ? [r('question') + ': ' + d.question, ''] : []), r('hOpen') + ':', ...d.open.map((q) => '- ' + q), '', r(d.source ? 'hLimitsFile' : 'hLimits') + ': ' + d.limits, '', r('footer')].join('\n');
+    r('hFalse') + ': ' + d.falseFix, '', ...(d.question ? [r('question') + ': ' + d.question, ''] : []), r('hOpen') + ':', ...d.open.map((q) => '- ' + q), '', r(d.source ? 'hLimitsFile' : 'hLimits') + ': ' + d.limits, ...futureText(d), '', r('footer')].join('\n');
 }
 
 // Downscale the photo before sending: smaller, faster, and strips location data.

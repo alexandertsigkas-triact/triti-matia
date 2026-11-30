@@ -10,6 +10,7 @@ import { loginEmail } from './mailer.js';
 import { PAID, PLANS, monthKey, planOf } from './plans.js';
 
 const CCR = createRequire(import.meta.url)('../../ccr/ccr.js');
+const VSMF = createRequire(import.meta.url)('../../vsm/future.js');
 
 class HttpError extends Error {
   constructor(status, code, message) {
@@ -200,6 +201,36 @@ export function createApp({ db, analyzer, billing, mailer, config, clock = () =>
     }
     db.addUsage(user.id, month);
     return { draft, account: account(db.userById(user.id)) };
+  }));
+
+  // ── future-state value stream (a full model answer, so it counts as one analysis) ──
+  const vnum = z.number().nonnegative().nullable().optional().transform((x) => x ?? null);
+  const futBody = z.object({
+    analysis: z.object({ subject: z.string().max(300).optional(), summary: z.string().max(2000).optional(),
+      logics: z.array(z.any()).max(6).default([]), thresholds: z.array(z.any()).max(6).default([]), moves: z.array(z.any()).max(6).default([]) }).passthrough(),
+    vsm: z.object({
+      processes: z.array(z.object({ name: z.string().max(120).default(''), ct: vnum, co: vnum, uptime: vnum, operators: vnum, invPcs: vnum, invDays: vnum })).min(1).max(15),
+      fgPcs: vnum, fgDays: vnum, demand: vnum, available: vnum, unreadable: z.array(z.string()).max(8).default([]),
+    }),
+    lang: z.enum(['el', 'en', 'de']).default('el'),
+    note: z.string().max(1500).default(''),
+  });
+  app.post('/api/vsm/future', wrap(async (req) => {
+    requireJson(req);
+    const user = requireUser(req);
+    const { analysis, vsm, lang, note } = futBody.parse(req.body);
+    const month = monthKey(clock());
+    const plan = planOf(user);
+    if (db.usage(user.id, month) >= plan.limit) throw new HttpError(402, 'limit', `You have used all ${plan.limit} analyses of your plan this month.`);
+    let future;
+    try {
+      future = VSMF.clean(await analyzer.completeJson(VSMF.futurePrompt({ analysis, vsm, lang, note })), vsm);
+    } catch (err) {
+      console.error('Future state failed:', err?.message ?? err);
+      throw new HttpError(502, 'future', 'The proposal did not finish. Please try again.');
+    }
+    db.addUsage(user.id, month);
+    return { future, account: account(db.userById(user.id)) };
   }));
 
   // ── translation of a finished reading (text only; free for signed-in users) ──
