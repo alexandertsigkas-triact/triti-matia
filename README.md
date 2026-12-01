@@ -23,6 +23,10 @@ Besides photos, the app reads files: plain text (.txt, .md), Word (.docx), Excel
 
 The file readers are in `vendor/` and load only when a file is chosen: Mozilla's PDF.js 6.5 (legacy build, Apache 2.0) and fflate 0.8 (MIT) for Word and Excel. Their licences are in the same folder.
 
+## Who sets the rules for whom
+
+At each meeting point the reading says which logic sets the rules there and which one is treated as material, how that shows, and what would change if they exchanged places (Günther's proemial relation, read in P·L·T as the mutual exchange of rule and object between two logics; the term appears only in the P·L·T-terms view). Each move is marked when it exchanges who sets the rules rather than keeping it, and the future-state value stream says how the information flow exchanges those places.
+
 ## Pasted text
 
 Text can also be pasted straight into the page (an email, meeting notes, a process description, data copied from a table). It is read exactly like a .txt file: up to 60,000 characters, with quotes for each meeting point.

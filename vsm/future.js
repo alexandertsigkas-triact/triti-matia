@@ -56,6 +56,7 @@ Rules:
 - A step whose C/T would exceed takt needs a kaizen, or a second operator, or the proposal must say so in "assumptions".
 - Each improvement loop lists the steps it covers, a goal, at most four actions and one measurable KPI; number the loops in the order to implement (pacemaker loop first).
 - For each link and for the pacemaker, say in "why" in one sentence which two concerns from the reading it lets act together (for example the customer's rhythm and the economics of changeovers). Use lean terms; do not use P·L·T terms (contexture, transjunction, liminal, K/L/T).
+- Say who sets the rules for whom in the information flow today (typically the schedule pushes every process and the processes take it as given) and how the future state exchanges those places (for example the customer's pull and the pacemaker set the rhythm, and production control takes it as given), in "roles".
 - Write all text in ${language}.
 
 Return ONLY JSON with exactly this shape:
@@ -64,6 +65,7 @@ Return ONLY JSON with exactly this shape:
  "steps": [{"name": string, "from": [current indices], "ct": number|null, "co": number|null, "uptime": number|null, "operators": number|null, "before": "flow"|"fifo"|"supermarket"|"push", "maxPcs": number|null, "why": string, "kaizen": string|null}],
  "pacemaker": index into steps, "pacemakerWhy": string,
  "schedule": string (how production control sends the schedule, to the pacemaker only),
+ "roles": string (1–2 sentences: who sets the rules for whom today, and how the future state exchanges it),
  "levelling": string|null (mix and volume levelling at the pacemaker; pitch if it can be set),
  "supplier": string|null (delivery to the first supermarket), "customer": string|null (how the customer is served),
  "loops": [{"name": string, "steps": [step indices], "goal": string, "actions": [string], "kpi": string}],
@@ -91,7 +93,7 @@ Return ONLY JSON with exactly this shape:
       summary: str(d.summary, 700),
       shipping: d.shipping === 'ship' ? 'ship' : 'supermarket', fgMaxPcs: num(d.fgMaxPcs), fgWhy: str(d.fgWhy, 300),
       steps, pacemaker: Number.isInteger(pm) && pm >= 0 && pm < steps.length ? pm : steps.length - 1, pacemakerWhy: str(d.pacemakerWhy, 300),
-      schedule: str(d.schedule, 300), levelling: d.levelling ? str(d.levelling, 300) : null,
+      schedule: str(d.schedule, 300), roles: str(d.roles, 400), levelling: d.levelling ? str(d.levelling, 300) : null,
       supplier: d.supplier ? str(d.supplier, 240) : null, customer: d.customer ? str(d.customer, 240) : null,
       loops, assumptions: arr(d.assumptions).slice(0, 5).map((a) => str(a, 240)).filter(Boolean),
     };

@@ -47,6 +47,7 @@ Method, in short:
 - Polycontexturality: a situation holds several logics (contexts) at once, each valid on its own terms, with its own rules and values. Name 2 to 4 that are really ${photo ? 'visible' : 'present'} or strongly implied in the ${thing}. Do not invent people or facts that ${photo ? 'cannot be seen' : 'are not there'}.
 - Liminality: the thresholds where those logics meet and neither one governs. ${where}
 - Transjunction: concrete moves that let two logics act together without one absorbing the other. Give 2 to 4, each tied to a threshold, small and testable, with how one would know it works.
+- Who sets the rules for whom: at a threshold, one logic usually sets the rules within which the other is judged, and the other is treated as material. Say which one sets the rules there, how that shows, and how the two could exchange places (the second setting the rules and the first taking them as given). For each move, say whether it keeps who sets the rules or exchanges it.
 - The false third: one tempting fix that only hides or displaces the tension.
 ${hint}
 ${video ? 'This is a sequence, not one picture: what changes from frame to frame (waiting, walking, searching, carrying, handing over, queues building or clearing, who moves and who stands) is the main evidence a single photo cannot give. Name the frames or seconds where you see it. The frames are snapshots: do not claim exact durations or what happened between frames.\n' : ''}${note ? 'The person adds this context: """' + note.slice(0, 600) + '"""' : 'The person gave no extra context.'}
@@ -55,8 +56,8 @@ Write every text field in ${language}${photo ? '' : ', except "quote", which sta
 ${kind === 'vsm' ? VSM_SHAPE : ''}${kind === 'auto' ? autoVsm + vsmHint + '\n' + VSM_SHAPE : ''}Return ONLY JSON with exactly this shape:
 {"subject": string (max 8 words), "surprise": string (1-2 sentences: the thing in this ${thing} most people would not notice, said plainly), "summary": string (2-3 sentences),
  "logics": [{"name": string (e.g. "The driver's logic"), "wants": string, "evidence": string (what in the ${thing} shows it), "voice": string (1-2 sentences in the first person: how this ${photo && !video ? 'place' : 'situation'} looks from this logic)}],
- "thresholds": [{"title": string, "between": [logic index, logic index] (0-based), "happens": string, "deeper": string (2-3 sentences: why exactly here, and what changes if you stand on the other side), ${video ? '"frame": number, "x": number, "y": number' : photo ? '"x": number, "y": number' : '"quote": string'}}],
- "moves": [{"title": string, "how": string, "connects": [logic index, logic index], "threshold": number (1-based threshold number), "test": string}],
+ "thresholds": [{"title": string, "between": [logic index, logic index] (0-based), "happens": string, "deeper": string (2-3 sentences: why exactly here, and what changes if you stand on the other side), "rules": logic index (the logic that sets the rules here), "material": logic index (the logic treated as material), "roleNow": string (1 sentence: how it shows that the first sets the rules for the second), "roleSwap": string (1 sentence: what would change if they exchanged places), ${video ? '"frame": number, "x": number, "y": number' : photo ? '"x": number, "y": number' : '"quote": string'}}],
+ "moves": [{"title": string, "how": string, "connects": [logic index, logic index], "threshold": number (1-based threshold number), "test": string, "roles": "keeps" | "exchanges" (whether the move keeps or exchanges who sets the rules)}],
  "falseFix": string, "question": string (one open question addressed to the viewer, to take away), "open": [string, string], "limits": string (what one ${thing} cannot show)${kind === 'vsm' ? ', "vsm": object as described above' : ''}${kind === 'auto' ? ', "detected": "space" | "work" | "vsm" | "art" | "other", "vsm": object as described above, only when detected is "vsm"' : ''}}${src.type === 'doc' ? `\n\n<file name="${name}">\n${String(src.text || '')}\n</file>` : ''}`;
 }
 
@@ -65,10 +66,12 @@ export function cleanAnalysis(d) {
   const n = (v, lo, hi) => { const x = Number(v); return Number.isFinite(x) ? Math.min(hi, Math.max(lo, x)) : null; };
   const logics = arr(d.logics).slice(0, 4).map((l) => ({ name: String(l.name || ''), wants: String(l.wants || ''), evidence: String(l.evidence || ''), voice: String(l.voice || '') }));
   const idx = (v) => arr(v).map(Number).filter((j) => Number.isInteger(j) && j >= 0 && j < logics.length);
-  const thresholds = arr(d.thresholds).slice(0, 4).map((th) => ({ title: String(th.title || ''), between: idx(th.between), happens: String(th.happens || ''), deeper: String(th.deeper || ''), quote: String(th.quote || '').slice(0, 400), x: n(th.x, 0, 100) ?? 50, y: n(th.y, 0, 100) ?? 50, frame: n(th.frame, 1, 12) }));
+  const one = (v) => { const j = Number(v); return v !== null && v !== '' && Number.isInteger(j) && j >= 0 && j < logics.length ? j : null; };
+  const roleOf = (th) => { const a = one(th.rules), b = one(th.material), now = String(th.roleNow || '').slice(0, 400); return a != null && b != null && a !== b && now ? { rules: a, material: b, roleNow: now, roleSwap: String(th.roleSwap || '').slice(0, 400) } : {}; };
+  const thresholds = arr(d.thresholds).slice(0, 4).map((th) => ({ title: String(th.title || ''), between: idx(th.between), happens: String(th.happens || ''), deeper: String(th.deeper || ''), quote: String(th.quote || '').slice(0, 400), x: n(th.x, 0, 100) ?? 50, y: n(th.y, 0, 100) ?? 50, frame: n(th.frame, 1, 12), ...roleOf(th) }));
   return {
     subject: String(d.subject || ''), surprise: String(d.surprise || ''), question: String(d.question || ''), summary: String(d.summary || ''), logics, thresholds,
-    moves: arr(d.moves).slice(0, 4).map((m) => ({ title: String(m.title || ''), how: String(m.how || ''), connects: idx(m.connects), threshold: n(m.threshold, 1, thresholds.length), test: String(m.test || '') })),
+    moves: arr(d.moves).slice(0, 4).map((m) => ({ title: String(m.title || ''), how: String(m.how || ''), connects: idx(m.connects), threshold: n(m.threshold, 1, thresholds.length), test: String(m.test || ''), roles: ['keeps', 'exchanges'].includes(m.roles) ? m.roles : null })),
     falseFix: String(d.falseFix || ''), open: arr(d.open).slice(0, 4).map(String), limits: String(d.limits || ''),
     vsm: d.vsm && typeof d.vsm === 'object' ? cleanVsm(d.vsm) : null,
     detected: ['space', 'work', 'vsm', 'art', 'other'].includes(d.detected) ? d.detected : null,

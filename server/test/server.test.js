@@ -281,6 +281,19 @@ describe('files', () => {
     expect((await call('POST', '/api/analyse', { kind: 'auto' })).status).toBe(400);
   });
 
+  it('asks who sets the rules for whom and keeps only consistent answers', () => {
+    const pr = buildPrompt({ kind: 'work', lang: 'en', note: '', source: { type: 'photo' } });
+    expect(pr).toContain('"rules": logic index');
+    expect(pr).toContain('"roles": "keeps" | "exchanges"');
+    const out = cleanAnalysis({ logics: [{ name: 'A' }, { name: 'B' }], thresholds: [
+      { title: 't1', between: [0, 1], rules: 0, material: 1, roleNow: 'A frames B.', roleSwap: 'B would frame A.' },
+      { title: 't2', between: [0, 1], rules: 1, material: 1, roleNow: 'same' },
+    ], moves: [{ title: 'm', connects: [0, 1], roles: 'exchanges' }, { title: 'n', connects: [0, 1], roles: 'maybe' }] });
+    expect(out.thresholds[0]).toMatchObject({ rules: 0, material: 1, roleNow: 'A frames B.', roleSwap: 'B would frame A.' });
+    expect(out.thresholds[1].rules).toBeUndefined();
+    expect(out.moves.map((m) => m.roles)).toEqual(['exchanges', null]);
+  });
+
   it('takes the frames of a video with their times and asks for the frame of each meeting point', async () => {
     const { call, signIn } = await start();
     await signIn();

@@ -134,6 +134,7 @@
   table.vsm input { width: 70px; font: inherit; text-align: right; color: var(--ink); background: transparent; border: 1px solid transparent; border-radius: 6px; padding: 3px 4px; }
   table.vsm input:hover, table.vsm input:focus { border-color: var(--line); background: var(--paper); outline: none; }
   table.vsm input.name { width: 100%; min-width: 100px; text-align: left; }
+  .roles { border-left: 3px solid var(--line); padding: 4px 0 4px 10px; display: grid; gap: 4px; } .roles p { margin: 0; } .swap { font-size: 13px; font-weight: 600; color: var(--accent); }
   .futmap { border: 1px solid var(--line); border-radius: 10px; background: var(--paper); padding: 8px; }
   .futnote { display: grid; gap: 4px; font-size: 14px; } .futnote textarea { font: inherit; padding: 8px; border: 1px solid var(--line); border-radius: 8px; background: var(--paper); color: var(--ink); }
   table.vsm select { font: inherit; font-size: 13px; color: var(--ink); background: var(--paper); border: 1px solid var(--line); border-radius: 6px; padding: 3px; }
@@ -401,6 +402,7 @@ Rules:
 - A step whose C/T would exceed takt needs a kaizen, or a second operator, or the proposal must say so in "assumptions".
 - Each improvement loop lists the steps it covers, a goal, at most four actions and one measurable KPI; number the loops in the order to implement (pacemaker loop first).
 - For each link and for the pacemaker, say in "why" in one sentence which two concerns from the reading it lets act together (for example the customer's rhythm and the economics of changeovers). Use lean terms; do not use P·L·T terms (contexture, transjunction, liminal, K/L/T).
+- Say who sets the rules for whom in the information flow today (typically the schedule pushes every process and the processes take it as given) and how the future state exchanges those places (for example the customer's pull and the pacemaker set the rhythm, and production control takes it as given), in "roles".
 - Write all text in ${language}.
 
 Return ONLY JSON with exactly this shape:
@@ -409,6 +411,7 @@ Return ONLY JSON with exactly this shape:
  "steps": [{"name": string, "from": [current indices], "ct": number|null, "co": number|null, "uptime": number|null, "operators": number|null, "before": "flow"|"fifo"|"supermarket"|"push", "maxPcs": number|null, "why": string, "kaizen": string|null}],
  "pacemaker": index into steps, "pacemakerWhy": string,
  "schedule": string (how production control sends the schedule, to the pacemaker only),
+ "roles": string (1–2 sentences: who sets the rules for whom today, and how the future state exchanges it),
  "levelling": string|null (mix and volume levelling at the pacemaker; pitch if it can be set),
  "supplier": string|null (delivery to the first supermarket), "customer": string|null (how the customer is served),
  "loops": [{"name": string, "steps": [step indices], "goal": string, "actions": [string], "kpi": string}],
@@ -436,7 +439,7 @@ Return ONLY JSON with exactly this shape:
       summary: str(d.summary, 700),
       shipping: d.shipping === 'ship' ? 'ship' : 'supermarket', fgMaxPcs: num(d.fgMaxPcs), fgWhy: str(d.fgWhy, 300),
       steps, pacemaker: Number.isInteger(pm) && pm >= 0 && pm < steps.length ? pm : steps.length - 1, pacemakerWhy: str(d.pacemakerWhy, 300),
-      schedule: str(d.schedule, 300), levelling: d.levelling ? str(d.levelling, 300) : null,
+      schedule: str(d.schedule, 300), roles: str(d.roles, 400), levelling: d.levelling ? str(d.levelling, 300) : null,
       supplier: d.supplier ? str(d.supplier, 240) : null, customer: d.customer ? str(d.customer, 240) : null,
       loops, assumptions: arr(d.assumptions).slice(0, 5).map((a) => str(a, 240)).filter(Boolean),
     };
@@ -489,7 +492,7 @@ const T = {
     plain: 'Απλά λόγια', expert: 'Όροι P·L·T',
     kinds: { auto: 'Αυτόματα', space: 'Κτίριο ή χώρος', work: 'Εργασία ή διαδικασία', vsm: 'Χάρτης ροής αξίας (VSM)', art: 'Έργο τέχνης' },
     hLogics: 'Ποιες λογικές συναντιούνται', hThresholds: 'Πού συναντιούνται', hMoves: 'Τι θα τις έφερνε σε επαφή',
-    hFalse: 'Η εύκολη λύση που κρύβει το πρόβλημα', hOpen: 'Τι μένει ανοιχτό', hLimits: 'Τι δεν φαίνεται από μία φωτογραφία', hLimitsFile: 'Τι δεν φαίνεται από ένα αρχείο',
+    setsFor: "ορίζει τους κανόνες για", ifSwap: "Αν άλλαζαν θέση", exchanges: "αλλάζει ποιος ορίζει ποιον", proemial: "προεμιακή σχέση", hFalse: 'Η εύκολη λύση που κρύβει το πρόβλημα', hOpen: 'Τι μένει ανοιχτό', hLimits: 'Τι δεν φαίνεται από μία φωτογραφία', hLimitsFile: 'Τι δεν φαίνεται από ένα αρχείο',
     wants: 'Θέλει', seen: 'Φαίνεται από', between: 'ανάμεσα σε', test: 'Πώς θα φανεί ότι δουλεύει',
     surprise: 'Ίσως δεν το προσέξατε', lookAgain: 'Κοιτάξτε ξανά', seenFrom: 'Δείτε το από εδώ', question: 'Ένα ερώτημα για εσάς',
     detected: 'Αναγνωρίστηκε ως', example: 'Παράδειγμα', exampleNote: 'Έτσι μοιάζει μια ανάλυση. Τραβήξτε τη δική σας φωτογραφία για να ξεκινήσετε.',
@@ -516,7 +519,7 @@ const T = {
       process: 'Διεργασία', ct: 'C/T (s)', co: 'C/O (min)', up: 'Uptime (%)', ops: 'Χειριστές', invPcs: 'Απόθεμα πριν (τεμ.)', invDays: 'Απόθεμα πριν (ημ.)',
       fg: 'Απόθεμα τελικού προϊόντος', demand: 'Ζήτηση (τεμ./ημέρα)', avail: 'Διαθέσιμος χρόνος (s/ημέρα)',
       lead: 'Χρόνος διέλευσης', va: 'Χρόνος προστιθέμενης αξίας', ratio: 'Ποσοστό αξίας', takt: 'Takt time', bottleneck: 'Στενωπός',
-      days: 'ημέρες', s: 's', over: 'πάνω από το takt', unread: 'Δεν διαβάστηκαν καθαρά', basis: 'Το ποσοστό αξίας υπολογίζεται επί του διαθέσιμου χρόνου ανά ημέρα', assumed: '(υπόθεση: μία βάρδια 8 ωρών)', fut: {"title": "Μελλοντική κατάσταση", "intro": "Το Claude προτείνει πώς μπορεί να κυλά αυτή η ροή αξίας, με βάση τους αριθμούς του πίνακα και την ανάγνωση. Τους δείκτες τους υπολογίζει η σελίδα, όχι το Claude. Είναι παράδειγμα για συζήτηση με την ομάδα, όχι λύση.", "noteLabel": "Τι δεν αλλάζει και ποιος είναι ο στόχος (προαιρετικό)", "notePh": "π.χ. Η χύτευση και η θερμική κατεργασία μένουν όπως είναι· στόχος χρόνος διέλευσης κάτω από 5 ημέρες.", "go": "Πρόταση μελλοντικής κατάστασης", "again": "Νέα πρόταση", "working": "Το Claude σχεδιάζει τη μελλοντική κατάσταση…", "failed": "Η πρόταση δεν ολοκληρώθηκε. Δοκιμάστε ξανά.", "needDemand": "Συμπληρώστε τη ζήτηση στον πίνακα πιο πάνω, για να υπολογιστούν το takt και οι ημέρες αποθέματος.", "example": "Πρόταση του Claude — παράδειγμα για συζήτηση, όχι λύση", "hMap": "Ο χάρτης της μελλοντικής κατάστασης", "hCompare": "Σήμερα και μετά", "now": "Σήμερα", "then": "Μελλοντική", "hSteps": "Οι διεργασίες της μελλοντικής ροής", "editNote": "Μπορείτε να αλλάξετε τύπο σύνδεσης, μεγέθη και χρόνους· ο χάρτης και οι δείκτες ξαναϋπολογίζονται.", "link": "Σύνδεση πριν", "max": "Μέγ. τεμ.", "links": {"flow": "Συνεχής ροή", "fifo": "FIFO", "supermarket": "Supermarket (pull)", "push": "Push (όπως σήμερα)"}, "pacemaker": "Βηματοδότης (pacemaker)", "pc": "Προγραμματισμός παραγωγής", "schedule": "Πρόγραμμα", "levelling": "Εξομάλυνση", "supplier": "Προμηθευτής", "customer": "Πελάτης", "orders": "παραγγελίες", "shipping": {"supermarket": "Supermarket τελικού προϊόντος", "ship": "Απευθείας αποστολή"}, "fg": "Τελικό προϊόν", "hPlan": "Σχέδιο εφαρμογής ανά βρόχο", "loop": "Βρόχος", "goal": "Στόχος", "kpi": "Δείκτης", "hKaizen": "Βελτιώσεις (kaizen)", "hAssume": "Τι προϋποθέτει η πρόταση", "why": "Γιατί", "merges": "ενώνει", "inv": "Απόθεμα (τεμ.)", "points": "Σημεία αποθέματος", "steps": "Διεργασίες", "missing": "Για κάποια σύνδεση λείπει μέγεθος· ο χρόνος διέλευσης θα υπολογιστεί όταν συμπληρωθεί.", "lt": "Χρόνος διέλευσης", "vat": "Προστιθέμενη αξία", "d": "ημ."} },
+      days: 'ημέρες', s: 's', over: 'πάνω από το takt', unread: 'Δεν διαβάστηκαν καθαρά', basis: 'Το ποσοστό αξίας υπολογίζεται επί του διαθέσιμου χρόνου ανά ημέρα', assumed: '(υπόθεση: μία βάρδια 8 ωρών)', fut: {"title": "Μελλοντική κατάσταση", "roles": "Ποιος ορίζει ποιον", "intro": "Το Claude προτείνει πώς μπορεί να κυλά αυτή η ροή αξίας, με βάση τους αριθμούς του πίνακα και την ανάγνωση. Τους δείκτες τους υπολογίζει η σελίδα, όχι το Claude. Είναι παράδειγμα για συζήτηση με την ομάδα, όχι λύση.", "noteLabel": "Τι δεν αλλάζει και ποιος είναι ο στόχος (προαιρετικό)", "notePh": "π.χ. Η χύτευση και η θερμική κατεργασία μένουν όπως είναι· στόχος χρόνος διέλευσης κάτω από 5 ημέρες.", "go": "Πρόταση μελλοντικής κατάστασης", "again": "Νέα πρόταση", "working": "Το Claude σχεδιάζει τη μελλοντική κατάσταση…", "failed": "Η πρόταση δεν ολοκληρώθηκε. Δοκιμάστε ξανά.", "needDemand": "Συμπληρώστε τη ζήτηση στον πίνακα πιο πάνω, για να υπολογιστούν το takt και οι ημέρες αποθέματος.", "example": "Πρόταση του Claude — παράδειγμα για συζήτηση, όχι λύση", "hMap": "Ο χάρτης της μελλοντικής κατάστασης", "hCompare": "Σήμερα και μετά", "now": "Σήμερα", "then": "Μελλοντική", "hSteps": "Οι διεργασίες της μελλοντικής ροής", "editNote": "Μπορείτε να αλλάξετε τύπο σύνδεσης, μεγέθη και χρόνους· ο χάρτης και οι δείκτες ξαναϋπολογίζονται.", "link": "Σύνδεση πριν", "max": "Μέγ. τεμ.", "links": {"flow": "Συνεχής ροή", "fifo": "FIFO", "supermarket": "Supermarket (pull)", "push": "Push (όπως σήμερα)"}, "pacemaker": "Βηματοδότης (pacemaker)", "pc": "Προγραμματισμός παραγωγής", "schedule": "Πρόγραμμα", "levelling": "Εξομάλυνση", "supplier": "Προμηθευτής", "customer": "Πελάτης", "orders": "παραγγελίες", "shipping": {"supermarket": "Supermarket τελικού προϊόντος", "ship": "Απευθείας αποστολή"}, "fg": "Τελικό προϊόν", "hPlan": "Σχέδιο εφαρμογής ανά βρόχο", "loop": "Βρόχος", "goal": "Στόχος", "kpi": "Δείκτης", "hKaizen": "Βελτιώσεις (kaizen)", "hAssume": "Τι προϋποθέτει η πρόταση", "why": "Γιατί", "merges": "ενώνει", "inv": "Απόθεμα (τεμ.)", "points": "Σημεία αποθέματος", "steps": "Διεργασίες", "missing": "Για κάποια σύνδεση λείπει μέγεθος· ο χρόνος διέλευσης θα υπολογιστεί όταν συμπληρωθεί.", "lt": "Χρόνος διέλευσης", "vat": "Προστιθέμενη αξία", "d": "ημ."} },
   },
   en: {
     tagline: 'See what meets in a photo, and what would bring it into contact.',
@@ -527,7 +530,7 @@ const T = {
     plain: 'Plain words', expert: 'P·L·T terms',
     kinds: { auto: 'Automatic', space: 'Building or space', work: 'Work or process', vsm: 'Value stream map (VSM)', art: 'Artwork' },
     hLogics: 'Which logics meet here', hThresholds: 'Where they meet', hMoves: 'What would bring them into contact',
-    hFalse: 'The easy fix that hides the problem', hOpen: 'What stays open', hLimits: 'What one photo cannot show', hLimitsFile: 'What one file cannot show',
+    setsFor: "sets the rules for", ifSwap: "If they exchanged places", exchanges: "changes who sets the rules for whom", proemial: "proemial relation", hFalse: 'The easy fix that hides the problem', hOpen: 'What stays open', hLimits: 'What one photo cannot show', hLimitsFile: 'What one file cannot show',
     wants: 'Wants', seen: 'Seen in', between: 'between', test: 'How you would know it works',
     surprise: 'You may not have noticed', lookAgain: 'Look again', seenFrom: 'See it from here', question: 'A question for you',
     detected: 'Recognised as', example: 'Example', exampleNote: 'This is what an analysis looks like. Take your own photo to begin.',
@@ -554,7 +557,7 @@ const T = {
       process: 'Process', ct: 'C/T (s)', co: 'C/O (min)', up: 'Uptime (%)', ops: 'Operators', invPcs: 'Stock before (pcs)', invDays: 'Stock before (days)',
       fg: 'Finished-goods stock', demand: 'Demand (pcs/day)', avail: 'Available time (s/day)',
       lead: 'Production lead time', va: 'Value-added time', ratio: 'Value-added share', takt: 'Takt time', bottleneck: 'Bottleneck',
-      days: 'days', s: 's', over: 'above takt', unread: 'Not clearly readable', basis: 'The value-added share is taken over the available time per day', assumed: '(assumed: one 8-hour shift)', fut: {"title": "Future state", "intro": "Claude proposes how this value stream could flow, from the numbers in the table and the reading. The page computes the figures, not Claude. It is an example for discussion with the team, not a solution.", "noteLabel": "What cannot change, and the goal (optional)", "notePh": "e.g. Die casting and heat treatment stay as they are; target lead time under 5 days.", "go": "Propose a future state", "again": "New proposal", "working": "Claude is designing the future state…", "failed": "The proposal did not finish. Please try again.", "needDemand": "Fill in the demand in the table above, so that takt and stock days can be calculated.", "example": "Claude’s proposal — an example for discussion, not a solution", "hMap": "The future-state map", "hCompare": "Now and after", "now": "Today", "then": "Future", "hSteps": "The processes of the future flow", "editNote": "You can change the link type, the sizes and the times; the map and the figures recalculate.", "link": "Link before", "max": "Max pcs", "links": {"flow": "Continuous flow", "fifo": "FIFO", "supermarket": "Supermarket (pull)", "push": "Push (as today)"}, "pacemaker": "Pacemaker", "pc": "Production control", "schedule": "Schedule", "levelling": "Levelling", "supplier": "Supplier", "customer": "Customer", "orders": "orders", "shipping": {"supermarket": "Finished-goods supermarket", "ship": "Ship directly"}, "fg": "Finished goods", "hPlan": "Implementation plan by loop", "loop": "Loop", "goal": "Goal", "kpi": "KPI", "hKaizen": "Improvements (kaizen)", "hAssume": "What the proposal assumes", "why": "Why", "merges": "merges", "inv": "Stock (pcs)", "points": "Stock points", "steps": "Processes", "missing": "A size is missing for some link; the lead time is calculated once it is filled in.", "lt": "Lead time", "vat": "Value added", "d": "d"} },
+      days: 'days', s: 's', over: 'above takt', unread: 'Not clearly readable', basis: 'The value-added share is taken over the available time per day', assumed: '(assumed: one 8-hour shift)', fut: {"title": "Future state", "roles": "Who sets the rules for whom", "intro": "Claude proposes how this value stream could flow, from the numbers in the table and the reading. The page computes the figures, not Claude. It is an example for discussion with the team, not a solution.", "noteLabel": "What cannot change, and the goal (optional)", "notePh": "e.g. Die casting and heat treatment stay as they are; target lead time under 5 days.", "go": "Propose a future state", "again": "New proposal", "working": "Claude is designing the future state…", "failed": "The proposal did not finish. Please try again.", "needDemand": "Fill in the demand in the table above, so that takt and stock days can be calculated.", "example": "Claude’s proposal — an example for discussion, not a solution", "hMap": "The future-state map", "hCompare": "Now and after", "now": "Today", "then": "Future", "hSteps": "The processes of the future flow", "editNote": "You can change the link type, the sizes and the times; the map and the figures recalculate.", "link": "Link before", "max": "Max pcs", "links": {"flow": "Continuous flow", "fifo": "FIFO", "supermarket": "Supermarket (pull)", "push": "Push (as today)"}, "pacemaker": "Pacemaker", "pc": "Production control", "schedule": "Schedule", "levelling": "Levelling", "supplier": "Supplier", "customer": "Customer", "orders": "orders", "shipping": {"supermarket": "Finished-goods supermarket", "ship": "Ship directly"}, "fg": "Finished goods", "hPlan": "Implementation plan by loop", "loop": "Loop", "goal": "Goal", "kpi": "KPI", "hKaizen": "Improvements (kaizen)", "hAssume": "What the proposal assumes", "why": "Why", "merges": "merges", "inv": "Stock (pcs)", "points": "Stock points", "steps": "Processes", "missing": "A size is missing for some link; the lead time is calculated once it is filled in.", "lt": "Lead time", "vat": "Value added", "d": "d"} },
   },
   de: {
     tagline: 'Sehen, was sich auf einem Foto begegnet – und was es in Kontakt bringen würde.',
@@ -565,7 +568,7 @@ const T = {
     plain: 'Einfache Worte', expert: 'P·L·T-Begriffe',
     kinds: { auto: 'Automatisch', space: 'Gebäude oder Raum', work: 'Arbeit oder Prozess', vsm: 'Wertstromkarte (VSM)', art: 'Kunstwerk' },
     hLogics: 'Welche Logiken sich hier begegnen', hThresholds: 'Wo sie sich begegnen', hMoves: 'Was sie in Kontakt bringen würde',
-    hFalse: 'Die bequeme Lösung, die das Problem verdeckt', hOpen: 'Was offen bleibt', hLimits: 'Was ein Foto nicht zeigen kann', hLimitsFile: 'Was eine Datei nicht zeigen kann',
+    setsFor: "setzt die Regeln für", ifSwap: "Wenn sie die Plätze tauschten", exchanges: "ändert, wer wem die Regeln setzt", proemial: "proemielle Relation", hFalse: 'Die bequeme Lösung, die das Problem verdeckt', hOpen: 'Was offen bleibt', hLimits: 'Was ein Foto nicht zeigen kann', hLimitsFile: 'Was eine Datei nicht zeigen kann',
     wants: 'Will', seen: 'Sichtbar an', between: 'zwischen', test: 'Woran man erkennt, dass es wirkt',
     surprise: 'Vielleicht nicht bemerkt', lookAgain: 'Noch einmal hinsehen', seenFrom: 'Von hier aus gesehen', question: 'Eine Frage an Sie',
     detected: 'Erkannt als', example: 'Beispiel', exampleNote: 'So sieht eine Analyse aus. Nehmen Sie Ihr eigenes Foto auf, um zu beginnen.',
@@ -592,7 +595,7 @@ const T = {
       process: 'Prozess', ct: 'ZZ (s)', co: 'Rüstzeit (min)', up: 'Verfügbarkeit (%)', ops: 'Werker', invPcs: 'Bestand davor (Stk.)', invDays: 'Bestand davor (Tage)',
       fg: 'Fertigwarenbestand', demand: 'Bedarf (Stk./Tag)', avail: 'Verfügbare Zeit (s/Tag)',
       lead: 'Durchlaufzeit', va: 'Wertschöpfungszeit', ratio: 'Wertschöpfungsanteil', takt: 'Taktzeit', bottleneck: 'Engpass',
-      days: 'Tage', s: 's', over: 'über Takt', unread: 'Nicht klar lesbar', basis: 'Der Wertschöpfungsanteil bezieht sich auf die verfügbare Zeit pro Tag', assumed: '(angenommen: eine 8-Stunden-Schicht)', fut: {"title": "Soll-Zustand", "intro": "Claude schlägt vor, wie dieser Wertstrom fließen könnte, ausgehend von den Zahlen der Tabelle und der Lesart. Die Kennzahlen berechnet die Seite, nicht Claude. Es ist ein Beispiel zur Diskussion im Team, keine Lösung.", "noteLabel": "Was sich nicht ändern kann, und das Ziel (optional)", "notePh": "z. B. Druckguss und Wärmebehandlung bleiben wie sie sind; Ziel: Durchlaufzeit unter 5 Tagen.", "go": "Soll-Zustand vorschlagen", "again": "Neuer Vorschlag", "working": "Claude entwirft den Soll-Zustand…", "failed": "Der Vorschlag wurde nicht fertig. Bitte noch einmal versuchen.", "needDemand": "Tragen Sie oben in der Tabelle den Bedarf ein, damit Takt und Bestandstage berechnet werden können.", "example": "Vorschlag von Claude — ein Beispiel zur Diskussion, keine Lösung", "hMap": "Die Soll-Wertstromkarte", "hCompare": "Heute und danach", "now": "Heute", "then": "Soll", "hSteps": "Die Prozesse des Soll-Flusses", "editNote": "Sie können Verbindungsart, Größen und Zeiten ändern; Karte und Kennzahlen rechnen neu.", "link": "Verbindung davor", "max": "Max. Stk.", "links": {"flow": "Fließfertigung", "fifo": "FIFO", "supermarket": "Supermarkt (Pull)", "push": "Push (wie heute)"}, "pacemaker": "Schrittmacher (Pacemaker)", "pc": "Produktionssteuerung", "schedule": "Plan", "levelling": "Nivellierung", "supplier": "Lieferant", "customer": "Kunde", "orders": "Aufträge", "shipping": {"supermarket": "Fertigwaren-Supermarkt", "ship": "Direkt versenden"}, "fg": "Fertigware", "hPlan": "Umsetzungsplan nach Schleifen", "loop": "Schleife", "goal": "Ziel", "kpi": "Kennzahl", "hKaizen": "Verbesserungen (Kaizen)", "hAssume": "Was der Vorschlag voraussetzt", "why": "Warum", "merges": "fasst zusammen", "inv": "Bestand (Stk.)", "points": "Bestandspunkte", "steps": "Prozesse", "missing": "Für eine Verbindung fehlt eine Größe; die Durchlaufzeit wird berechnet, sobald sie eingetragen ist.", "lt": "Durchlaufzeit", "vat": "Wertschöpfung", "d": "T"} },
+      days: 'Tage', s: 's', over: 'über Takt', unread: 'Nicht klar lesbar', basis: 'Der Wertschöpfungsanteil bezieht sich auf die verfügbare Zeit pro Tag', assumed: '(angenommen: eine 8-Stunden-Schicht)', fut: {"title": "Soll-Zustand", "roles": "Wer setzt wem die Regeln", "intro": "Claude schlägt vor, wie dieser Wertstrom fließen könnte, ausgehend von den Zahlen der Tabelle und der Lesart. Die Kennzahlen berechnet die Seite, nicht Claude. Es ist ein Beispiel zur Diskussion im Team, keine Lösung.", "noteLabel": "Was sich nicht ändern kann, und das Ziel (optional)", "notePh": "z. B. Druckguss und Wärmebehandlung bleiben wie sie sind; Ziel: Durchlaufzeit unter 5 Tagen.", "go": "Soll-Zustand vorschlagen", "again": "Neuer Vorschlag", "working": "Claude entwirft den Soll-Zustand…", "failed": "Der Vorschlag wurde nicht fertig. Bitte noch einmal versuchen.", "needDemand": "Tragen Sie oben in der Tabelle den Bedarf ein, damit Takt und Bestandstage berechnet werden können.", "example": "Vorschlag von Claude — ein Beispiel zur Diskussion, keine Lösung", "hMap": "Die Soll-Wertstromkarte", "hCompare": "Heute und danach", "now": "Heute", "then": "Soll", "hSteps": "Die Prozesse des Soll-Flusses", "editNote": "Sie können Verbindungsart, Größen und Zeiten ändern; Karte und Kennzahlen rechnen neu.", "link": "Verbindung davor", "max": "Max. Stk.", "links": {"flow": "Fließfertigung", "fifo": "FIFO", "supermarket": "Supermarkt (Pull)", "push": "Push (wie heute)"}, "pacemaker": "Schrittmacher (Pacemaker)", "pc": "Produktionssteuerung", "schedule": "Plan", "levelling": "Nivellierung", "supplier": "Lieferant", "customer": "Kunde", "orders": "Aufträge", "shipping": {"supermarket": "Fertigwaren-Supermarkt", "ship": "Direkt versenden"}, "fg": "Fertigware", "hPlan": "Umsetzungsplan nach Schleifen", "loop": "Schleife", "goal": "Ziel", "kpi": "Kennzahl", "hKaizen": "Verbesserungen (Kaizen)", "hAssume": "Was der Vorschlag voraussetzt", "why": "Warum", "merges": "fasst zusammen", "inv": "Bestand (Stk.)", "points": "Bestandspunkte", "steps": "Prozesse", "missing": "Für eine Verbindung fehlt eine Größe; die Durchlaufzeit wird berechnet, sobald sie eingetragen ist.", "lt": "Durchlaufzeit", "vat": "Wertschöpfung", "d": "T"} },
   },
 };
 
@@ -607,12 +610,12 @@ const EXAMPLE = {
       { name: 'Η λογική της γειτονιάς', wants: 'Να περάσει, να βγάλει το αυτοκίνητό της, να ανοίξει το μαγαζί.', evidence: 'Ο πεζός με το καρότσι που κατεβαίνει στον δρόμο.', voice: 'Κάθε πρωί ο δρόμος μου γίνεται πάρκινγκ για μισή ώρα.' },
     ],
     thresholds: [
-      { title: 'Η πόρτα του αυτοκινήτου στη μέση του δρόμου', between: [0, 1], happens: 'Το παιδί βγαίνει από την πλευρά της κυκλοφορίας· εδώ η βιασύνη του γονιού γίνεται κίνδυνος για το παιδί.', deeper: 'Εδώ ο χρόνος του γονιού και ο δρόμος του παιδιού πέφτουν στο ίδιο σημείο. Από τη θέση του παιδιού, η πόρτα είναι η είσοδος στο σχολείο· από τη θέση του οδηγού, απλώς μια στάση.', x: 34, y: 62 },
-      { title: 'Το στενό πεζοδρόμιο μπροστά στην πόρτα', between: [1, 2], happens: 'Παιδιά που περιμένουν και περαστικοί πιέζονται στο ίδιο ένα μέτρο.', deeper: 'Από μέσα το πεζοδρόμιο μοιάζει αίθουσα αναμονής· από έξω, εμπόδιο. Το ίδιο ένα μέτρο έχει δύο χρήσεις ταυτόχρονα.', x: 70, y: 70 },
+      { title: 'Η πόρτα του αυτοκινήτου στη μέση του δρόμου', between: [0, 1], happens: 'Το παιδί βγαίνει από την πλευρά της κυκλοφορίας· εδώ η βιασύνη του γονιού γίνεται κίνδυνος για το παιδί.', deeper: 'Εδώ ο χρόνος του γονιού και ο δρόμος του παιδιού πέφτουν στο ίδιο σημείο. Από τη θέση του παιδιού, η πόρτα είναι η είσοδος στο σχολείο· από τη θέση του οδηγού, απλώς μια στάση.', x: 34, y: 62, rules: 0, material: 1, roleNow: 'Η στάση του αυτοκινήτου ορίζει από πού βγαίνει το παιδί· το παιδί προσαρμόζεται στον οδηγό.', roleSwap: 'Αν η διαδρομή του παιδιού όριζε πού σταματά το αυτοκίνητο, η στάση θα ήταν εκεί όπου το παιδί πατά κατευθείαν στο πεζοδρόμιο.' },
+      { title: 'Το στενό πεζοδρόμιο μπροστά στην πόρτα', between: [1, 2], happens: 'Παιδιά που περιμένουν και περαστικοί πιέζονται στο ίδιο ένα μέτρο.', deeper: 'Από μέσα το πεζοδρόμιο μοιάζει αίθουσα αναμονής· από έξω, εμπόδιο. Το ίδιο ένα μέτρο έχει δύο χρήσεις ταυτόχρονα.', x: 70, y: 70, rules: 1, material: 2, roleNow: 'Η ώρα του σχολείου κάνει το πεζοδρόμιο αίθουσα αναμονής· ο περαστικός γίνεται εμπόδιο στον δικό του δρόμο.', roleSwap: 'Αν η ανάγκη να περνά κανείς όριζε την αναμονή, τα παιδιά θα περίμεναν μέσα στην αυλή.' },
     ],
     moves: [
-      { title: 'Σημείο αποβίβασης 50 μέτρα πιο πέρα', how: 'Ορισμένη ζώνη στάσης 7:45–8:15 στη γωνία, με εθελοντή γονέα που συνοδεύει τα παιδιά ως την πόρτα.', connects: [0, 1], threshold: 1, test: 'Κανένα αυτοκίνητο σε διπλή στάθμευση μπροστά στην πόρτα για δύο εβδομάδες.' },
-      { title: 'Η πόρτα ανοίγει νωρίτερα', how: 'Η αυλή ανοίγει στις 7:40, ώστε τα παιδιά να μη στοιβάζονται στο πεζοδρόμιο.', connects: [1, 2], threshold: 2, test: 'Ελεύθερο πέρασμα για καρότσι στις 8:00.' },
+      { title: 'Σημείο αποβίβασης 50 μέτρα πιο πέρα', how: 'Ορισμένη ζώνη στάσης 7:45–8:15 στη γωνία, με εθελοντή γονέα που συνοδεύει τα παιδιά ως την πόρτα.', connects: [0, 1], threshold: 1, test: 'Κανένα αυτοκίνητο σε διπλή στάθμευση μπροστά στην πόρτα για δύο εβδομάδες.', roles: 'exchanges' },
+      { title: 'Η πόρτα ανοίγει νωρίτερα', how: 'Η αυλή ανοίγει στις 7:40, ώστε τα παιδιά να μη στοιβάζονται στο πεζοδρόμιο.', connects: [1, 2], threshold: 2, test: 'Ελεύθερο πέρασμα για καρότσι στις 8:00.', roles: 'exchanges' },
     ],
     falseFix: 'Ένα κάγκελο κατά μήκος του πεζοδρομίου. Χωρίζει τα παιδιά από τον δρόμο, αλλά μεταφέρει την ίδια σύγκρουση στην πρώτη διάβαση.',
     question: 'Σε ποιον ανήκει το πεζοδρόμιο στις 8 το πρωί;',
@@ -629,12 +632,12 @@ const EXAMPLE = {
       { name: 'The neighbourhood’s logic', wants: 'To get past, drive out, open the shop.', evidence: 'The pedestrian with a pram stepping into the road.', voice: 'Every morning my street becomes a car park for half an hour.' },
     ],
     thresholds: [
-      { title: 'The car door in the middle of the road', between: [0, 1], happens: 'The child gets out on the traffic side; here the parent’s hurry becomes the child’s risk.', deeper: 'Here the parent’s schedule and the child’s path land on the same spot. From the child’s side the door is the way into school; from the driver’s side it is just a stop.', x: 34, y: 62 },
-      { title: 'The narrow pavement at the gate', between: [1, 2], happens: 'Waiting children and passers-by are squeezed into the same metre.', deeper: 'From inside, the pavement looks like a waiting room; from outside, an obstacle. The same metre has two uses at once.', x: 70, y: 70 },
+      { title: 'The car door in the middle of the road', between: [0, 1], happens: 'The child gets out on the traffic side; here the parent’s hurry becomes the child’s risk.', deeper: 'Here the parent’s schedule and the child’s path land on the same spot. From the child’s side the door is the way into school; from the driver’s side it is just a stop.', x: 34, y: 62, rules: 0, material: 1, roleNow: 'Where the car stops decides where the child gets out; the child adapts to the driver.', roleSwap: 'If the child’s route decided where the car stops, it would stop where the child steps straight onto the pavement.' },
+      { title: 'The narrow pavement at the gate', between: [1, 2], happens: 'Waiting children and passers-by are squeezed into the same metre.', deeper: 'From inside, the pavement looks like a waiting room; from outside, an obstacle. The same metre has two uses at once.', x: 70, y: 70, rules: 1, material: 2, roleNow: 'The school timetable turns the pavement into a waiting room; the passer-by becomes an obstacle on their own way.', roleSwap: 'If the need to pass decided the waiting, the children would wait inside the yard.' },
     ],
     moves: [
-      { title: 'A drop-off point 50 metres away', how: 'A marked stopping zone at the corner from 7:45 to 8:15, with a volunteer parent walking children to the gate.', connects: [0, 1], threshold: 1, test: 'No double-parked car at the gate for two weeks.' },
-      { title: 'The gate opens earlier', how: 'The yard opens at 7:40 so children do not crowd the pavement.', connects: [1, 2], threshold: 2, test: 'Room for a pram to pass at 8:00.' },
+      { title: 'A drop-off point 50 metres away', how: 'A marked stopping zone at the corner from 7:45 to 8:15, with a volunteer parent walking children to the gate.', connects: [0, 1], threshold: 1, test: 'No double-parked car at the gate for two weeks.', roles: 'exchanges' },
+      { title: 'The gate opens earlier', how: 'The yard opens at 7:40 so children do not crowd the pavement.', connects: [1, 2], threshold: 2, test: 'Room for a pram to pass at 8:00.', roles: 'exchanges' },
     ],
     falseFix: 'A railing along the pavement. It separates children from the road but moves the same conflict to the first crossing.',
     question: 'Who does the pavement belong to at 8 in the morning?',
@@ -651,12 +654,12 @@ const EXAMPLE = {
       { name: 'Die Logik der Nachbarschaft', wants: 'Vorbeikommen, ausparken, den Laden öffnen.', evidence: 'Die Fußgängerin mit Kinderwagen, die auf die Straße ausweicht.', voice: 'Jeden Morgen wird meine Straße für eine halbe Stunde zum Parkplatz.' },
     ],
     thresholds: [
-      { title: 'Die Autotür mitten auf der Straße', between: [0, 1], happens: 'Das Kind steigt zur Fahrbahn hin aus; hier wird die Eile der Eltern zum Risiko des Kindes.', deeper: 'Hier fallen der Zeitplan der Eltern und der Weg des Kindes auf dieselbe Stelle. Von der Seite des Kindes ist die Tür der Weg in die Schule; von der Seite des Fahrers nur ein Halt.', x: 34, y: 62 },
-      { title: 'Der schmale Gehweg am Tor', between: [1, 2], happens: 'Wartende Kinder und Passanten drängen sich auf demselben Meter.', deeper: 'Von innen wirkt der Gehweg wie ein Warteraum, von außen wie ein Hindernis. Derselbe Meter hat zwei Nutzungen zugleich.', x: 70, y: 70 },
+      { title: 'Die Autotür mitten auf der Straße', between: [0, 1], happens: 'Das Kind steigt zur Fahrbahn hin aus; hier wird die Eile der Eltern zum Risiko des Kindes.', deeper: 'Hier fallen der Zeitplan der Eltern und der Weg des Kindes auf dieselbe Stelle. Von der Seite des Kindes ist die Tür der Weg in die Schule; von der Seite des Fahrers nur ein Halt.', x: 34, y: 62, rules: 0, material: 1, roleNow: 'Wo das Auto hält, entscheidet, wo das Kind aussteigt; das Kind passt sich dem Fahrer an.', roleSwap: 'Bestimmte der Weg des Kindes, wo das Auto hält, hielte es dort, wo das Kind direkt auf den Gehweg tritt.' },
+      { title: 'Der schmale Gehweg am Tor', between: [1, 2], happens: 'Wartende Kinder und Passanten drängen sich auf demselben Meter.', deeper: 'Von innen wirkt der Gehweg wie ein Warteraum, von außen wie ein Hindernis. Derselbe Meter hat zwei Nutzungen zugleich.', x: 70, y: 70, rules: 1, material: 2, roleNow: 'Der Stundenplan macht den Gehweg zum Wartezimmer; der Passant wird auf seinem eigenen Weg zum Hindernis.', roleSwap: 'Bestimmte das Durchkommen das Warten, warteten die Kinder im Hof.' },
     ],
     moves: [
-      { title: 'Eine Haltezone 50 Meter weiter', how: 'Eine markierte Haltezone an der Ecke von 7:45 bis 8:15, mit einem Elternteil, das die Kinder zum Tor begleitet.', connects: [0, 1], threshold: 1, test: 'Zwei Wochen lang kein Auto in zweiter Reihe vor dem Tor.' },
-      { title: 'Das Tor öffnet früher', how: 'Der Hof öffnet um 7:40, damit sich die Kinder nicht auf dem Gehweg drängen.', connects: [1, 2], threshold: 2, test: 'Um 8:00 kommt ein Kinderwagen durch.' },
+      { title: 'Eine Haltezone 50 Meter weiter', how: 'Eine markierte Haltezone an der Ecke von 7:45 bis 8:15, mit einem Elternteil, das die Kinder zum Tor begleitet.', connects: [0, 1], threshold: 1, test: 'Zwei Wochen lang kein Auto in zweiter Reihe vor dem Tor.', roles: 'exchanges' },
+      { title: 'Das Tor öffnet früher', how: 'Der Hof öffnet um 7:40, damit sich die Kinder nicht auf dem Gehweg drängen.', connects: [1, 2], threshold: 2, test: 'Um 8:00 kommt ein Kinderwagen durch.', roles: 'exchanges' },
     ],
     falseFix: 'Ein Geländer entlang des Gehwegs. Es trennt die Kinder von der Straße, verschiebt aber denselben Konflikt an den ersten Übergang.',
     question: 'Wem gehört der Gehweg um 8 Uhr morgens?',
@@ -728,7 +731,7 @@ function detectLang(d) {
   return 'en';
 }
 function readingLang(d) { return d.lang || (d.lang = detectLang(d)); }
-const TR_TEXT = { top: ['subject', 'surprise', 'summary', 'falseFix', 'question', 'limits'], logics: ['name', 'wants', 'evidence', 'voice'], thresholds: ['title', 'happens', 'deeper'], moves: ['title', 'how', 'test'] };
+const TR_TEXT = { top: ['subject', 'surprise', 'summary', 'falseFix', 'question', 'limits'], logics: ['name', 'wants', 'evidence', 'voice'], thresholds: ['title', 'happens', 'deeper', 'roleNow', 'roleSwap'], moves: ['title', 'how', 'test'] };
 function textsOf(d) {
   const o = {};
   for (const k of TR_TEXT.top) if (d[k]) o[k] = d[k];
@@ -835,12 +838,13 @@ function render() {
         ${vid && th.frame ? `<p class="muted">${r('frameLabel')} ${th.frame} · ${clock(vid.times[th.frame - 1])}</p>` : ''}
         ${th.quote ? `<blockquote class="quote"><small>${r('inText')}</small>${esc(th.quote)}</blockquote>` : ''}
         <p>${esc(th.happens)}</p>
+        ${th.roleNow && d.logics[th.rules] && d.logics[th.material] ? `<div class="roles"><div class="row">${logicTag(th.rules)}<span class="muted">${r('setsFor')}</span>${logicTag(th.material)}${expert ? `<span class="code">${r('proemial')}</span>` : ''}</div><p>${esc(th.roleNow)}</p>${th.roleSwap ? `<p><span class="muted">${r('ifSwap')}:</span> ${esc(th.roleSwap)}</p>` : ''}</div>` : ''}
         ${th.deeper ? `<details class="again" id="th-${i}"><summary>${r('lookAgain')}</summary><p>${esc(th.deeper)}</p></details>` : ''}</div></div>`).join('')}
     <h3>${r('hMoves')}</h3>
     ${(d.moves || []).map((m, i) => `<div class="item"><span class="num move">${String.fromCharCode(65 + i)}</span><div style="display:grid;gap:4px">
         <div class="row"><strong>${esc(m.title)}</strong>${code(r('codes').move, i)}${m.threshold ? `<span class="muted">→ ${m.threshold}</span>` : ''}</div>
         <p>${esc(m.how)}</p>
-        <div class="row">${(m.connects || []).filter((j) => d.logics[j]).map(logicTag).join(' ')}</div>
+        <div class="row">${(m.connects || []).filter((j) => d.logics[j]).map(logicTag).join(' ')}${m.roles === 'exchanges' ? `<span class="swap">⇄ ${r('exchanges')}</span>` : ''}</div>
         <p class="muted">${r('test')}: ${esc(m.test)}</p></div></div>`).join('')}
     ${d.falseFix ? `<div class="warn"><div class="row"><strong>${r('hFalse')}</strong>${expert ? `<span class="code">${r('codes').falseFix}</span>` : ''}</div><p>${esc(d.falseFix)}</p></div>` : ''}
     ${d.question ? `<div class="question"><small>${r('question')}</small>${esc(d.question)}</div>` : ''}
@@ -929,6 +933,7 @@ function futureBody(f, v) {
       <dt>${U.pacemaker}: ${esc(f.steps[f.pacemaker]?.name || '')}</dt><dd>${esc(f.pacemakerWhy)}</dd>
       ${f.steps.map((s, i) => s.why ? `<dt>${U.links[s.before]} → ${esc(s.name)}</dt><dd>${esc(s.why)}</dd>` : '').join('')}
       ${f.fgWhy ? `<dt>${U.shipping[f.shipping]}</dt><dd>${esc(f.fgWhy)}</dd>` : ''}
+      ${f.roles ? `<dt>⇄ ${U.roles}</dt><dd>${esc(f.roles)}</dd>` : ''}
       ${f.schedule ? `<dt>${U.schedule}</dt><dd>${esc(f.schedule)}</dd>` : ''}
       ${f.levelling ? `<dt>${U.levelling}</dt><dd>${esc(f.levelling)}</dd>` : ''}
       ${f.supplier ? `<dt>${U.supplier}</dt><dd>${esc(f.supplier)}</dd>` : ''}
@@ -1105,7 +1110,7 @@ function futureText(d) {
   return ['', U.title.toUpperCase() + ' — ' + U.example, f.summary, '',
     ...f.steps.map((s, i) => `${i + 1}. ${s.name}${i === f.pacemaker ? ' [' + U.pacemaker + ']' : ''} | ${U.link}: ${U.links[s.before]}${s.maxPcs != null ? ' ≤ ' + s.maxPcs : ''} | C/T ${s.ct ?? '—'} s | C/O ${s.co ?? '—'} min | ${s.uptime ?? '—'} %${s.kaizen ? ' | Kaizen: ' + s.kaizen : ''}`),
     `${U.fg}: ${U.shipping[f.shipping]}${f.fgMaxPcs != null ? ' ≤ ' + f.fgMaxPcs : ''}`,
-    f.schedule ? `${U.schedule}: ${f.schedule}` : '', f.levelling ? `${U.levelling}: ${f.levelling}` : '', '',
+    f.roles ? `${U.roles}: ${f.roles}` : '', f.schedule ? `${U.schedule}: ${f.schedule}` : '', f.levelling ? `${U.levelling}: ${f.levelling}` : '', '',
     `${V.lead}: ${fmt(C.lead, 1)} → ${fmt(F.lead, 1)} ${V.days} · ${V.va}: ${fmt(C.va)} → ${fmt(F.va)} s · ${V.ratio}: ${fmt(C.ratio, 2)} → ${fmt(F.ratio, 2)} %`, '',
     U.hPlan + ':', ...f.loops.flatMap((l, k) => [`${k + 1}. ${l.name} — ${U.goal}: ${l.goal}`, ...l.actions.map((a) => '   - ' + a), `   ${U.kpi}: ${l.kpi}`]),
     ...(f.assumptions.length ? ['', U.hAssume + ':', ...f.assumptions.map((a) => '- ' + a)] : [])].filter((x, i, a) => x !== '' || a[i - 1] !== '');
@@ -1130,8 +1135,8 @@ function asText() {
   }
   return [d.subject, ...(d.source ? [d.source.name] : []), '', ...(d.surprise ? [r('surprise') + ': ' + d.surprise, ''] : []), d.summary, '', ...vsmText, r('hLogics') + ':',
     ...d.logics.map((l, i) => `${expert ? 'K' + (i + 1) + ' ' : '- '}${l.name}: ${l.wants} (${l.evidence})`), '',
-    r('hThresholds') + ':', ...d.thresholds.map((th, i) => `${i + 1}. ${th.title} [${th.between.map(L).join(' / ')}]: ${th.happens}${th.quote ? ` (${r('inText')}: «${th.quote}»)` : ''}`), '',
-    r('hMoves') + ':', ...d.moves.map((m, i) => `${String.fromCharCode(65 + i)}. ${m.title}: ${m.how} ${r('test')}: ${m.test}`), '',
+    r('hThresholds') + ':', ...d.thresholds.map((th, i) => `${i + 1}. ${th.title} [${th.between.map(L).join(' / ')}]: ${th.happens}${th.quote ? ` (${r('inText')}: «${th.quote}»)` : ''}${th.roleNow ? `\n   ${L(th.rules)} ${r('setsFor')} ${L(th.material)}: ${th.roleNow}${th.roleSwap ? ` ${r('ifSwap')}: ${th.roleSwap}` : ''}` : ''}`), '',
+    r('hMoves') + ':', ...d.moves.map((m, i) => `${String.fromCharCode(65 + i)}. ${m.title}: ${m.how} ${r('test')}: ${m.test}${m.roles === 'exchanges' ? ` (⇄ ${r('exchanges')})` : ''}`), '',
     r('hFalse') + ': ' + d.falseFix, '', ...(d.question ? [r('question') + ': ' + d.question, ''] : []), r('hOpen') + ':', ...d.open.map((q) => '- ' + q), '', r(d.source ? 'hLimitsFile' : 'hLimits') + ': ' + d.limits, ...futureText(d), '', r('footer')].join('\n');
 }
 
@@ -1431,6 +1436,7 @@ Method, in short:
 - Polycontexturality: a situation holds several logics (contexts) at once, each valid on its own terms, with its own rules and values. Name 2 to 4 that are really ${photo ? 'visible' : 'present'} or strongly implied in the ${thing}. Do not invent people or facts that ${photo ? 'cannot be seen' : 'are not there'}.
 - Liminality: the thresholds where those logics meet and neither one governs. ${where}
 - Transjunction: concrete moves that let two logics act together without one absorbing the other. Give 2 to 4, each tied to a threshold, small and testable, with how one would know it works.
+- Who sets the rules for whom: at a threshold, one logic usually sets the rules within which the other is judged, and the other is treated as material. Say which one sets the rules there, how that shows, and how the two could exchange places (the second setting the rules and the first taking them as given). For each move, say whether it keeps who sets the rules or exchanges it.
 - The false third: one tempting fix that only hides or displaces the tension.
 ${hint}
 ${video ? 'This is a sequence, not one picture: what changes from frame to frame (waiting, walking, searching, carrying, handing over, queues building or clearing, who moves and who stands) is the main evidence a single photo cannot give. Name the frames or seconds where you see it. The frames are snapshots: do not claim exact durations or what happened between frames.\n' : ''}${note ? 'The person adds this context: """' + note.slice(0, 600) + '"""' : 'The person gave no extra context.'}
@@ -1439,8 +1445,8 @@ Write every text field in ${language}${photo ? '' : ', except "quote", which sta
 ${kind === 'vsm' ? VSM_SHAPE : ''}${kind === 'auto' ? autoVsm + vsmHint + '\n' + VSM_SHAPE : ''}Return ONLY JSON with exactly this shape:
 {"subject": string (max 8 words), "surprise": string (1-2 sentences: the thing in this ${thing} most people would not notice, said plainly), "summary": string (2-3 sentences),
  "logics": [{"name": string (e.g. "The driver's logic"), "wants": string, "evidence": string (what in the ${thing} shows it), "voice": string (1-2 sentences in the first person: how this ${photo && !video ? 'place' : 'situation'} looks from this logic)}],
- "thresholds": [{"title": string, "between": [logic index, logic index] (0-based), "happens": string, "deeper": string (2-3 sentences: why exactly here, and what changes if you stand on the other side), ${video ? '"frame": number, "x": number, "y": number' : photo ? '"x": number, "y": number' : '"quote": string'}}],
- "moves": [{"title": string, "how": string, "connects": [logic index, logic index], "threshold": number (1-based threshold number), "test": string}],
+ "thresholds": [{"title": string, "between": [logic index, logic index] (0-based), "happens": string, "deeper": string (2-3 sentences: why exactly here, and what changes if you stand on the other side), "rules": logic index (the logic that sets the rules here), "material": logic index (the logic treated as material), "roleNow": string (1 sentence: how it shows that the first sets the rules for the second), "roleSwap": string (1 sentence: what would change if they exchanged places), ${video ? '"frame": number, "x": number, "y": number' : photo ? '"x": number, "y": number' : '"quote": string'}}],
+ "moves": [{"title": string, "how": string, "connects": [logic index, logic index], "threshold": number (1-based threshold number), "test": string, "roles": "keeps" | "exchanges" (whether the move keeps or exchanges who sets the rules)}],
  "falseFix": string, "question": string (one open question addressed to the viewer, to take away), "open": [string, string], "limits": string (what one ${thing} cannot show)${kind === 'vsm' ? ', "vsm": object as described above' : ''}${kind === 'auto' ? ', "detected": "space" | "work" | "vsm" | "art" | "other", "vsm": object as described above, only when detected is "vsm"' : ''}}${src.type === 'doc' ? `\n\n<file name="${name}">\n${String(src.text || '')}\n</file>` : ''}`;
 }
 
@@ -1451,10 +1457,12 @@ function clean(d) {
   const n = (v, lo, hi) => { const x = Number(v); return Number.isFinite(x) ? Math.min(hi, Math.max(lo, x)) : null; };
   const logics = arr(d.logics).slice(0, 4).map((l) => ({ name: String(l.name || ''), wants: String(l.wants || ''), evidence: String(l.evidence || ''), voice: String(l.voice || '') }));
   const idx = (v) => arr(v).map(Number).filter((j) => Number.isInteger(j) && j >= 0 && j < logics.length);
-  const thresholds = arr(d.thresholds).slice(0, 4).map((th) => ({ title: String(th.title || ''), between: idx(th.between), happens: String(th.happens || ''), deeper: String(th.deeper || ''), quote: String(th.quote || '').slice(0, 400), x: n(th.x, 0, 100) ?? 50, y: n(th.y, 0, 100) ?? 50, frame: n(th.frame, 1, 12) }));
+  const one = (v) => { const j = Number(v); return v !== null && v !== '' && Number.isInteger(j) && j >= 0 && j < logics.length ? j : null; };
+  const roleOf = (th) => { const a = one(th.rules), b = one(th.material), now = String(th.roleNow || '').slice(0, 400); return a != null && b != null && a !== b && now ? { rules: a, material: b, roleNow: now, roleSwap: String(th.roleSwap || '').slice(0, 400) } : {}; };
+  const thresholds = arr(d.thresholds).slice(0, 4).map((th) => ({ title: String(th.title || ''), between: idx(th.between), happens: String(th.happens || ''), deeper: String(th.deeper || ''), quote: String(th.quote || '').slice(0, 400), x: n(th.x, 0, 100) ?? 50, y: n(th.y, 0, 100) ?? 50, frame: n(th.frame, 1, 12), ...roleOf(th) }));
   return {
     subject: String(d.subject || ''), surprise: String(d.surprise || ''), question: String(d.question || ''), summary: String(d.summary || ''), logics, thresholds,
-    moves: arr(d.moves).slice(0, 4).map((m) => ({ title: String(m.title || ''), how: String(m.how || ''), connects: idx(m.connects), threshold: n(m.threshold, 1, thresholds.length), test: String(m.test || '') })),
+    moves: arr(d.moves).slice(0, 4).map((m) => ({ title: String(m.title || ''), how: String(m.how || ''), connects: idx(m.connects), threshold: n(m.threshold, 1, thresholds.length), test: String(m.test || ''), roles: ['keeps', 'exchanges'].includes(m.roles) ? m.roles : null })),
     falseFix: String(d.falseFix || ''), open: arr(d.open).slice(0, 4).map(String), limits: String(d.limits || ''),
     vsm: d.vsm && typeof d.vsm === 'object' ? cleanVsm(d.vsm) : null,
     detected: ['space', 'work', 'vsm', 'art', 'other'].includes(d.detected) ? d.detected : null,
