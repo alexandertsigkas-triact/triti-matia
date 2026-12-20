@@ -1173,7 +1173,9 @@ async function prepare(file) {
     const max = 1568, scale = Math.min(1, max / Math.max(img.naturalWidth, img.naturalHeight));
     const c = document.createElement('canvas');
     c.width = Math.round(img.naturalWidth * scale); c.height = Math.round(img.naturalHeight * scale);
-    c.getContext('2d').drawImage(img, 0, 0, c.width, c.height);
+    // Transparent areas (drawings exported from CAD, logos) would turn black in JPEG: paint white underneath.
+    const cx = c.getContext('2d'); cx.fillStyle = '#fff'; cx.fillRect(0, 0, c.width, c.height);
+    cx.drawImage(img, 0, 0, c.width, c.height);
     const blob = await new Promise((ok) => c.toBlob(ok, 'image/jpeg', 0.85));
     const tc = document.createElement('canvas'); const ts = 200 / Math.max(c.width, c.height);
     tc.width = Math.round(c.width * ts); tc.height = Math.round(c.height * ts);
