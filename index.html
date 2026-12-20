@@ -509,7 +509,7 @@ const T = {
     detected: 'Αναγνωρίστηκε ως', example: 'Παράδειγμα', exampleNote: 'Έτσι μοιάζει μια ανάλυση. Τραβήξτε τη δική σας φωτογραφία για να ξεκινήσετε.',
     noClaude: 'Η ανάλυση χρειάζεται σύνδεση στο Claude. Ανοίξτε τη σελίδα στο claude.ai, συνδεδεμένοι, για να αναλύσετε δικές σας φωτογραφίες ή αρχεία.',
     noImages: 'Σε αυτή την προβολή δεν επιτρέπεται η αποστολή εικόνων στο Claude.',
-    failed: 'Η ανάλυση δεν ολοκληρώθηκε. Δοκιμάστε ξανά σε λίγο.', busy: 'Πολλές αναλύσεις μαζί. Περιμένετε ένα λεπτό και δοκιμάστε ξανά.',
+    failed: 'Η ανάλυση δεν ολοκληρώθηκε. Δοκιμάστε ξανά σε λίγο.', badReply: 'Η απάντηση ήρθε ελλιπής. Πατήστε ξανά «Ανάλυση». Αν επαναληφθεί, δοκιμάστε με λιγότερες φωτογραφίες.', imgRejected: 'Μία από τις εικόνες δεν έγινε δεκτή για ανάλυση. Αφαιρέστε την τελευταία που προσθέσατε και δοκιμάστε ξανά.', busy: 'Πολλές αναλύσεις μαζί. Περιμένετε ένα λεπτό και δοκιμάστε ξανά.',
     denied: 'Δεν δόθηκε άδεια για χρήση του Claude. Πατήστε ξανά «Ανάλυση» και επιτρέψτε τη.',
     video: "Ή επιλέξτε βίντεο (μια διαδικασία, μια κίνηση)", videoAgain: "Άλλο βίντεο", workingVideo: "Το βίντεο διαβάζεται… (περίπου 30–60 δευτερόλεπτα)", openingVideo: "Τα καρέ του βίντεο ετοιμάζονται…", badVideo: "Το βίντεο δεν άνοιξε σε αυτόν τον browser. Εξαγάγετε το ως MP4 (H.264), ή ανοίξτε τη σελίδα στο Safari.", videoNote: "Από το βίντεο στέλνονται μόνο μερικά καρέ, σε ίσα διαστήματα· ούτε το ίδιο το βίντεο ούτε ο ήχος.", frames: (n, s) => `${n} καρέ από ${s}`, frameLabel: "καρέ", paste: "Ή επικολλήστε κείμενο", pastePhoto: "Ή επικολλήστε φωτογραφία", noClipImage: "Δεν βρέθηκε φωτογραφία στο πρόχειρο. Για αρχεία από τον υπολογιστή (π.χ. Downloads): πατήστε «Τραβήξτε ή επιλέξτε φωτογραφία» και διαλέξτε πολλές μαζί, ή σύρετέ τις πάνω στη σελίδα, ή κάντε κλικ στη σελίδα και πατήστε Cmd + V.", pastedPhoto: "Επικολλημένη φωτογραφία", photosN: (n) => `${n} φωτογραφίες`, photoLabel: "φωτογραφία", addPhoto: 'Προσθέστε φωτογραφία', clearAll: 'Αφαίρεση όλων', addMore: (n) => n > 1 ? `${n} φωτογραφίες μαζί. Προσθέστε ή επικολλήστε κι άλλη (έως ${MAX_PHOTOS}). Με το × αφαιρείτε μία.` : `Μπορείτε να επικολλήσετε κι άλλες φωτογραφίες της ίδιας κατάστασης (έως ${MAX_PHOTOS}).`, tooMany: `Έως ${MAX_PHOTOS} φωτογραφίες ανά ανάλυση· οι επόμενες δεν προστέθηκαν.`, photosNote: "Οι φωτογραφίες διαβάζονται μαζί, ως μία κατάσταση.", removePhoto: (n) => `Αφαίρεση φωτογραφίας ${n}`, pasteHide: "Κλείσιμο κειμένου", pastePh: "Επικολλήστε εδώ κείμενο (Cmd + V): ένα email, πρακτικά συνάντησης, μια περιγραφή διαδικασίας, ένα άρθρο, δεδομένα από έναν πίνακα…", pastedName: "Επικολλημένο κείμενο", pasteCount: (n) => `${n.toLocaleString("el-GR")} χαρακτήρες`, badPhoto: 'Η φωτογραφία δεν διαβάστηκε. Δοκιμάστε JPEG ή PNG.', badPhotos: (names) => `Δεν διαβάστηκε: ${names.join(', ')}. Οι υπόλοιπες προστέθηκαν. Πιθανώς είναι πολύ μεγάλη για τον browser: ανοίξτε την στην Προεπισκόπηση, Αρχείο → Εξαγωγή, ως JPEG με περίπου 3000 pixel πλάτος.`,
     footer: 'Η ανάλυση βασίζεται στη μέθοδο P·L·T του Αλέξανδρου Τσίγκα (Triact). Μια φωτογραφία ή ένα αρχείο δείχνει μόνο ένα μέρος· οι προτάσεις είναι αφετηρία για συζήτηση, όχι απόφαση.',
@@ -547,7 +547,7 @@ const T = {
     detected: 'Recognised as', example: 'Example', exampleNote: 'This is what an analysis looks like. Take your own photo to begin.',
     noClaude: 'Analysis needs a Claude sign-in. Open this page on claude.ai while signed in to analyse your own photos or files.',
     noImages: 'This view does not allow sending images to Claude.',
-    failed: 'The analysis did not finish. Please try again shortly.', busy: 'Too many analyses at once. Wait a minute and try again.',
+    failed: 'The analysis did not finish. Please try again shortly.', badReply: 'The answer came back incomplete. Press Analyse again. If it repeats, try with fewer photos.', imgRejected: 'One of the images was not accepted for analysis. Remove the last one you added and try again.', busy: 'Too many analyses at once. Wait a minute and try again.',
     denied: 'Permission to use Claude was not given. Press “Analyse” again and allow it.',
     video: "Or choose a video (a process, a movement)", videoAgain: "Another video", workingVideo: "Reading the video… (about 30–60 seconds)", openingVideo: "Preparing the video frames…", badVideo: "This browser could not open the video. Export it as MP4 (H.264), or open the page in Safari.", videoNote: "Only a few frames at even intervals are sent from the video; never the video itself or its sound.", frames: (n, s) => `${n} frames from ${s}`, frameLabel: "frame", paste: "Or paste text", pastePhoto: "Or paste a photo", noClipImage: "No photo found on the clipboard. For files on your computer (e.g. Downloads): press 'Take or choose a photo' and select several, or drag them onto the page, or click the page and press Cmd + V.", pastedPhoto: "Pasted photo", photosN: (n) => `${n} photos`, photoLabel: "photo", addPhoto: 'Add a photo', clearAll: 'Remove all', addMore: (n) => n > 1 ? `${n} photos together. Add or paste another (up to ${MAX_PHOTOS}). Use × to remove one.` : `You can paste more photos of the same situation (up to ${MAX_PHOTOS}).`, tooMany: `Up to ${MAX_PHOTOS} photos per analysis; the rest were not added.`, photosNote: "The photos are read together, as one situation.", removePhoto: (n) => `Remove photo ${n}`, pasteHide: "Close text", pastePh: "Paste text here (Cmd + V): an email, meeting notes, a process description, an article, data from a table…", pastedName: "Pasted text", pasteCount: (n) => `${n.toLocaleString("en-GB")} characters`, badPhoto: 'The photo could not be read. Try a JPEG or PNG.', badPhotos: (names) => `Could not read: ${names.join(', ')}. The others were added. It is probably too large for the browser: open it in Preview, File → Export, as JPEG about 3000 pixels wide.`,
     footer: 'The analysis follows the P·L·T method by Alexander Tsigkas (Triact). A photo or a file shows only part of the picture; the suggestions are a starting point for discussion, not a decision.',
@@ -585,7 +585,7 @@ const T = {
     detected: 'Erkannt als', example: 'Beispiel', exampleNote: 'So sieht eine Analyse aus. Nehmen Sie Ihr eigenes Foto auf, um zu beginnen.',
     noClaude: 'Für die Analyse ist eine Anmeldung bei Claude nötig. Öffnen Sie diese Seite angemeldet auf claude.ai, um eigene Fotos oder Dateien zu analysieren.',
     noImages: 'In dieser Ansicht dürfen keine Bilder an Claude gesendet werden.',
-    failed: 'Die Analyse wurde nicht abgeschlossen. Bitte versuchen Sie es gleich noch einmal.', busy: 'Zu viele Analysen gleichzeitig. Warten Sie eine Minute und versuchen Sie es erneut.',
+    failed: 'Die Analyse wurde nicht abgeschlossen. Bitte versuchen Sie es gleich noch einmal.', badReply: 'Die Antwort kam unvollständig. Tippen Sie erneut auf Analyse. Wenn es sich wiederholt, versuchen Sie es mit weniger Fotos.', imgRejected: 'Eines der Bilder wurde für die Analyse nicht angenommen. Entfernen Sie das zuletzt hinzugefügte und versuchen Sie es erneut.', busy: 'Zu viele Analysen gleichzeitig. Warten Sie eine Minute und versuchen Sie es erneut.',
     denied: 'Die Erlaubnis für Claude wurde nicht erteilt. Drücken Sie erneut „Analysieren“ und erlauben Sie sie.',
     video: "Oder ein Video wählen (ein Ablauf, eine Bewegung)", videoAgain: "Anderes Video", workingVideo: "Das Video wird gelesen … (etwa 30–60 Sekunden)", openingVideo: "Die Einzelbilder werden vorbereitet …", badVideo: "Dieser Browser konnte das Video nicht öffnen. Exportieren Sie es als MP4 (H.264) oder öffnen Sie die Seite in Safari.", videoNote: "Vom Video werden nur einige Einzelbilder in gleichen Abständen gesendet, nie das Video selbst oder der Ton.", frames: (n, s) => `${n} Einzelbilder aus ${s}`, frameLabel: "Bild", paste: "Oder Text einfügen", pastePhoto: "Oder ein Foto einfügen", noClipImage: "In der Zwischenablage ist kein Foto. Für Dateien auf dem Computer (z. B. Downloads): auf „Foto aufnehmen oder auswählen“ tippen und mehrere wählen, sie auf die Seite ziehen, oder in die Seite klicken und Cmd + V drücken.", pastedPhoto: "Eingefügtes Foto", photosN: (n) => `${n} Fotos`, photoLabel: "Foto", addPhoto: 'Foto hinzufügen', clearAll: 'Alle entfernen', addMore: (n) => n > 1 ? `${n} Fotos zusammen. Fügen Sie weitere hinzu (bis zu ${MAX_PHOTOS}). Mit × entfernen Sie eines.` : `Sie können weitere Fotos derselben Situation einfügen (bis zu ${MAX_PHOTOS}).`, tooMany: `Bis zu ${MAX_PHOTOS} Fotos pro Analyse; die weiteren wurden nicht hinzugefügt.`, photosNote: "Die Fotos werden zusammen gelesen, als eine Situation.", removePhoto: (n) => `Foto ${n} entfernen`, pasteHide: "Text schließen", pastePh: "Text hier einfügen (Cmd + V): eine E-Mail, ein Besprechungsprotokoll, eine Prozessbeschreibung, ein Artikel, Daten aus einer Tabelle …", pastedName: "Eingefügter Text", pasteCount: (n) => `${n.toLocaleString("de-DE")} Zeichen`, badPhoto: 'Das Foto konnte nicht gelesen werden. Versuchen Sie JPEG oder PNG.', badPhotos: (names) => `Nicht gelesen: ${names.join(', ')}. Die anderen wurden hinzugefügt. Es ist vermutlich zu groß für den Browser: in Vorschau öffnen, Ablage → Exportieren, als JPEG mit etwa 3000 Pixel Breite.`,
     footer: 'Die Analyse folgt der P·L·T-Methode von Alexander Tsigkas (Triact). Ein Foto oder eine Datei zeigt nur einen Ausschnitt; die Vorschläge sind ein Ausgangspunkt für das Gespräch, keine Entscheidung.',
@@ -1600,8 +1600,8 @@ document.addEventListener('click', (e) => {
   const b = e.target.closest('[data-rm]'); if (b) removePhoto(+b.dataset.rm);
 });
 // Several photos of one situation: one contact sheet to look at, each photo sent separately.
-async function photosDoc(set) {
-  const n = set.length, cols = n <= 3 ? n : n === 4 ? 2 : n <= 6 ? 3 : 4, rows = Math.ceil(n / cols), cw = 360, ch = 270;
+async function photosDoc(set, big) {
+  const n = set.length, cols = n <= 3 ? n : n === 4 ? 2 : n <= 6 ? 3 : 4, rows = Math.ceil(n / cols), cw = big ? 720 : 360, ch = big ? 540 : 270;
   const sheet = document.createElement('canvas'); sheet.width = cols * cw; sheet.height = rows * ch;
   const sx = sheet.getContext('2d'); sx.fillStyle = '#14313a'; sx.fillRect(0, 0, sheet.width, sheet.height);
   const rects = [];
@@ -1611,10 +1611,12 @@ async function photosDoc(set) {
     const x0 = (k % cols) * cw, y0 = Math.floor(k / cols) * ch, ox = (cw - w) / 2, oy = (ch - h) / 2;
     sx.drawImage(img, x0 + ox, y0 + oy, w, h);
     rects.push([ox / cw, oy / ch, w / cw, h / ch].map((v) => +v.toFixed(4)));
-    sx.fillStyle = 'rgba(0,0,0,.6)'; sx.fillRect(x0 + 4, y0 + 4, 26, 22);
-    sx.fillStyle = '#fff'; sx.font = '600 14px system-ui, sans-serif'; sx.fillText(String(k + 1), x0 + 12, y0 + 20);
+    const z = big ? 2 : 1;
+    sx.fillStyle = 'rgba(0,0,0,.6)'; sx.fillRect(x0 + 4 * z, y0 + 4 * z, 26 * z, 22 * z);
+    sx.fillStyle = '#fff'; sx.font = `600 ${14 * z}px system-ui, sans-serif`; sx.fillText(String(k + 1), x0 + 12 * z, y0 + 20 * z);
     sx.strokeStyle = '#fff'; sx.lineWidth = 2; sx.strokeRect(x0 + 1, y0 + 1, cw - 2, ch - 2);
   }
+  if (big) return await new Promise((ok) => sheet.toBlob(ok, 'image/jpeg', 0.88));
   const tc = document.createElement('canvas'), ts = 200 / Math.max(sheet.width, sheet.height);
   tc.width = Math.round(sheet.width * ts); tc.height = Math.round(sheet.height * ts); tc.getContext('2d').drawImage(sheet, 0, 0, tc.width, tc.height);
   return { photos: true, name: t('photosN')(n), format: 'img', images: set.map((p) => p.blob), cols, rows, rects, display: sheet.toDataURL('image/jpeg', 0.85), thumb: tc.toDataURL('image/jpeg', 0.7) };
@@ -1731,7 +1733,7 @@ function buildPrompt({ kind, lang, note, source }) {
   const thing = video ? 'video' : many ? 'photos' : photo ? 'photo' : src.type === 'pages' ? 'document' : table ? 'table' : 'document';
   const name = String(src.name || '').replace(/["<>]/g, '').slice(0, 120);
   const what = video ? `ONE short video (the file "${name}", ${Math.round(src.duration || 0)} seconds long), given as ${src.count || 1} still frames in time order, taken at ${(src.times || []).join(', ')} seconds`
-    : many ? `${src.count} photos of the same situation or place, numbered 1 to ${src.count} in the order given`
+    : many ? `${src.count} photos of the same situation or place, numbered 1 to ${src.count}${src.sheet ? ', shown together in ONE image as numbered tiles (the number is in the top-left corner of each tile)' : ' in the order given'}`
     : photo ? 'ONE photo'
     : src.type === 'pages' ? `ONE scanned document, given as ${src.count || 1} page image${(src.count || 1) > 1 ? 's' : ''}`
     : `ONE ${thing} (the file "${name}")`;
@@ -2023,20 +2025,25 @@ $('#analyse').addEventListener('click', async () => {
   }
   const sample = await sampleCap();
   if (!sample) { showError(t('noClaude')); return; }
+  let send = images, srcSent = src;
   if (images.length) {
     try {
       const lim = await sample.limits();
       if (!lim || !lim.images) { showError(t('noImages')); return; }
+      const max = lim.images.maxCount || 1;
+      // More photos than one call may carry: send them as one numbered sheet instead.
+      if (images.length > max && src && src.type === 'photos') { const sheet = await photosDoc(photoSet, true); if (sheet) { send = [sheet]; srcSent = { ...src, sheet: true }; } }
     } catch { /* limits unavailable: try anyway */ }
   }
   busy = true; $('#analyse').disabled = true;
   $('#status').innerHTML = `<span class="spinner" aria-hidden="true"></span>${t(docInput ? (docInput.video ? 'workingVideo' : 'workingFile') : 'working')}`;
   try {
-    const raw = await sample.json(prompt(note, src), { ...(images.length ? { images } : {}), modelTier: 'complex', cache: false });
+    const raw = await sample.json(prompt(note, srcSent), { ...(send.length ? { images: send } : {}), modelTier: 'complex', cache: false });
     finishAnalysis(raw);
   } catch (e) {
     const c = e && e.code;
-    showError(c === 'rate_limited' ? t('busy') : c === 'not_granted' ? t('denied') : t('failed'));
+    console.warn('analysis failed', c, e && e.message);
+    showError(c === 'rate_limited' ? t('busy') : c === 'not_granted' ? t('denied') : c === 'invalid_json' ? t('badReply') : c === 'image_rejected' ? t('imgRejected') : `${t('failed')} (${c || 'error'})`);
   } finally {
     busy = false; $('#analyse').disabled = false; $('#status').textContent = '';
   }
