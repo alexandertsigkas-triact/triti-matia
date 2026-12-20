@@ -172,13 +172,13 @@
     <h2 id="tStep1">1. Φωτογραφία ή αρχείο</h2>
     <div class="row">
       <label class="btn" for="photoInput" id="tTake" tabindex="0">Τραβήξτε ή επιλέξτε φωτογραφία</label>
-      <input id="photoInput" type="file" accept="image/*" multiple class="hidden">
+      <input id="photoInput" type="file" accept="image/*,.dxf" multiple class="hidden">
       <button class="btn ghost" id="tPastePhoto" type="button">Ή επικολλήστε φωτογραφία</button>
       <label class="btn ghost" for="fileInput" id="tFile" tabindex="0">Ή επιλέξτε αρχείο (κείμενο, Word, PDF, Excel)</label>
       <label class="btn ghost" for="videoInput" id="tVideo" tabindex="0">Ή επιλέξτε βίντεο</label>
       <input id="videoInput" type="file" accept="video/*" class="hidden">
       <button class="btn ghost" id="tPaste" type="button" aria-expanded="false" aria-controls="pasteBox">Ή επικολλήστε κείμενο</button>
-      <input id="fileInput" type="file" accept=".txt,.md,.csv,.tsv,.docx,.xlsx,.pdf,text/plain,text/csv,application/pdf,application/vnd.openxmlformats-officedocument.wordprocessingml.document,application/vnd.openxmlformats-officedocument.spreadsheetml.sheet" class="hidden">
+      <input id="fileInput" type="file" accept=".dxf,.txt,.md,.csv,.tsv,.docx,.xlsx,.pdf,text/plain,text/csv,application/pdf,application/vnd.openxmlformats-officedocument.wordprocessingml.document,application/vnd.openxmlformats-officedocument.spreadsheetml.sheet" class="hidden">
     </div>
     <div class="shots hidden" id="shots"></div>
     <p class="muted hidden" id="addMore"></p>
@@ -499,7 +499,7 @@ const T = {
     step1: '1. Φωτογραφία, αρχείο, βίντεο ή κείμενο', take: 'Τραβήξτε ή επιλέξτε φωτογραφία', retake: 'Άλλη φωτογραφία',
     context: 'Τι είναι και τι σας απασχολεί; (προαιρετικά)',
     placeholder: 'π.χ. Η είσοδος του σχολείου μας το πρωί· οι γονείς σταθμεύουν και τα παιδιά περνούν ανάμεσα.',
-    analyse: 'Ανάλυση', working: 'Η φωτογραφία διαβάζεται… (περίπου 20–40 δευτερόλεπτα)', workingFile: 'Το αρχείο διαβάζεται… (περίπου 20–60 δευτερόλεπτα)', copy: 'Αντιγραφή κειμένου', copied: 'Αντιγράφηκε.', file: 'Ή επιλέξτε αρχείο (κείμενο, Word, PDF, Excel)', fileAgain: 'Άλλο αρχείο', opening: 'Το αρχείο ανοίγει…', badFile: 'Το αρχείο δεν διαβάστηκε. Δοκιμάστε .docx, .xlsx, .csv, .txt ή .pdf.', oldFile: 'Οι παλιές μορφές .doc και .xls δεν διαβάζονται. Αποθηκεύστε το αρχείο ως .docx ή .xlsx.', emptyFile: 'Δεν βρέθηκε κείμενο στο αρχείο.', bigFile: 'Το αρχείο είναι μεγαλύτερο από 15 MB.', cut: 'Διαβάζεται μόνο το πρώτο μέρος του αρχείου.', scanned: 'Σαρωμένο PDF χωρίς κείμενο: διαβάζονται οι πρώτες σελίδες ως εικόνες.', inText: 'Στο κείμενο', info: { pages: (n) => `${n} σελ.`, sheets: (n) => `${n} ${n === 1 ? 'φύλλο' : 'φύλλα'}`, chars: (n) => `${n.toLocaleString('el-GR')} χαρακτήρες` }, writtenIn: (l) => `Η ανάλυση γράφτηκε στα ${l}.`, translate: (l) => `Μετάφραση στα ${l}`, translating: 'Μετάφραση…', showOriginal: (l) => `Αρχικό κείμενο (${l})`, trFailed: 'Η μετάφραση δεν ολοκληρώθηκε. Δοκιμάστε ξανά.', langNames: { el: 'Ελληνικά', en: 'Αγγλικά', de: 'Γερμανικά' },
+    analyse: 'Ανάλυση', working: 'Η φωτογραφία διαβάζεται… (περίπου 20–40 δευτερόλεπτα)', workingFile: 'Το αρχείο διαβάζεται… (περίπου 20–60 δευτερόλεπτα)', copy: 'Αντιγραφή κειμένου', copied: 'Αντιγράφηκε.', file: 'Ή επιλέξτε αρχείο (κείμενο, Word, PDF, Excel, σχέδιο DXF)', openingDxf: 'Διαβάζεται το σχέδιο DXF…', badDxf: (names) => `Το σχέδιο DXF δεν διαβάστηκε: ${names.join(', ')}. Αποθηκεύστε το ξανά από το CAD ως DXF (ASCII), ή εξάγετε το ως PDF ή PNG.`, fileAgain: 'Άλλο αρχείο', opening: 'Το αρχείο ανοίγει…', badFile: 'Το αρχείο δεν διαβάστηκε. Δοκιμάστε .docx, .xlsx, .csv, .txt ή .pdf.', oldFile: 'Οι παλιές μορφές .doc και .xls δεν διαβάζονται. Αποθηκεύστε το αρχείο ως .docx ή .xlsx.', emptyFile: 'Δεν βρέθηκε κείμενο στο αρχείο.', bigFile: 'Το αρχείο είναι μεγαλύτερο από 15 MB.', cut: 'Διαβάζεται μόνο το πρώτο μέρος του αρχείου.', scanned: 'Σαρωμένο PDF χωρίς κείμενο: διαβάζονται οι πρώτες σελίδες ως εικόνες.', inText: 'Στο κείμενο', info: { pages: (n) => `${n} σελ.`, sheets: (n) => `${n} ${n === 1 ? 'φύλλο' : 'φύλλα'}`, chars: (n) => `${n.toLocaleString('el-GR')} χαρακτήρες` }, writtenIn: (l) => `Η ανάλυση γράφτηκε στα ${l}.`, translate: (l) => `Μετάφραση στα ${l}`, translating: 'Μετάφραση…', showOriginal: (l) => `Αρχικό κείμενο (${l})`, trFailed: 'Η μετάφραση δεν ολοκληρώθηκε. Δοκιμάστε ξανά.', langNames: { el: 'Ελληνικά', en: 'Αγγλικά', de: 'Γερμανικά' },
     plain: 'Απλά λόγια', expert: 'Όροι P·L·T',
     kinds: { auto: 'Αυτόματα', space: 'Κτίριο ή χώρος', work: 'Εργασία ή διαδικασία', vsm: 'Χάρτης ροής αξίας (VSM)', art: 'Έργο τέχνης' },
     hLogics: 'Ποιες λογικές συναντιούνται', hThresholds: 'Πού συναντιούνται', hMoves: 'Τι θα τις έφερνε σε επαφή',
@@ -537,7 +537,7 @@ const T = {
     step1: '1. Photo, file, video or text', take: 'Take or choose a photo', retake: 'Another photo',
     context: 'What is it, and what concerns you? (optional)',
     placeholder: 'e.g. Our school entrance in the morning; parents park and children pass between the cars.',
-    analyse: 'Analyse', working: 'Reading the photo… (about 20–40 seconds)', workingFile: 'Reading the file… (about 20–60 seconds)', copy: 'Copy text', copied: 'Copied.', file: 'Or choose a file (text, Word, PDF, Excel)', fileAgain: 'Another file', opening: 'Opening the file…', badFile: 'The file could not be read. Try .docx, .xlsx, .csv, .txt or .pdf.', oldFile: 'The old .doc and .xls formats cannot be read. Save the file as .docx or .xlsx.', emptyFile: 'No text was found in the file.', bigFile: 'The file is larger than 15 MB.', cut: 'Only the first part of the file is read.', scanned: 'Scanned PDF without text: the first pages are read as images.', inText: 'In the text', info: { pages: (n) => `${n} p.`, sheets: (n) => `${n} ${n === 1 ? 'sheet' : 'sheets'}`, chars: (n) => `${n.toLocaleString('en-GB')} characters` }, writtenIn: (l) => `This reading was written in ${l}.`, translate: (l) => `Translate into ${l}`, translating: 'Translating…', showOriginal: (l) => `Original text (${l})`, trFailed: 'The translation did not finish. Please try again.', langNames: { el: 'Greek', en: 'English', de: 'German' },
+    analyse: 'Analyse', working: 'Reading the photo… (about 20–40 seconds)', workingFile: 'Reading the file… (about 20–60 seconds)', copy: 'Copy text', copied: 'Copied.', file: 'Or choose a file (text, Word, PDF, Excel, DXF drawing)', openingDxf: 'Reading the DXF drawing…', badDxf: (names) => `The DXF drawing could not be read: ${names.join(', ')}. Save it again from CAD as DXF (ASCII), or export it as PDF or PNG.`, fileAgain: 'Another file', opening: 'Opening the file…', badFile: 'The file could not be read. Try .docx, .xlsx, .csv, .txt or .pdf.', oldFile: 'The old .doc and .xls formats cannot be read. Save the file as .docx or .xlsx.', emptyFile: 'No text was found in the file.', bigFile: 'The file is larger than 15 MB.', cut: 'Only the first part of the file is read.', scanned: 'Scanned PDF without text: the first pages are read as images.', inText: 'In the text', info: { pages: (n) => `${n} p.`, sheets: (n) => `${n} ${n === 1 ? 'sheet' : 'sheets'}`, chars: (n) => `${n.toLocaleString('en-GB')} characters` }, writtenIn: (l) => `This reading was written in ${l}.`, translate: (l) => `Translate into ${l}`, translating: 'Translating…', showOriginal: (l) => `Original text (${l})`, trFailed: 'The translation did not finish. Please try again.', langNames: { el: 'Greek', en: 'English', de: 'German' },
     plain: 'Plain words', expert: 'P·L·T terms',
     kinds: { auto: 'Automatic', space: 'Building or space', work: 'Work or process', vsm: 'Value stream map (VSM)', art: 'Artwork' },
     hLogics: 'Which logics meet here', hThresholds: 'Where they meet', hMoves: 'What would bring them into contact',
@@ -575,7 +575,7 @@ const T = {
     step1: '1. Foto, Datei, Video oder Text', take: 'Foto aufnehmen oder auswählen', retake: 'Anderes Foto',
     context: 'Was ist es, und was beschäftigt Sie? (optional)',
     placeholder: 'z. B. Unser Schuleingang am Morgen; Eltern halten an, Kinder laufen zwischen den Autos.',
-    analyse: 'Analysieren', working: 'Das Foto wird gelesen … (etwa 20–40 Sekunden)', workingFile: 'Die Datei wird gelesen … (etwa 20–60 Sekunden)', copy: 'Text kopieren', copied: 'Kopiert.', file: 'Oder eine Datei wählen (Text, Word, PDF, Excel)', fileAgain: 'Andere Datei', opening: 'Die Datei wird geöffnet …', badFile: 'Die Datei konnte nicht gelesen werden. Versuchen Sie .docx, .xlsx, .csv, .txt oder .pdf.', oldFile: 'Die alten Formate .doc und .xls können nicht gelesen werden. Speichern Sie die Datei als .docx oder .xlsx.', emptyFile: 'In der Datei wurde kein Text gefunden.', bigFile: 'Die Datei ist größer als 15 MB.', cut: 'Nur der erste Teil der Datei wird gelesen.', scanned: 'Gescanntes PDF ohne Text: Die ersten Seiten werden als Bilder gelesen.', inText: 'Im Text', info: { pages: (n) => `${n} S.`, sheets: (n) => `${n} ${n === 1 ? 'Blatt' : 'Blätter'}`, chars: (n) => `${n.toLocaleString('de-DE')} Zeichen` }, writtenIn: (l) => `Diese Analyse wurde auf ${l} geschrieben.`, translate: (l) => `Ins ${l === 'Englisch' ? 'Englische' : l === 'Griechisch' ? 'Griechische' : 'Deutsche'} übersetzen`, translating: 'Wird übersetzt …', showOriginal: (l) => `Originaltext (${l})`, trFailed: 'Die Übersetzung wurde nicht abgeschlossen. Bitte erneut versuchen.', langNames: { el: 'Griechisch', en: 'Englisch', de: 'Deutsch' },
+    analyse: 'Analysieren', working: 'Das Foto wird gelesen … (etwa 20–40 Sekunden)', workingFile: 'Die Datei wird gelesen … (etwa 20–60 Sekunden)', copy: 'Text kopieren', copied: 'Kopiert.', file: 'Oder eine Datei wählen (Text, Word, PDF, Excel, DXF-Zeichnung)', openingDxf: 'Die DXF-Zeichnung wird gelesen…', badDxf: (names) => `Die DXF-Zeichnung konnte nicht gelesen werden: ${names.join(', ')}. Speichern Sie sie im CAD erneut als DXF (ASCII) oder exportieren Sie sie als PDF oder PNG.`, fileAgain: 'Andere Datei', opening: 'Die Datei wird geöffnet …', badFile: 'Die Datei konnte nicht gelesen werden. Versuchen Sie .docx, .xlsx, .csv, .txt oder .pdf.', oldFile: 'Die alten Formate .doc und .xls können nicht gelesen werden. Speichern Sie die Datei als .docx oder .xlsx.', emptyFile: 'In der Datei wurde kein Text gefunden.', bigFile: 'Die Datei ist größer als 15 MB.', cut: 'Nur der erste Teil der Datei wird gelesen.', scanned: 'Gescanntes PDF ohne Text: Die ersten Seiten werden als Bilder gelesen.', inText: 'Im Text', info: { pages: (n) => `${n} S.`, sheets: (n) => `${n} ${n === 1 ? 'Blatt' : 'Blätter'}`, chars: (n) => `${n.toLocaleString('de-DE')} Zeichen` }, writtenIn: (l) => `Diese Analyse wurde auf ${l} geschrieben.`, translate: (l) => `Ins ${l === 'Englisch' ? 'Englische' : l === 'Griechisch' ? 'Griechische' : 'Deutsche'} übersetzen`, translating: 'Wird übersetzt …', showOriginal: (l) => `Originaltext (${l})`, trFailed: 'Die Übersetzung wurde nicht abgeschlossen. Bitte erneut versuchen.', langNames: { el: 'Griechisch', en: 'Englisch', de: 'Deutsch' },
     plain: 'Einfache Worte', expert: 'P·L·T-Begriffe',
     kinds: { auto: 'Automatisch', space: 'Gebäude oder Raum', work: 'Arbeit oder Prozess', vsm: 'Wertstromkarte (VSM)', art: 'Kunstwerk' },
     hLogics: 'Welche Logiken sich hier begegnen', hThresholds: 'Wo sie sich begegnen', hMoves: 'Was sie in Kontakt bringen würde',
@@ -1319,6 +1319,7 @@ function docCard(m, excerpt) {
 
 $('#fileInput').addEventListener('change', async (e) => {
   const f = e.target.files && e.target.files[0]; e.target.value = ''; if (!f) return;
+  if (isDxf(f)) { loadPhotos([f], false); return; }
   $('#error').classList.add('hidden');
   $('#analyse').disabled = true;
   $('#status').innerHTML = `<span class="spinner" aria-hidden="true"></span>${t('opening')}`;
@@ -1335,6 +1336,165 @@ $('#fileInput').addEventListener('change', async (e) => {
   } finally { $('#status').textContent = ''; }
 });
 $('#tFile').addEventListener('keydown', (e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); $('#fileInput').click(); } });
+
+// ───────── DXF drawings: read here on the device and drawn as a white sheet with black lines ─────────
+const isDxf = (f) => f && /\.dxf$/i.test(f.name || '');
+async function dxfText(file) {
+  const buf = await file.arrayBuffer();
+  const head = new TextDecoder('latin1').decode(buf.slice(0, 200000));
+  if (/^AutoCAD Binary DXF/.test(head)) throw new Error('binary');
+  const ver = (head.match(/\$ACADVER\s*\r?\n\s*1\s*\r?\n\s*(AC\d+)/) || [])[1] || '';
+  const cp = ((head.match(/\$DWGCODEPAGE\s*\r?\n\s*3\s*\r?\n\s*(\S+)/) || [])[1] || '').toUpperCase();
+  let enc = 'utf-8';
+  if (ver && ver < 'AC1021') { const m = cp.match(/ANSI_(\d+)/); enc = m ? 'windows-' + m[1] : 'windows-1252'; }
+  try { return new TextDecoder(enc).decode(buf); } catch { return new TextDecoder('utf-8').decode(buf); }
+}
+function dxfParse(text) {
+  const L = text.split(/\r?\n/), pairs = [];
+  for (let i = 0; i + 1 < L.length; i += 2) pairs.push([parseInt(L[i], 10), L[i + 1]]);
+  const blocks = {}, ents = [], layers = {};
+  let sec = '', cur = null, block = null, poly = null, wantName = false;
+  const push = (e) => {
+    if (block) block.ents.push(e); else ents.push(e);
+  };
+  const finish = () => {
+    if (!cur) return;
+    const e = cur; cur = null;
+    if (sec === 'TABLES') { if (e.t === 'LAYER' && e[2]) layers[e[2][0]] = { color: +(e[62] || [0])[0], flags: +(e[70] || [0])[0] }; return; }
+    if (e.t === 'BLOCK') { block = { name: (e[2] || [''])[0], bx: +(e[10] || [0])[0], by: +(e[20] || [0])[0], ents: [] }; return; }
+    if (e.t === 'ENDBLK') { if (block) blocks[block.name] = block; block = null; return; }
+    if (e.t === 'POLYLINE') { poly = e; poly.verts = []; return; }
+    if (e.t === 'VERTEX') { if (poly) poly.verts.push(e); return; }
+    if (e.t === 'SEQEND') { if (poly) push(poly); poly = null; return; }
+    if (sec === 'ENTITIES' || sec === 'BLOCKS') push(e);
+  };
+  for (const [c, v0] of pairs) {
+    const v = v0.trim();
+    if (c === 0) {
+      finish();
+      if (v === 'SECTION') { sec = ''; wantName = true; cur = null; continue; }
+      if (v === 'ENDSEC' || v === 'EOF') { sec = ''; cur = null; continue; }
+      if (v === 'TABLE' || v === 'ENDTAB') { cur = null; continue; }
+      cur = { t: v };
+      continue;
+    }
+    if (c === 2 && wantName) { sec = v; wantName = false; continue; }
+    if (cur) (cur[c] = cur[c] || []).push(c === 1 || c === 3 ? v0 : v);
+  }
+  finish();
+  return { blocks, ents, layers };
+}
+function dxfDraw(dxf, maxSide) {
+  const segs = [], texts = [];
+  const visible = (e) => { const ly = dxf.layers[(e[8] || ['0'])[0]]; return !ly || (ly.color >= 0 && !(ly.flags & 1)); };
+  const g = (e, c, i = 0) => { const a = e[c]; return a && a[i] !== undefined ? parseFloat(a[i]) : undefined; };
+  const arcPts = (cx, cy, r, a0, a1) => { if (a1 < a0) a1 += Math.PI * 2; const n = Math.max(8, Math.ceil((a1 - a0) / (Math.PI / 36))), out = []; for (let k = 0; k <= n; k++) { const a = a0 + (a1 - a0) * k / n; out.push([cx + r * Math.cos(a), cy + r * Math.sin(a)]); } return out; };
+  const bulgePts = (p, q, b) => {
+    if (!b) return [p, q];
+    const d = Math.hypot(q[0] - p[0], q[1] - p[1]); if (!d) return [p, q];
+    const th = 4 * Math.atan(b), r = d / (2 * Math.sin(th / 2)), mx = (p[0] + q[0]) / 2, my = (p[1] + q[1]) / 2;
+    const h = r * Math.cos(th / 2), nx = -(q[1] - p[1]) / d, ny = (q[0] - p[0]) / d;
+    const cx = mx + nx * h, cy = my + ny * h;
+    let a0 = Math.atan2(p[1] - cy, p[0] - cx), a1 = Math.atan2(q[1] - cy, q[0] - cx);
+    if (b < 0) { const t2 = a0; a0 = a1; a1 = t2; const pts = arcPts(cx, cy, Math.abs(r), a0, a1); return pts.reverse(); }
+    return arcPts(cx, cy, Math.abs(r), a0, a1);
+  };
+  const line = (M, pts, closed) => {
+    const P = pts.map(([x, y]) => [M[0] * x + M[2] * y + M[4], M[1] * x + M[3] * y + M[5]]);
+    if (closed && P.length > 2) P.push(P[0]);
+    for (let k = 1; k < P.length; k++) segs.push([P[k - 1][0], P[k - 1][1], P[k][0], P[k][1]]);
+  };
+  const mul = (A, B) => [A[0] * B[0] + A[2] * B[1], A[1] * B[0] + A[3] * B[1], A[0] * B[2] + A[2] * B[3], A[1] * B[2] + A[3] * B[3], A[0] * B[4] + A[2] * B[5] + A[4], A[1] * B[4] + A[3] * B[5] + A[5]];
+  const walk = (list, M, depth) => {
+    if (depth > 8) return;
+    for (const e of list) {
+      if (!visible(e)) continue;
+      const t = e.t;
+      if (t === 'LINE') line(M, [[g(e, 10), g(e, 20)], [g(e, 11), g(e, 21)]]);
+      else if (t === 'LWPOLYLINE') {
+        const xs = e[10] || [], ys = e[20] || [], bs = e[42] || [], closed = (g(e, 70) | 0) & 1;
+        // bulges are listed only for vertices that have one; when counts match, pair them in order
+        const pts = xs.map((x, k) => [parseFloat(x), parseFloat(ys[k])]), bul = bs.length === pts.length ? bs.map(parseFloat) : [];
+        const out = [];
+        for (let k = 0; k < pts.length; k++) {
+          const q = pts[(k + 1) % pts.length]; if (k === pts.length - 1 && !closed) { out.push(pts[k]); break; }
+          const arc = bulgePts(pts[k], q, bul[k] || 0); out.push(...arc.slice(0, -1)); if (k === pts.length - 1) out.push(q);
+        }
+        line(M, out, false);
+      } else if (t === 'POLYLINE') {
+        const v = (e.verts || []).filter((x) => !((g(x, 70) | 0) & 16));
+        const pts = v.map((x) => [g(x, 10), g(x, 20)]), closed = (g(e, 70) | 0) & 1, out = [];
+        for (let k = 0; k < pts.length; k++) {
+          if (k === pts.length - 1 && !closed) { out.push(pts[k]); break; }
+          const q = pts[(k + 1) % pts.length], arc = bulgePts(pts[k], q, g(v[k], 42) || 0); out.push(...arc.slice(0, -1)); if (k === pts.length - 1) out.push(q);
+        }
+        line(M, out, false);
+      } else if (t === 'CIRCLE') line(M, arcPts(g(e, 10), g(e, 20), g(e, 40), 0, Math.PI * 2));
+      else if (t === 'ARC') line(M, arcPts(g(e, 10), g(e, 20), g(e, 40), g(e, 50) * Math.PI / 180, g(e, 51) * Math.PI / 180));
+      else if (t === 'ELLIPSE') {
+        const cx = g(e, 10), cy = g(e, 20), ax = g(e, 11), ay = g(e, 21), ra = g(e, 40) || 1;
+        let p0 = g(e, 41) || 0, p1 = g(e, 42); if (p1 === undefined) p1 = Math.PI * 2; if (p1 < p0) p1 += Math.PI * 2;
+        const n = Math.max(16, Math.ceil((p1 - p0) / (Math.PI / 36))), pts = [];
+        for (let k = 0; k <= n; k++) { const a = p0 + (p1 - p0) * k / n; pts.push([cx + ax * Math.cos(a) - ay * ra * Math.sin(a), cy + ay * Math.cos(a) + ax * ra * Math.sin(a)]); }
+        line(M, pts);
+      } else if (t === 'SPLINE') {
+        const fx = e[11] && e[11].length > 1 ? e[11] : e[10], fy = e[11] && e[11].length > 1 ? e[21] : e[20];
+        if (fx) line(M, fx.map((x, k) => [parseFloat(x), parseFloat(fy[k])]), (g(e, 70) | 0) & 1);
+      } else if (t === 'SOLID' || t === '3DFACE') {
+        line(M, [[g(e, 10), g(e, 20)], [g(e, 11), g(e, 21)], [g(e, 13) ?? g(e, 12), g(e, 23) ?? g(e, 22)], [g(e, 12), g(e, 22)]], true);
+      } else if (t === 'TEXT' || t === 'MTEXT' || t === 'ATTRIB') {
+        let s = ((e[3] || []).join('') + (e[1] || [''])[0]);
+        s = s.replace(/\\U\+([0-9a-f]{4})/gi, (m, h) => String.fromCharCode(parseInt(h, 16))).replace(/\\P/g, ' ').replace(/\\[A-Za-z][^;\\]*;/g, '').replace(/[{}]/g, '').replace(/%%[cC]/g, 'Ø').replace(/%%[dD]/g, '°').replace(/%%[pP]/g, '±').trim();
+        if (!s) continue;
+        const x = g(e, 10), y = g(e, 20), h = g(e, 40) || 1, rot = (g(e, 50) || 0) * Math.PI / 180;
+        texts.push({ x: M[0] * x + M[2] * y + M[4], y: M[1] * x + M[3] * y + M[5], h: h * Math.hypot(M[0], M[1]), rot: rot + Math.atan2(M[1], M[0]), s: s.slice(0, 200) });
+      } else if (t === 'INSERT' || t === 'DIMENSION') {
+        const b = dxf.blocks[(e[2] || [''])[0]]; if (!b) continue;
+        if (t === 'DIMENSION') { walk(b.ents, M, depth + 1); continue; }
+        const sx = g(e, 41) ?? 1, sy = g(e, 42) ?? 1, r = (g(e, 50) || 0) * Math.PI / 180, c = Math.cos(r), s = Math.sin(r);
+        const ix = g(e, 10) || 0, iy = g(e, 20) || 0;
+        // block -> insert: translate by -base, scale, rotate, translate to insertion point
+        const T = [c * sx, s * sx, -s * sy, c * sy, 0, 0];
+        T[4] = ix - (T[0] * b.bx + T[2] * b.by); T[5] = iy - (T[1] * b.bx + T[3] * b.by);
+        walk(b.ents, mul(M, T), depth + 1);
+      }
+    }
+  };
+  const model = dxf.ents.filter((e) => (g(e, 67) | 0) !== 1);
+  walk(model.length ? model : dxf.ents, [1, 0, 0, 1, 0, 0], 0);
+  const good = segs.filter((s) => s.every(Number.isFinite));
+  if (!good.length) throw new Error('empty');
+  // extents without the stray far-away objects that many drawings carry
+  const xs = [], ys = [];
+  for (const s of good) { xs.push(s[0], s[2]); ys.push(s[1], s[3]); }
+  for (const tx of texts) if (Number.isFinite(tx.x)) { xs.push(tx.x); ys.push(tx.y); }
+  xs.sort((a, b) => a - b); ys.sort((a, b) => a - b);
+  const q = (arr, p) => arr[Math.min(arr.length - 1, Math.max(0, Math.round(p * (arr.length - 1))))];
+  // core = the middle 96% of points; keep everything within half a core-width of it, drop what lies far beyond
+  const span = (arr) => { const lo = q(arr, 0.02), hi = q(arr, 0.98), m = Math.max(hi - lo, 1e-9) * 0.5; const keep = arr.filter((v) => v >= lo - m && v <= hi + m); return [keep[0], keep[keep.length - 1]]; };
+  let [x0, x1] = span(xs), [y0, y1] = span(ys);
+  const w = (x1 - x0) || 1, h = (y1 - y0) || 1; x0 -= w * 0.03; x1 += w * 0.03; y0 -= h * 0.03; y1 += h * 0.03;
+  const sc = maxSide / Math.max(x1 - x0, y1 - y0);
+  const cv = document.createElement('canvas'); cv.width = Math.max(1, Math.round((x1 - x0) * sc)); cv.height = Math.max(1, Math.round((y1 - y0) * sc));
+  const cx = cv.getContext('2d'); cx.fillStyle = '#fff'; cx.fillRect(0, 0, cv.width, cv.height);
+  const X = (x) => (x - x0) * sc, Y = (y) => cv.height - (y - y0) * sc;
+  cx.strokeStyle = '#111'; cx.lineWidth = Math.max(1.5, maxSide / 1000); cx.lineCap = 'round'; cx.beginPath();
+  for (const s of good) { cx.moveTo(X(s[0]), Y(s[1])); cx.lineTo(X(s[2]), Y(s[3])); }
+  cx.stroke();
+  cx.fillStyle = '#111'; cx.textBaseline = 'alphabetic';
+  for (const tx of texts) {
+    const px = tx.h * sc; if (!(px >= 5) || !Number.isFinite(tx.x)) continue;
+    cx.save(); cx.translate(X(tx.x), Y(tx.y)); cx.rotate(-tx.rot); cx.font = `${Math.min(px, 200)}px system-ui, sans-serif`; cx.fillText(tx.s, 0, 0); cx.restore();
+  }
+  return cv;
+}
+async function dxfToPng(file) {
+  if (file.size > 60 * 1024 * 1024) throw new Error('big');
+  const cv = dxfDraw(dxfParse(await dxfText(file)), 3000);
+  const blob = await new Promise((ok) => cv.toBlob(ok, 'image/png'));
+  if (!blob) throw new Error('encode');
+  return new File([blob], file.name.replace(/\.dxf$/i, '') + '.png', { type: 'image/png' });
+}
 
 // ───────── video: a few frames at even intervals, taken here on the device ─────────
 const clock = (sec) => { const t2 = Math.round(sec || 0); return `${Math.floor(t2 / 60)}:${String(t2 % 60).padStart(2, '0')}`; };
@@ -1479,18 +1639,25 @@ async function loadPhotos(files, add) {
   const base = add && !(docInput && !docInput.photos) ? photoSet.slice() : [];
   const room = MAX_PHOTOS - base.length;
   if (room <= 0) { showError(t('tooMany')); return; }
-  const fresh = [], bad = [];
+  const fresh = [], bad = [], badDxf = [];
   for (const f of files.slice(0, room)) {
+    if (isDxf(f)) {
+      $('#status').innerHTML = `<span class="spinner" aria-hidden="true"></span>${t('openingDxf')}`;
+      try { fresh.push(await prepare(await dxfToPng(f))); } catch (err) { badDxf.push(f.name || '?'); console.warn('dxf not read', f.name, err); }
+      finally { $('#status').textContent = ''; }
+      continue;
+    }
     try { fresh.push(await prepare(f)); } catch (err) { bad.push(f.name || '?'); console.warn('photo not read', f.name, f.type, err); }
   }
   try { if (fresh.length) await setPhotos(base.concat(fresh)); }
   catch (err) { console.warn('photo sheet', err); showError(t('badPhoto')); return; }
-  if (bad.length) showError(t('badPhotos')(bad));
+  if (badDxf.length) showError(t('badDxf')(badDxf));
+  else if (bad.length) showError(t('badPhotos')(bad));
   else if (files.length > room) showError(t('tooMany'));
 }
 const loadPhoto = (f) => loadPhotos([f], true);
 $('#photoInput').addEventListener('change', (e) => { loadPhotos(Array.from(e.target.files || []), false); e.target.value = ''; });
-const isImg = (f) => f && ((f.type && f.type.startsWith('image/')) || /\.(jpe?g|png|gif|webp|heic|heif|bmp|tiff?)$/i.test(f.name || ''));
+const isImg = (f) => f && ((f.type && f.type.startsWith('image/')) || /\.(jpe?g|png|gif|webp|heic|heif|bmp|tiff?|dxf)$/i.test(f.name || ''));
 function clipImages(data) {
   if (!data) return [];
   // Files copied in Finder or Explorer arrive in .files; screenshots and copied images in .items.
