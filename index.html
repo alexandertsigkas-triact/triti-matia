@@ -167,6 +167,7 @@
     <div class="row">
       <label class="btn" for="photoInput" id="tTake" tabindex="0">Τραβήξτε ή επιλέξτε φωτογραφία</label>
       <input id="photoInput" type="file" accept="image/*" class="hidden">
+      <button class="btn ghost" id="tPastePhoto" type="button">Ή επικολλήστε φωτογραφία</button>
       <label class="btn ghost" for="fileInput" id="tFile" tabindex="0">Ή επιλέξτε αρχείο (κείμενο, Word, PDF, Excel)</label>
       <label class="btn ghost" for="videoInput" id="tVideo" tabindex="0">Ή επιλέξτε βίντεο</label>
       <input id="videoInput" type="file" accept="video/*" class="hidden">
@@ -500,7 +501,7 @@ const T = {
     noImages: 'Σε αυτή την προβολή δεν επιτρέπεται η αποστολή εικόνων στο Claude.',
     failed: 'Η ανάλυση δεν ολοκληρώθηκε. Δοκιμάστε ξανά σε λίγο.', busy: 'Πολλές αναλύσεις μαζί. Περιμένετε ένα λεπτό και δοκιμάστε ξανά.',
     denied: 'Δεν δόθηκε άδεια για χρήση του Claude. Πατήστε ξανά «Ανάλυση» και επιτρέψτε τη.',
-    video: "Ή επιλέξτε βίντεο (μια διαδικασία, μια κίνηση)", videoAgain: "Άλλο βίντεο", workingVideo: "Το βίντεο διαβάζεται… (περίπου 30–60 δευτερόλεπτα)", openingVideo: "Τα καρέ του βίντεο ετοιμάζονται…", badVideo: "Το βίντεο δεν άνοιξε σε αυτόν τον browser. Εξαγάγετε το ως MP4 (H.264), ή ανοίξτε τη σελίδα στο Safari.", videoNote: "Από το βίντεο στέλνονται μόνο μερικά καρέ, σε ίσα διαστήματα· ούτε το ίδιο το βίντεο ούτε ο ήχος.", frames: (n, s) => `${n} καρέ από ${s}`, frameLabel: "καρέ", paste: "Ή επικολλήστε κείμενο", pasteHide: "Κλείσιμο κειμένου", pastePh: "Επικολλήστε εδώ κείμενο (Cmd + V): ένα email, πρακτικά συνάντησης, μια περιγραφή διαδικασίας, ένα άρθρο, δεδομένα από έναν πίνακα…", pastedName: "Επικολλημένο κείμενο", pasteCount: (n) => `${n.toLocaleString("el-GR")} χαρακτήρες`, badPhoto: 'Η φωτογραφία δεν διαβάστηκε. Δοκιμάστε JPEG ή PNG.',
+    video: "Ή επιλέξτε βίντεο (μια διαδικασία, μια κίνηση)", videoAgain: "Άλλο βίντεο", workingVideo: "Το βίντεο διαβάζεται… (περίπου 30–60 δευτερόλεπτα)", openingVideo: "Τα καρέ του βίντεο ετοιμάζονται…", badVideo: "Το βίντεο δεν άνοιξε σε αυτόν τον browser. Εξαγάγετε το ως MP4 (H.264), ή ανοίξτε τη σελίδα στο Safari.", videoNote: "Από το βίντεο στέλνονται μόνο μερικά καρέ, σε ίσα διαστήματα· ούτε το ίδιο το βίντεο ούτε ο ήχος.", frames: (n, s) => `${n} καρέ από ${s}`, frameLabel: "καρέ", paste: "Ή επικολλήστε κείμενο", pastePhoto: "Ή επικολλήστε φωτογραφία", noClipImage: "Δεν βρέθηκε φωτογραφία στο πρόχειρο. Αντιγράψτε πρώτα μια εικόνα, ή πατήστε Cmd + V (Ctrl + V) σε αυτή τη σελίδα.", pastedPhoto: "Επικολλημένη φωτογραφία", pasteHide: "Κλείσιμο κειμένου", pastePh: "Επικολλήστε εδώ κείμενο (Cmd + V): ένα email, πρακτικά συνάντησης, μια περιγραφή διαδικασίας, ένα άρθρο, δεδομένα από έναν πίνακα…", pastedName: "Επικολλημένο κείμενο", pasteCount: (n) => `${n.toLocaleString("el-GR")} χαρακτήρες`, badPhoto: 'Η φωτογραφία δεν διαβάστηκε. Δοκιμάστε JPEG ή PNG.',
     footer: 'Η ανάλυση βασίζεται στη μέθοδο P·L·T του Αλέξανδρου Τσίγκα (Triact). Μια φωτογραφία ή ένα αρχείο δείχνει μόνο ένα μέρος· οι προτάσεις είναι αφετηρία για συζήτηση, όχι απόφαση.',
     codes: { logic: 'K', threshold: 'L', move: 'T', falseFix: 'ψευδο-τρίτο' },
     ccr: { title: 'Βιβλιοθήκη CCR', intro: 'Συγκρίνετε την ανάλυση με τους φακέλους CCR ή συντάξτε νέο φάκελο. Ο αριθμός δίνεται μόνο μετά από έλεγχο.',
@@ -538,7 +539,7 @@ const T = {
     noImages: 'This view does not allow sending images to Claude.',
     failed: 'The analysis did not finish. Please try again shortly.', busy: 'Too many analyses at once. Wait a minute and try again.',
     denied: 'Permission to use Claude was not given. Press “Analyse” again and allow it.',
-    video: "Or choose a video (a process, a movement)", videoAgain: "Another video", workingVideo: "Reading the video… (about 30–60 seconds)", openingVideo: "Preparing the video frames…", badVideo: "This browser could not open the video. Export it as MP4 (H.264), or open the page in Safari.", videoNote: "Only a few frames at even intervals are sent from the video; never the video itself or its sound.", frames: (n, s) => `${n} frames from ${s}`, frameLabel: "frame", paste: "Or paste text", pasteHide: "Close text", pastePh: "Paste text here (Cmd + V): an email, meeting notes, a process description, an article, data from a table…", pastedName: "Pasted text", pasteCount: (n) => `${n.toLocaleString("en-GB")} characters`, badPhoto: 'The photo could not be read. Try a JPEG or PNG.',
+    video: "Or choose a video (a process, a movement)", videoAgain: "Another video", workingVideo: "Reading the video… (about 30–60 seconds)", openingVideo: "Preparing the video frames…", badVideo: "This browser could not open the video. Export it as MP4 (H.264), or open the page in Safari.", videoNote: "Only a few frames at even intervals are sent from the video; never the video itself or its sound.", frames: (n, s) => `${n} frames from ${s}`, frameLabel: "frame", paste: "Or paste text", pastePhoto: "Or paste a photo", noClipImage: "No photo found on the clipboard. Copy an image first, or press Cmd + V (Ctrl + V) on this page.", pastedPhoto: "Pasted photo", pasteHide: "Close text", pastePh: "Paste text here (Cmd + V): an email, meeting notes, a process description, an article, data from a table…", pastedName: "Pasted text", pasteCount: (n) => `${n.toLocaleString("en-GB")} characters`, badPhoto: 'The photo could not be read. Try a JPEG or PNG.',
     footer: 'The analysis follows the P·L·T method by Alexander Tsigkas (Triact). A photo or a file shows only part of the picture; the suggestions are a starting point for discussion, not a decision.',
     codes: { logic: 'K', threshold: 'L', move: 'T', falseFix: 'false third' },
     ccr: { title: 'CCR library', intro: 'Compare this analysis with the CCR records, or draft a new record. A number is assigned only after review.',
@@ -576,7 +577,7 @@ const T = {
     noImages: 'In dieser Ansicht dürfen keine Bilder an Claude gesendet werden.',
     failed: 'Die Analyse wurde nicht abgeschlossen. Bitte versuchen Sie es gleich noch einmal.', busy: 'Zu viele Analysen gleichzeitig. Warten Sie eine Minute und versuchen Sie es erneut.',
     denied: 'Die Erlaubnis für Claude wurde nicht erteilt. Drücken Sie erneut „Analysieren“ und erlauben Sie sie.',
-    video: "Oder ein Video wählen (ein Ablauf, eine Bewegung)", videoAgain: "Anderes Video", workingVideo: "Das Video wird gelesen … (etwa 30–60 Sekunden)", openingVideo: "Die Einzelbilder werden vorbereitet …", badVideo: "Dieser Browser konnte das Video nicht öffnen. Exportieren Sie es als MP4 (H.264) oder öffnen Sie die Seite in Safari.", videoNote: "Vom Video werden nur einige Einzelbilder in gleichen Abständen gesendet, nie das Video selbst oder der Ton.", frames: (n, s) => `${n} Einzelbilder aus ${s}`, frameLabel: "Bild", paste: "Oder Text einfügen", pasteHide: "Text schließen", pastePh: "Text hier einfügen (Cmd + V): eine E-Mail, ein Besprechungsprotokoll, eine Prozessbeschreibung, ein Artikel, Daten aus einer Tabelle …", pastedName: "Eingefügter Text", pasteCount: (n) => `${n.toLocaleString("de-DE")} Zeichen`, badPhoto: 'Das Foto konnte nicht gelesen werden. Versuchen Sie JPEG oder PNG.',
+    video: "Oder ein Video wählen (ein Ablauf, eine Bewegung)", videoAgain: "Anderes Video", workingVideo: "Das Video wird gelesen … (etwa 30–60 Sekunden)", openingVideo: "Die Einzelbilder werden vorbereitet …", badVideo: "Dieser Browser konnte das Video nicht öffnen. Exportieren Sie es als MP4 (H.264) oder öffnen Sie die Seite in Safari.", videoNote: "Vom Video werden nur einige Einzelbilder in gleichen Abständen gesendet, nie das Video selbst oder der Ton.", frames: (n, s) => `${n} Einzelbilder aus ${s}`, frameLabel: "Bild", paste: "Oder Text einfügen", pastePhoto: "Oder ein Foto einfügen", noClipImage: "In der Zwischenablage ist kein Foto. Kopieren Sie zuerst ein Bild oder drücken Sie Cmd + V (Strg + V) auf dieser Seite.", pastedPhoto: "Eingefügtes Foto", pasteHide: "Text schließen", pastePh: "Text hier einfügen (Cmd + V): eine E-Mail, ein Besprechungsprotokoll, eine Prozessbeschreibung, ein Artikel, Daten aus einer Tabelle …", pastedName: "Eingefügter Text", pasteCount: (n) => `${n.toLocaleString("de-DE")} Zeichen`, badPhoto: 'Das Foto konnte nicht gelesen werden. Versuchen Sie JPEG oder PNG.',
     footer: 'Die Analyse folgt der P·L·T-Methode von Alexander Tsigkas (Triact). Ein Foto oder eine Datei zeigt nur einen Ausschnitt; die Vorschläge sind ein Ausgangspunkt für das Gespräch, keine Entscheidung.',
     codes: { logic: 'K', threshold: 'L', move: 'T', falseFix: 'falsches Drittes' },
     ccr: { title: 'CCR-Bibliothek', intro: 'Vergleichen Sie diese Analyse mit den CCR-Akten oder entwerfen Sie eine neue Akte. Die Nummer wird erst nach Prüfung vergeben.',
@@ -697,6 +698,7 @@ function setLang(l) {
   $('#tFile').textContent = docInput && !docInput.video ? t('fileAgain') : t('file');
   $('#tVideo').textContent = docInput && docInput.video ? t('videoAgain') : t('video');
   $('#tPaste').textContent = $('#pasteBox').classList.contains('hidden') ? t('paste') : t('pasteHide');
+  $('#tPastePhoto').textContent = t('pastePhoto');
   $('#pasteText').placeholder = t('pastePh'); pasteCount();
   $('#tContext').textContent = t('context');
   $('#context').placeholder = t('placeholder');
@@ -1379,8 +1381,8 @@ $('#pasteText').addEventListener('input', () => {
 });
 
 let prepared = null;
-$('#photoInput').addEventListener('change', async (e) => {
-  const f = e.target.files && e.target.files[0]; if (!f) return;
+async function loadPhoto(f) {
+  if (!f) return;
   $('#error').classList.add('hidden');
   try {
     prepared = await prepare(f);
@@ -1389,7 +1391,39 @@ $('#photoInput').addEventListener('change', async (e) => {
     render();
     $('#tTake').textContent = t('retake');
     $('#analyse').disabled = false;
+    $('#inputCard').scrollIntoView({ behavior: 'smooth', block: 'start' });
   } catch { showError(t('badPhoto')); }
+}
+$('#photoInput').addEventListener('change', (e) => { loadPhoto(e.target.files && e.target.files[0]); e.target.value = ''; });
+function clipImage(items) {
+  for (const it of items || []) {
+    if (it.kind === 'file' && it.type && it.type.startsWith('image/')) {
+      const f = it.getAsFile(); if (f) return f;
+    }
+  }
+  return null;
+}
+// Cmd/Ctrl + V anywhere on the page: an image on the clipboard becomes the photo.
+document.addEventListener('paste', (e) => {
+  const f = clipImage(e.clipboardData && e.clipboardData.items);
+  if (!f) return; // plain text keeps its normal behaviour
+  e.preventDefault();
+  loadPhoto(new File([f], (f.name && f.name !== 'image.png') ? f.name : t('pastedPhoto') + '.' + (f.type.split('/')[1] || 'png'), { type: f.type }));
+});
+// Button: read an image from the clipboard (asks permission on some browsers).
+$('#tPastePhoto').addEventListener('click', async () => {
+  try {
+    if (!navigator.clipboard || !navigator.clipboard.read) throw new Error('unsupported');
+    const items = await navigator.clipboard.read();
+    for (const item of items) {
+      const type = item.types.find((x) => x.startsWith('image/'));
+      if (type) {
+        const blob = await item.getType(type);
+        return loadPhoto(new File([blob], t('pastedPhoto') + '.' + (type.split('/')[1] || 'png'), { type }));
+      }
+    }
+    showError(t('noClipImage'));
+  } catch { showError(t('noClipImage')); }
 });
 $('#tTake').addEventListener('keydown', (e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); $('#photoInput').click(); } });
 
